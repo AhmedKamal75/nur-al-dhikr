@@ -73,6 +73,21 @@ let substitutions = 0;
  * behind it. This is what the panel prints beside it.
  */
 let pitchTrace = null;
+/**
+ * (2027-01-01, Main) THE LAST FEW, NOT JUST THE LAST. The panel printed "pages that borrowed a
+ * neighbour pitch: 2" and one line naming whichever page borrowed most recently, so the second
+ * page in a session could never be named: a count and a last is not a record. A small ring of the
+ * recent substitutions keeps both facts, bounded like every other trace in this app, so the next
+ * log he sends names the pages rather than the last page.
+ */
+const PITCH_TRACE_MAX = 8;
+const pitchTraces = [];
+
+function recordPitchTrace(entry) {
+  pitchTrace = entry;
+  pitchTraces.push(entry);
+  while (pitchTraces.length > PITCH_TRACE_MAX) pitchTraces.shift();
+}
 
 /** How long a fit may sit in 'settling' before a later fit stops deferring to it. */
 export const FIT_STALL_MS = 8000;
@@ -128,7 +143,12 @@ export function committedPitchStyle(key = '', page = '') {
   if (value) return `--mushaf-row-pitch:${value};`;
   if (lastPitch.pitch && lastPitch.key === k) {
     substitutions += 1;
-    pitchTrace = { page: String(page ?? ''), path: 'pitch', pitch: lastPitch.pitch, surface: k };
+    recordPitchTrace({
+      page: String(page ?? ''),
+      path: 'pitch',
+      pitch: lastPitch.pitch,
+      surface: k,
+    });
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] page ${String(page ?? '') || '(none)'} has no pitch of its own under ${k}; substituting ${lastPitch.pitch} from this surface`
@@ -216,7 +236,7 @@ export function committedFitScale(key = '', page = '') {
     // trace. A reader sees a page drawn at another page's size and nothing in the
     // console says which page answered.
     substitutions += 1;
-    pitchTrace = { page: pg, path: 'scale', pitch: last.scale, surface: k };
+    recordPitchTrace({ page: pg, path: 'scale', pitch: last.scale, surface: k });
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] surface fallback: page ${pg || '(none)'} has no fit under ${k}; answering ${last.scale} from ${last.key}`
@@ -242,10 +262,16 @@ export function mushafPitchTrace() {
   return pitchTrace ? { ...pitchTrace } : null;
 }
 
+/** The recent substitutions, oldest first: which page, which path, what it borrowed. */
+export function mushafPitchTraces() {
+  return pitchTraces.map((t) => ({ ...t }));
+}
+
 /** Test hook: forget the substitutions as well as the values. */
 export function resetMushafPitchSubstitutions() {
   substitutions = 0;
   pitchTrace = null;
+  pitchTraces.length = 0;
 }
 
 /** Test hook: forget the remembered fit. */

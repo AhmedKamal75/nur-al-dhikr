@@ -15,7 +15,11 @@ import { perfSnapshot, perfExport } from '../core/perf.js';
 import { surfaceOf, coverage, CHANNELS, SURFACES } from '../core/traceSurfaces.js';
 import { prefetchPlan } from '../core/fontPrefetch.js';
 import { reportFitAudit } from '../domain/mushafFitAudit.js';
-import { mushafPitchSubstitutions, mushafPitchTrace } from '../domain/mushafFit.js';
+import {
+  mushafPitchSubstitutions,
+  mushafPitchTrace,
+  mushafPitchTraces,
+} from '../domain/mushafFit.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -325,6 +329,18 @@ export function fitAuditRows(labels, audit) {
   // page, which of the two paths, the value it used - and the surface only when the value
   // came from one. Nothing is printed as zero for want of a measurement.
   const trace = mushafPitchTrace();
+  // (2027-01-01, Main) The recent ones, not only the last: a count and a last cannot name the
+  // second page in a session, and the ring costs nothing to keep.
+  const recent = mushafPitchTraces();
+  const recentLines =
+    recent.length > 1
+      ? recent
+          .map(
+            (t, i) =>
+              `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${borrowTraceText({ ...t, path: `${i + 1}/${recent.length} ${t.path}` })}</span></p>`
+          )
+          .join('')
+      : '';
   const traceLine = trace
     ? `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${borrowTraceText(trace)}</span></p>`
     : '';
@@ -337,7 +353,7 @@ export function fitAuditRows(labels, audit) {
     snapshot.dropped > 0
       ? `<p class="debug-panel__line"><span class="debug-panel__value">kept ${snapshot.kept}/${snapshot.capacity} · dropped ${snapshot.dropped}</span></p>`
       : '';
-  const borrowed = `${dropLine}${traceLine}<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
+  const borrowed = `${dropLine}${traceLine}${recentLines}<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
   if (audit.ok) {
     // (2026-12-31, Main) THE COUNTER COMES FIRST. The audit asks "is a page on screen with
     // nothing" and reads ok even when a page BORROWED a pitch, because the substitution happens
