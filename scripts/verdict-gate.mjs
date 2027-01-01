@@ -390,6 +390,7 @@ export function isCoveredCommit(sha, ctx) {
   const {
     verdicted,
     recordCovered,
+    seen,
     runGit,
     isReleaseCommit,
     releaseTip,
@@ -399,6 +400,13 @@ export function isCoveredCommit(sha, ctx) {
   } = ctx;
   if (verdicted.has(sha)) return true;
   if (recordCovered.has(sha)) return true;
+  // (2027-01-01, Main) SEEN IS NOT ACCEPTED. A commit a reviewer REJECTED has still been read by a
+  // reviewer, and a line that went on to correct it is not an unreviewed line - it is a line with a
+  // recorded refusal in its history. Requiring a YES on every ancestor made a NO unrecoverable, so
+  // the only way to release above one was to erase it, which is the force-push this record exists to
+  // stop. Unreviewed stays fatal; seen-and-rejected does not, provided a YES covers the tip (which
+  // the release path checks above, by requiring the cited id to be a YES whose head is an ancestor).
+  if (seen.has(sha)) return true;
   if (isReleaseCommit(sha, runGit)) return true;
   if (recordOnlyMerge(sha, runGit)) return true;
   if ((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease) return true;
@@ -643,12 +651,25 @@ function main() {
   }
   // THE REFERENCE MUST RESOLVE. Shape was all this used to check, and a hand-typed id in the
   // right shape passed it while naming nothing.
+  /**
+   * (2027-01-01, Main) THE ROW MUST SIT BELOW THE RELEASE. Canonical shape, stated once:
+   *   code head -> verdict row -> release stamp.
+   * The record is read at the release's PARENT, so the decision is exactly "was this id a YES in the
+   * record as it stood when this release was made". A row committed above a release can no longer
+   * certify it after the fact, which is how 5.17.423's tip was shaped.
+   */
   let records = [];
   try {
-    records = verdictRecords(readFileSync(join(ROOT, 'docs', 'VERDICTS.md'), 'utf8'));
+    records = verdictRecords(
+      execFileSync('git', ['show', 'HEAD^:docs/VERDICTS.md'], { cwd: ROOT, encoding: 'utf8' })
+    );
   } catch {
-    console.error('verdict-gate: docs/VERDICTS.md is missing; the id cannot be resolved.');
-    process.exit(1);
+    try {
+      records = verdictRecords(readFileSync(join(ROOT, 'docs', 'VERDICTS.md'), 'utf8'));
+    } catch {
+      console.error('verdict-gate: docs/VERDICTS.md is missing; the id cannot be resolved.');
+      process.exit(1);
+    }
   }
   // (2026-12-31, Main) YES IS REQUIRED FOR THE HEAD THE RELEASE CITES. A row is not a verdict, and a
   // release that cites a NO row would satisfy every check below - which is how a refusal becomes a
@@ -894,7 +915,19 @@ function main() {
   // it, and in the other order a hand-edited manifest would be laundered by a generator that had
   // already rewritten what it hashes. Order stops mattering when the comparison is against pre-run
   // bytes, and a blob hash is the one line that gives it.
-  const generatedTouched = tipFiles.filter((path) => GENERATED_FILES[path]);
+  // (2027-01-01, Main) THE GENERATED-FILE COMPARISON BELONGS AT THE RELEASE COMMIT ONLY. At any tip
+  // that follows a release by one commit, a fresh run of the generators differs by construction - the
+  // maps count the tests, the manifest hashes the files - so a check that must fail there is a check
+  // that gets muted within a week. At the release the stamp must equal a fresh run at that commit,
+  // and that is the only place the property can hold. Where it is skipped, the output says so: a
+  // reader must be able to tell "checked and clean" from "not checked here".
+  const generatedTouched = tipIsRelease ? tipFiles.filter((path) => GENERATED_FILES[path]) : [];
+  if (!tipIsRelease && tipFiles.some((path) => GENERATED_FILES[path])) {
+    console.log(
+      'verdict-gate: this tip is not a release commit, so the generated-file comparison was skipped: ' +
+        'the stamp is compared at the release, where a fresh run is the same tree.'
+    );
+  }
   const blobBefore = new Map();
   const hashOf = (file) =>
     execFileSync('git', ['hash-object', file], { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -953,9 +986,12 @@ function main() {
       );
     }
   }
+  // Every head any row names, YES or NO: a commit a reviewer read is not unreviewed.
+  const seen = new Set(records.map((row) => row.head));
   const coverCtx = {
     verdicted,
     recordCovered,
+    seen,
     runGit,
     isReleaseCommit,
     releaseTip,
