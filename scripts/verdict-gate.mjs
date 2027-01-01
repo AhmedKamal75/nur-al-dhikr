@@ -775,6 +775,11 @@ function main() {
       !verdicted.has(sha) &&
       !recordCovered.has(sha) &&
       !isReleaseCommit(sha, runGit) &&
+      // (2027-01-01, Main) A RECORD-ONLY MERGE IS THE RECORD. The rule allows a merge whose own work
+      // is docs/VERDICTS.md to land a verdicted head; without this the merge commit itself is then
+      // reported as unverdicted and the rule cannot do the one thing it exists for. It is covered
+      // the way a record commit is: the rows it carries are the rows of the head it lands.
+      !(isMerge && sha === tip && landing.ownRecordOnly) &&
       !((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease)
   );
   if (unreviewed.length) {
