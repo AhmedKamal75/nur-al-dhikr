@@ -282,7 +282,15 @@ export function initialState() {
     },
     // (v5.3.0) Offline-library batch jobs. Ephemeral: progress resets on
     // reload; completion lands in settings.offline (persisted) per group.
-    offlineJobs: { running: false, group: null, done: 0, total: 0, failed: 0, quota: null },
+    offlineJobs: {
+      running: false,
+      group: null,
+      done: 0,
+      total: 0,
+      failed: 0,
+      stopped: false,
+      quota: null,
+    },
     // (CR-99) measured cache contents for the Offline rows; never persisted.
     offlineProbe: null,
     // (C75) true only when a check actually failed after a cache clear, so the

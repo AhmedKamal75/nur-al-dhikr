@@ -73,6 +73,7 @@ test('progress slice: defaults, sanitize, no-op identity', () => {
     done: 0,
     total: 0,
     failed: 0,
+    stopped: false,
     quota: null,
   });
   store.dispatch(
@@ -84,6 +85,7 @@ test('progress slice: defaults, sanitize, no-op identity', () => {
     done: 0,
     total: 0,
     failed: 1,
+    stopped: false,
     quota: null,
   });
   const s = store.getState();
