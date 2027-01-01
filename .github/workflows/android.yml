@@ -12,6 +12,18 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android.yml"
+  # (1 January 2027) NIGHTLY, because a green rots. This workflow is path-filtered to
+  # android/**, so it runs when the app changes and not otherwise - which means the app
+  # is proven against whatever the toolchain and the emulator image were on the day it
+  # last changed. An AGP, SDK or runner-image update can break the build with nothing in
+  # this repository moving, and nobody would know until the next android change, which
+  # may be days away and will be blamed for it.
+  #
+  # Scheduled workflows run only from the DEFAULT BRANCH, so this line does nothing
+  # until it is on main. It costs about 5.5 minutes of wall clock: build 3m00s and the
+  # emulator job 5m16s in parallel, measured on run 53112881962 at 2c677ba.
+  schedule:
+    - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
       tablet:
