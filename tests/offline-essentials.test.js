@@ -175,3 +175,13 @@ test('the essentials switch is structurally primary, before storage-meter detail
     /offline-essentials--primary[\s\S]*border-inline-start: 3px solid var\(--color-primary\)/
   );
 });
+
+test('the essentials card says it once, beside the switch it describes', () => {
+  const view = read('js/views/offline.js');
+  const hits = view.split("t('offline.essentialsBody'").length - 1;
+  assert.equal(
+    hits,
+    1,
+    'the paragraph renders once, in the row label beside the switch, not also above the toggle'
+  );
+});

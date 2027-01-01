@@ -319,7 +319,7 @@ export const ar = {
   'audio.offlineBadge': 'دون اتصال',
   // v5.3.0: offline library (one-tap bulk text downloads)
   'nav.offline': 'المكتبة دون اتصال',
-  'offline.lead': 'حمّل كل الكتب مرة واحدة، ثم اقرأ في أي مكان — دون حاجة للاتصال.',
+  'offline.lead': 'نزّل الكتب مرة واحدة، ثم اقرأ في أي مكان — دون حاجة للاتصال.',
   'offline.downloadAll': 'تحميل الكل (نحو {size})',
   'offline.groupAbout': 'نحو {size}',
   'offline.stop': 'إيقاف',

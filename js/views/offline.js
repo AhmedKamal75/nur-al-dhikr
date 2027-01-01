@@ -257,7 +257,6 @@ export function renderOffline(state) {
 
     <section class="offline-essentials offline-essentials--primary">
       <div class="panel__header"><h2>${t('offline.essentialsLabel', lang)}</h2></div>
-      <p class="panel__subtext">${t('offline.essentialsBody', lang, { size: essentialsSize })}</p>
       <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
         <span class="mushaf-sheet__label">${essentialsAuto ? escapeHTML(t('offline.essentialsBody', lang, { size: essentialsSize })) : escapeHTML(t('offline.essentialsOff', lang))}</span>
         <span class="switch">
