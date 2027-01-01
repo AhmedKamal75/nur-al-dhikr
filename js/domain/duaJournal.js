@@ -28,13 +28,27 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export function duaMonthStats(entries, now = new Date()) {
   const list = Array.isArray(entries) ? entries : [];
   const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const monthOf = (ms) => {
+    const d = new Date(ms);
+    if (Number.isNaN(d.getTime())) return '';
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  };
   let total = 0;
   let answered = 0;
   for (const e of list) {
-    if (!e || typeof e !== 'object' || typeof e.date !== 'string') continue;
-    if (!e.date.startsWith(prefix)) continue;
-    total += 1;
-    if (e.answered === true) answered += 1;
+    if (!e || typeof e !== 'object') continue;
+    // (2027-01-01) THE TWO NUMBERS COUNT TWO DIFFERENT EVENTS, WHICH IS WHAT THEIR LABELS SAY.
+    // Both were filtered by `date` - the day the dua was WRITTEN - so a dua written in November
+    // and answered on 1 January read "Entries: 0 - answered: 0 this month" beside its own
+    // "Answered" badge, and a December answer counted as January. The entry count keeps the
+    // written date; the answered count uses the answer's own timestamp. A row that predates
+    // answeredTs has no answer date to read, so it is counted in the month it was written rather
+    // than dropped - the only timestamp it has.
+    if (typeof e.date === 'string' && e.date.startsWith(prefix)) total += 1;
+    if (e.answered !== true) continue;
+    const answeredMonth = Number.isFinite(e.answeredTs) ? monthOf(e.answeredTs) : '';
+    const month = answeredMonth || (typeof e.date === 'string' ? e.date.slice(0, 7) : '');
+    if (month === prefix) answered += 1;
   }
   return { total, answered };
 }

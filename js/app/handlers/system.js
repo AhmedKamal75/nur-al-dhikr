@@ -25,7 +25,7 @@ import { actions, dryRunRestore, persistedSnapshot, store } from '../../core/sta
 import { clampSliderNum } from '../inputs.js';
 import { buildMushafSettingsPanel } from '../../views/tafsirPanel.js';
 import { buildReciterPick } from './quranAudio.js';
-import { dryRunVerdict } from '../../services/dataHealth.js';
+import { dryRunVerdict, hasBackup } from '../../services/dataHealth.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { setAudioMuted } from '../audioEngine.js';
 import { moveHomePanel } from '../../domain/homePanels.js';
@@ -414,6 +414,17 @@ export const clickHandlers = {
   // would produce, through the same sanitizer a restore applies, in a
   // pure sandboxed read. The result renders inline in the Data panel.
   'verify-backup': () => {
+    // (2027-01-01) THE CHECK MUST LOOK AT THE THING IT NAMES. With no backup on this device the
+    // screen still answered "Restore check passed - your backup would restore cleanly", because
+    // the dry run measures the live state and never reads backupMeta. A reader pressed Verify,
+    // read "passed" and never exported. The refusal uses the sentence the same panel already
+    // shows when there is no export, so the two lines cannot disagree.
+    const before = store.getState();
+    if (!hasBackup(before.backupMeta)) {
+      store.dispatch(actions.setDataHealthDryRun(null));
+      showToast(t('settings.dataBackupNever', before.settings.language));
+      return;
+    }
     const report = dryRunRestore(persistedSnapshot(store.getState()));
     store.dispatch(actions.setDataHealthDryRun(report));
     const verdict = dryRunVerdict(report);

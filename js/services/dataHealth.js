@@ -23,6 +23,16 @@ import { formatBytes as canonicalFormatBytes } from '../core/utils.js';
 const DAY_MS = 86400000;
 
 /** Whole days since `ts`, or null when never backed up / junk input. */
+/**
+ * (2027-01-01) IS THERE A BACKUP TO VERIFY? The restore check measures the live state and used to
+ * answer "your backup would restore cleanly" on a device where the same screen said "Last backup:
+ * never" - a reader pressed Verify, read "passed" and never exported. This is the one fact the
+ * check has to look at, kept pure so the refusal is testable without a DOM.
+ */
+export function hasBackup(meta) {
+  return !!meta && Number.isFinite(meta.lastBackupAt);
+}
+
 export function daysSinceBackup(ts, now = new Date()) {
   if (typeof ts !== 'number' || !Number.isFinite(ts) || ts <= 0) return null;
   if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
