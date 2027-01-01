@@ -20,6 +20,8 @@ import path from 'node:path';
 import { DEFAULT_SETTINGS } from '../js/core/config.js';
 import { sanitizeSettings } from '../js/core/config/sanitize.js';
 import { essentialsAutoBlocker, ESSENTIAL_GROUPS_TEST } from '../js/app/offlineJobs.js';
+import { renderOffline } from '../js/views/offline.js';
+import { t } from '../js/core/i18n.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -197,6 +199,53 @@ test('neither storage line asks the reader for a quota the browser invented', ()
         `${lang} ${key} still shows a denominator: quota is a per-origin budget, not free space`
       );
       assert.ok(line.includes('{used}'), `${lang} ${key} lost the number it exists to show`);
+    }
+  }
+});
+
+/**
+ * (2027-01-01) THE DESCRIPTION RENDERS IN BOTH STATES, AND THAT IS THE POINT.
+ *
+ * The card used to swap its whole sentence with the switch: on, the reader got
+ * the description and the ~8 MB figure; off, the state where the reader is
+ * actually deciding, got a status line and no figure. The guard above counts
+ * renderings in the source and was satisfied by that, because the state lost
+ * its text entirely rather than duplicating it. So this case renders the view
+ * with the switch off and asks for the number.
+ */
+function offlineState(over = {}, lang = 'en') {
+  return {
+    settings: { language: lang, ...over.settings },
+    reminders: [],
+    profiles: [],
+    activeProfile: 'main',
+    statistics: { totalRecitations: 0 },
+    favorites: [],
+    history: [],
+    collections: [],
+    backupMeta: { lastBackupAt: null, lastAutoBackupAt: null, lastAutoBackupBytes: null },
+    offlineJobs: { running: false, group: null, done: 0, total: 0, failed: 0, quota: null },
+  };
+}
+
+test('the description and its size render in both states of the switch', () => {
+  for (const lang of ['en', 'ar']) {
+    for (const auto of [true, false]) {
+      const html = renderOffline(offlineState({ settings: { offlineEssentialsAuto: auto } }, lang));
+      const [before, after] = t('offline.essentialsBody', lang, { size: '@@SIZE@@' }).split(
+        '@@SIZE@@'
+      );
+      assert.ok(before && after, `${lang}: the description has a size placeholder to find`);
+      const occurrences = html.split(before).length - 1;
+      assert.equal(occurrences, 1, `${lang}, auto=${auto}: the description renders exactly once`);
+      assert.ok(
+        html.includes(before) && html.includes(after),
+        `${lang}, auto=${auto}: the size is there`
+      );
+      const status = auto ? t('offline.essentialsOn', lang) : t('offline.essentialsOff', lang);
+      assert.ok(html.includes(status), `${lang}, auto=${auto}: the row says which state it is in`);
+      const other = auto ? t('offline.essentialsOff', lang) : t('offline.essentialsOn', lang);
+      assert.ok(!html.includes(other), `${lang}, auto=${auto}: the row says one state, not both`);
     }
   }
 });

@@ -402,6 +402,7 @@ export const en = {
   'offline.essentialsBody':
     'Nūr al-Dhikr downloads the Qur’an text and the whole mushaf once (about {size}), so they open with no connection at all. Turn it off to download only what you choose.',
   'offline.essentialsOff': 'Automatic offline download is off.',
+  'offline.essentialsOn': 'Automatic offline download is on.',
   'offline.essentialsAlready': 'The Qur’an and mushaf are already downloaded for offline use.',
   'offline.clearStudy': 'Clear downloaded study data',
   'offline.clearStudyBody':
