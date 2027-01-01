@@ -24,6 +24,7 @@
  * Usage: node scripts/verdict-gate.mjs [--ref <sha>]
  */
 import { execFileSync } from 'node:child_process';
+import { GENERATORS, MARKERS } from './bump-version.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,9 +156,19 @@ export function isReleaseCommit(sha, run) {
 
 export function recordOnlyCommit(sha, records, run) {
   const message = run(['log', '-1', '--format=%B', sha]);
-  const named = message.match(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/m);
-  if (!named) return { ok: false, why: 'no "Verdict: <id>" trailer' };
-  const id = named[1];
+  // (2027-01-01, Main) A RECORD COMMIT RECORDS VERDICTS IN THE PLURAL. This read the FIRST Verdict
+  // trailer, so a commit carrying a NO and a YES was decided by whichever came first - an ordered
+  // field standing in for the whole meaning of a commit, which is a hand list in disguise. Every
+  // trailer is read and the commit is a valid row commit when at least one of them is a YES for a
+  // head at or below it. The NO trailers on it are history being written down.
+  const trailers = [...message.matchAll(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/gm)].map(
+    (match) => match[1]
+  );
+  if (!trailers.length) return { ok: false, why: 'no "Verdict: <id>" trailer' };
+  const id =
+    trailers.find((candidate) =>
+      records.some((row) => row.id === candidate && /^YES/i.test(String(row.verdict || '').trim()))
+    ) ?? trailers[0];
   const rows = records.filter((row) => row.id === id);
   if (!rows.length) return { ok: false, why: `${id} has no row in docs/VERDICTS.md` };
   for (const row of rows) {
@@ -168,22 +179,25 @@ export function recordOnlyCommit(sha, records, run) {
       ancestor = false;
     }
     if (!ancestor) continue;
-    // Measure from the nearest release commit between the verdicted head and this commit when
-    // there is one: a record commit that follows a release is recording THAT release, and the
-    // release's own code changes were reviewed when it was verdicted as the tip.
-    let from = row.head;
-    const range = run(['rev-list', '--ancestry-path', `${row.head}..${sha}`])
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .reverse();
-    for (const candidate of range) {
-      // (2027-01-01, Main) THE BASE IS THE LAST COMMIT THAT WAS A PURE STAMP. A commit that moves the
-      // version and carries work is not one - isReleaseCommit answers false for it - so the base does
-      // not move up to it and the commit stays in the range that needs verdicts. That is the answer
-      // to "which base does a work-carrying release leave behind": the previous stamp, unchanged.
-      if (isReleaseCommit(candidate, run)) from = candidate;
+    /**
+     * (2027-01-01, Main) A COMMIT IS WHAT IT CHANGED, SO A RECORD COMMIT IS MEASURED AGAINST ITS OWN
+     * PARENT. This walked back to the last pure stamp, which conflated "what this commit did" with
+     * "what has landed since the last release" - so a docs-only row commit was refused for files a
+     * merge below it had brought, and no trailer could cover it. The anti-smuggle property is
+     * unchanged and is proven separately: a row commit that also edits a code file is still refused,
+     * because its own parent's diff contains that file.
+     */
+    // (2027-01-01, Main) A RECORD COMMIT THAT IS ALSO A MERGE IS REFUSED OUTRIGHT. Measured against
+    // its first parent, a file introduced through the second parent never appears in the path list;
+    // the coverage loop still catches the commit, but knowing about a hole is not the same as closing
+    // it. This workflow produces merges - one was made when main moved under the release branch - so
+    // the shape is reachable rather than theoretical.
+    const parentCount =
+      run(['rev-list', '--parents', '-n', '1', sha]).trim().split(/\s+/).length - 1;
+    if (parentCount > 1) {
+      return { ok: false, why: 'a record commit cannot be a merge' };
     }
+    const from = `${sha}^1`;
     const files = run(['diff', '--name-only', from, sha]).trim().split('\n').filter(Boolean);
     const outside = files.filter((file) => !file.startsWith('docs/'));
     if (outside.length) {
@@ -213,22 +227,10 @@ export function recordOnlyCommit(sha, records, run) {
      * later head on the same line has since taken a NO on. Any NO row whose head is a descendant of
      * the cited head and an ancestor of this commit refuses the trailer.
      */
-    const superseded = records.find((other) => {
-      if (!/^NO\b/i.test(String(other.verdict || '').trim())) return false;
-      let afterCited = true;
-      let beforeThis = true;
-      try {
-        run(['merge-base', '--is-ancestor', row.head, other.head]);
-      } catch {
-        afterCited = false;
-      }
-      try {
-        run(['merge-base', '--is-ancestor', other.head, sha]);
-      } catch {
-        beforeThis = false;
-      }
-      return afterCited && beforeThis;
-    });
+    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. Recording a NO
+    // is not releasing anything, and applying the rule here refused the very commit that wrote a NO
+    // down beside the YES that replaced it. The rule itself lives on the release path below, which is
+    // where an approval is spent.
     const cited = String(row.verdict || '').trim();
     // (2026-12-31, the reviewer) THE TRAILER PATH DID NOT RUN THE QUOTE RULE. quoteProblem was
     // applied to the release note's row and to nothing else, so row 67's own sentence - the one
@@ -242,12 +244,6 @@ export function recordOnlyCommit(sha, records, run) {
     // The old message sent the next reader looking for a head that does not exist.
     if (/^NO\b/i.test(cited) || row.no === true) {
       return { ok: false, why: `${id} is a NO, not a YES, and cannot cover anything` };
-    }
-    if (superseded) {
-      return {
-        ok: false,
-        why: `${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it`,
-      };
     }
     // (2026-12-31, the reviewer) THE RECORD PATH COULD REWRITE A SHIPPED LINE. The tip path refuses a
     // docs change that loses or rewrites a line; this path checked only that paths start with docs/
@@ -389,6 +385,7 @@ export function isCoveredCommit(sha, ctx) {
   const {
     verdicted,
     recordCovered,
+    seen = new Set(),
     runGit,
     isReleaseCommit,
     releaseTip,
@@ -398,6 +395,13 @@ export function isCoveredCommit(sha, ctx) {
   } = ctx;
   if (verdicted.has(sha)) return true;
   if (recordCovered.has(sha)) return true;
+  // (2027-01-01, Main) SEEN IS NOT ACCEPTED. A commit a reviewer REJECTED has still been read by a
+  // reviewer, and a line that went on to correct it is not an unreviewed line - it is a line with a
+  // recorded refusal in its history. Requiring a YES on every ancestor made a NO unrecoverable, so
+  // the only way to release above one was to erase it, which is the force-push this record exists to
+  // stop. Unreviewed stays fatal; seen-and-rejected does not, provided a YES covers the tip (which
+  // the release path checks above, by requiring the cited id to be a YES whose head is an ancestor).
+  if (seen.has(sha)) return true;
   if (isReleaseCommit(sha, runGit)) return true;
   if (recordOnlyMerge(sha, runGit)) return true;
   if ((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease) return true;
@@ -447,27 +451,25 @@ export function verdictIdOf(entry) {
  * judged at all - it is re-derived, because a hand-edited hash table passes every path test ever
  * written and fails regeneration.
  */
-export const MARKER_FILES = new Set([
-  // data/manifest.json is generated, not a marker: its hashes move whenever whats-new.json moves,
-  // which is a real change and not a version string. Test 2 re-derives it, and a test that refuses
-  // the honest release is as broken as one that passes the dishonest one.
-  'js/core/config.js',
-  'manifest.json',
-  'package-lock.json',
-  'package.json',
-  'sw.js',
-]);
+/**
+ * (2027-01-01, Main) THE STAMP SET IS DERIVED, NOT KEPT BY HAND. This was a hand list and it was
+ * short by the two files scripts/agent-map.mjs writes, so every release commit read as "carries
+ * work" and 421, 422 and 423 were refused by their own gate. scripts/bump-version.mjs now declares
+ * what it writes; these sets are built from that declaration, and the check below fails loudly if a
+ * declared output is not a node invocation the gate can re-derive.
+ */
+export const MARKER_FILES = new Set(MARKERS.map((marker) => marker.file));
+export const GENERATED_FILES = Object.fromEntries(
+  GENERATORS.flatMap(({ run: [cmd, args], outputs }) =>
+    outputs.map((file) => [file, cmd === 'node' ? args : null])
+  )
+);
 export const DOC_FILES = new Set([
   'CHANGELOG.md',
   'docs/BACKLOG.md',
   'docs/RELEASES.md',
   'docs/VERDICTS.md',
 ]);
-export const GENERATED_FILES = {
-  'data/manifest.json': ['scripts/data-manifest.mjs', '--write'],
-  'data/whats-new.json': ['scripts/whats-new.mjs', '--write'],
-  'tests/app-shell-hashes.json': ['scripts/snapshot-shell.mjs'],
-};
 
 /** The parent's text with the old version put where the new one goes. Anything else survives. */
 /**
@@ -644,12 +646,42 @@ function main() {
   }
   // THE REFERENCE MUST RESOLVE. Shape was all this used to check, and a hand-typed id in the
   // right shape passed it while naming nothing.
+  /**
+   * (2027-01-01, Main) THE ROW MUST SIT BELOW THE RELEASE. Canonical shape, stated once:
+   *   code head -> verdict row -> release stamp.
+   * The record is read at the release's PARENT, so the decision is exactly "was this id a YES in the
+   * record as it stood when this release was made". A row committed above a release can no longer
+   * certify it after the fact, which is how 5.17.423's tip was shaped.
+   */
+  // A MERGE TIP LANDS ITS OWN ROW, so reading below it would hide the record it exists to carry. A
+  // plain tip is judged against the record as it stood at its parent: that is what makes a row
+  // committed above a release unable to certify it after the fact.
+  let tipParents = [];
+  try {
+    tipParents = execFileSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    })
+      .trim()
+      .split(/\s+/)
+      .slice(1);
+  } catch {
+    // Not a repository (a fixture with only files in it): fall back to the working tree below.
+    tipParents = [];
+  }
+  const recordRef = tipParents.length > 1 ? 'HEAD:docs/VERDICTS.md' : 'HEAD^:docs/VERDICTS.md';
   let records = [];
   try {
-    records = verdictRecords(readFileSync(join(ROOT, 'docs', 'VERDICTS.md'), 'utf8'));
+    records = verdictRecords(
+      execFileSync('git', ['show', recordRef], { cwd: ROOT, encoding: 'utf8' })
+    );
   } catch {
-    console.error('verdict-gate: docs/VERDICTS.md is missing; the id cannot be resolved.');
-    process.exit(1);
+    try {
+      records = verdictRecords(readFileSync(join(ROOT, 'docs', 'VERDICTS.md'), 'utf8'));
+    } catch {
+      console.error('verdict-gate: docs/VERDICTS.md is missing; the id cannot be resolved.');
+      process.exit(1);
+    }
   }
   // (2026-12-31, Main) YES IS REQUIRED FOR THE HEAD THE RELEASE CITES. A row is not a verdict, and a
   // release that cites a NO row would satisfy every check below - which is how a refusal becomes a
@@ -685,6 +717,54 @@ function main() {
     process.exit(1);
   }
   console.log(`verdict-gate: ${version} cites ${id} on ${record.head}: "${record.verdict.trim()}"`);
+
+  /**
+   * (2027-01-01, Main) A SUPERSEDED APPROVAL DOES NOT CARRY. Rows accumulate, so a YES on an ancestor
+   * still resolves - and without this, a release could cite an approval that a later NO on a
+   * descendant head has since withdrawn. The rule is about RELEASING, so it runs here and only here:
+   * a record commit may write a NO down, and this refuses to spend the YES it replaced.
+   */
+  const superseded = records.find((other) => {
+    if (!/^NO\b/i.test(String(other.verdict || '').trim())) return false;
+    let afterCited = true;
+    let beforeThis = true;
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', record.head, other.head], {
+        cwd: ROOT,
+        stdio: 'pipe',
+      });
+    } catch {
+      afterCited = false;
+    }
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', other.head, 'HEAD'], {
+        cwd: ROOT,
+        stdio: 'pipe',
+      });
+    } catch {
+      beforeThis = false;
+    }
+    return afterCited && beforeThis;
+  });
+  // (2027-01-01, the reviewer) THE LIMIT OF THIS CHECK, SAID WHERE IT IS WRITTEN: it walks ANCESTRY, so
+  // a NO whose commit was squashed before landing cannot be seen. What is lost is the LINK, not the
+  // rejection - the row stays in docs/VERDICTS.md, which is the point of that file, but it names a sha
+  // that appears in no history, so nothing can tell whether the content it refused landed under
+  // another name. That is the sharper version of the sentence and it is the true one.
+  //
+  // AND THE SAME BLINDNESS SITS IN A SECOND RULE: openNoRows below filters on isOnMain(row.head), so a
+  // squashed NO's head is not on main there either and the repaired-forward rule skips it too. Both NO
+  // rules share one ancestor test; fixing one is not fixing the other.
+  //
+  // The gate is only as good as the rule that NO'd heads are not squashed away. If you are reaching
+  // for a squash, read this first.
+  if (superseded) {
+    console.error(
+      `verdict-gate: ${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it.`
+    );
+    console.error('verdict-gate: an approval that a later NO withdrew cannot release anything.');
+    process.exit(1);
+  }
 
   // AND IT MUST BE A VERDICT ABOUT THIS LINE OF WORK: the head it was given on has to be in this
   // commit's history, so a verdict for an abandoned branch cannot certify a release.
@@ -895,7 +975,30 @@ function main() {
   // it, and in the other order a hand-edited manifest would be laundered by a generator that had
   // already rewritten what it hashes. Order stops mattering when the comparison is against pre-run
   // bytes, and a blob hash is the one line that gives it.
-  const generatedTouched = tipFiles.filter((path) => GENERATED_FILES[path]);
+  // (2027-01-01, Main) THE GENERATED-FILE COMPARISON BELONGS AT THE RELEASE COMMIT ONLY. At any tip
+  // that follows a release by one commit, a fresh run of the generators differs by construction - the
+  // maps count the tests, the manifest hashes the files - so a check that must fail there is a check
+  // that gets muted within a week. At the release the stamp must equal a fresh run at that commit,
+  // and that is the only place the property can hold. Where it is skipped, the output says so: a
+  // reader must be able to tell "checked and clean" from "not checked here".
+  const tipIsRelease =
+    tipFiles.length > 0 &&
+    tipVersion !== '' &&
+    tipVersion !== parentVersion &&
+    !problems.length &&
+    !notStamp.length;
+
+  // The test is "does this commit move the version", not "is it a pure stamp": a release that carries
+  // work still has to carry a stamp that matches a fresh run, and it is only ordinary tips - which by
+  // construction follow a release by commits the generators have not seen - that cannot.
+  const movesVersion = tipVersion !== '' && tipVersion !== parentVersion;
+  const generatedTouched = movesVersion ? tipFiles.filter((path) => GENERATED_FILES[path]) : [];
+  if (!movesVersion && tipFiles.some((path) => GENERATED_FILES[path])) {
+    console.log(
+      'verdict-gate: this tip is not a release commit, so the generated-file comparison was skipped: ' +
+        'the stamp is compared at the release, where a fresh run is the same tree.'
+    );
+  }
   const blobBefore = new Map();
   const hashOf = (file) =>
     execFileSync('git', ['hash-object', file], { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -934,12 +1037,6 @@ function main() {
       console.error(`verdict-gate: could not restore ${file} after the regeneration test.`);
     }
   }
-  const tipIsRelease =
-    tipFiles.length > 0 &&
-    tipVersion !== '' &&
-    tipVersion !== parentVersion &&
-    !problems.length &&
-    !notStamp.length;
 
   // Every OTHER commit between the verdicted head and the tip needs a row of its own.
   const runGit = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
@@ -954,9 +1051,12 @@ function main() {
       );
     }
   }
+  // Every head any row names, YES or NO: a commit a reviewer read is not unreviewed.
+  const seen = new Set(records.map((row) => row.head));
   const coverCtx = {
     verdicted,
     recordCovered,
+    seen,
     runGit,
     isReleaseCommit,
     releaseTip,

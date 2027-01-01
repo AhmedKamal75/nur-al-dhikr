@@ -51,6 +51,8 @@ test('the gate exits non-zero on a paraphrased row, and says which row', () => {
   mkdirSync(join(dir, 'docs'), { recursive: true });
   mkdirSync(join(dir, 'scripts'), { recursive: true });
   cpSync(join(ROOT, 'scripts', 'verdict-gate.mjs'), join(dir, 'scripts', 'verdict-gate.mjs'));
+  // The gate now imports the bump's declaration, so the fixture needs that file beside it.
+  cpSync(join(ROOT, 'scripts', 'bump-version.mjs'), join(dir, 'scripts', 'bump-version.mjs'));
   writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v5.17.409';\n");
   writeFileSync(
     join(dir, 'docs', 'RELEASES.md'),

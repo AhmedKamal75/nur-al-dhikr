@@ -34,6 +34,8 @@ function fixture() {
   for (const sub of ['scripts', 'docs', 'js', 'tests'])
     mkdirSync(join(dir, sub), { recursive: true });
   cpSync(join(ROOT, 'scripts', 'verdict-gate.mjs'), join(dir, 'scripts', 'verdict-gate.mjs'));
+  // The gate now imports the bump's declaration, so the fixture needs that file beside it.
+  cpSync(join(ROOT, 'scripts', 'bump-version.mjs'), join(dir, 'scripts', 'bump-version.mjs'));
   // A generator that writes a fixed snapshot, so the release's corrupted one is provably not what
   // its generator writes rather than merely missing.
   writeFileSync(
@@ -100,6 +102,69 @@ function fixture() {
   const row = git(['rev-parse', 'HEAD']).trim();
   return { dir, git, release, row };
 }
+
+test('a release that hand-edits a declared generated output is refused for it', () => {
+  // (2027-01-01, Main) A declared generated output is exempt from the docs in-place-edit rule because
+  // its authority is REGENERATION, which is a stronger test. This is the other half of that ruling: the
+  // exemption is not a licence to hand-edit. The fixture ships a stub agent-map that writes a fixed map
+  // and a release that writes a different one by hand, so the file provably does not equal a fresh run.
+  const dir = mkdtempSync(join(tmpdir(), 'generated-hand-edit-'));
+  try {
+    for (const sub of ['scripts', 'docs', 'js', 'tests'])
+      mkdirSync(join(dir, sub), { recursive: true });
+    cpSync(join(ROOT, 'scripts', 'verdict-gate.mjs'), join(dir, 'scripts', 'verdict-gate.mjs'));
+    cpSync(join(ROOT, 'scripts', 'bump-version.mjs'), join(dir, 'scripts', 'bump-version.mjs'));
+    writeFileSync(
+      join(dir, 'scripts', 'agent-map.mjs'),
+      "import { writeFileSync } from 'node:fs';\n" +
+        "writeFileSync('docs/AGENT-MAP.md', '# map\\n\\n- tests: 1\\n');\n" +
+        "writeFileSync('docs/agent-map-full.md', '# full\\n');\n"
+    );
+    const git = (args) =>
+      execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', ...args], {
+        cwd: dir,
+        encoding: 'utf8',
+      });
+    writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v9.9.8';\n");
+    writeFileSync(join(dir, 'package.json'), '{"version":"9.9.8"}\n');
+    writeFileSync(join(dir, 'docs', 'AGENT-MAP.md'), '# map\n\n- tests: 1\n');
+    writeFileSync(join(dir, 'docs', 'agent-map-full.md'), '# full\n');
+    writeFileSync(
+      join(dir, 'docs', 'RELEASES.md'),
+      `# releases\n\n## v9.9.8 - base\n\nReviewed before the merge: ${ID_BASE}\n\n`
+    );
+    writeFileSync(join(dir, 'docs', 'VERDICTS.md'), '# Verdicts received\n');
+    git(['init', '-q', '-b', 'main']);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'base']);
+    const base = git(['rev-parse', 'HEAD']).trim();
+    writeFileSync(
+      join(dir, 'docs', 'VERDICTS.md'),
+      `# Verdicts received\n\n| ${ID_BASE} | ${base} | YES on ${base}. | Main | 2027-01-01 13:00 |\n`
+    );
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: the verdict on the base\n\nVerdict: ${ID_BASE}`]);
+    git(['update-ref', 'refs/remotes/origin/main', git(['rev-parse', 'HEAD']).trim()]);
+
+    writeFileSync(join(dir, 'sw.js'), "const VERSION = 'nur-al-dhikr-v9.9.9';\n");
+    writeFileSync(join(dir, 'package.json'), '{"version":"9.9.9"}\n');
+    // The hand edit: the generator writes "- tests: 1", the release writes "- tests: 2".
+    writeFileSync(join(dir, 'docs', 'AGENT-MAP.md'), '# map\n\n- tests: 2\n');
+    writeFileSync(
+      join(dir, 'docs', 'RELEASES.md'),
+      `# releases\n\n## v9.9.9 - a map\n\nReviewed before the merge: ${ID_BASE}\n\n## v9.9.8 - base\n\nReviewed before the merge: ${ID_BASE}\n\n`
+    );
+    git(['add', '-A']);
+    git(['commit', '-qm', 'release: 9.9.9 - a map']);
+    const release = git(['rev-parse', 'HEAD']).trim();
+
+    const run = gateAt(dir, release);
+    assert.notEqual(run.status, 0, 'a hand-edited generated output must be refused');
+    assert.match(run.stderr + run.stdout, /docs\/AGENT-MAP\.md is not what its generator writes/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 const gateAt = (dir, rev) => {
   execFileSync('git', ['checkout', '-q', rev], { cwd: dir });
