@@ -81,9 +81,26 @@ test('with nothing borrowed the panel does not invent a trace line', () => {
   assert.doesNotMatch(rows, /page \d/);
 });
 
-test('the ring is big enough that a swipe session does not halve it', () => {
+test('the ring holds a whole swipe session, so the record he sends is not half a record', () => {
+  // THE NUMBER THAT MATTERS IS HIS SESSION, NOT THE CONSTANT. On 1 January the ring ended at
+  // kept 400/400 with dropped 464 - 864 marks pushed and more than half of them gone. The
+  // assertion is that a session of that size fits with room to spare; a capacity that would
+  // drop that session again fails here whatever the constant is called.
+  const SESSION_THAT_DROPPED = 864;
   const snapshot = perfSnapshot();
-  assert.ok(snapshot.capacity >= 2000, `capacity is ${snapshot.capacity}`);
+  assert.ok(
+    snapshot.capacity >= SESSION_THAT_DROPPED,
+    `a session of ${SESSION_THAT_DROPPED} marks would drop ${SESSION_THAT_DROPPED - snapshot.capacity} of them at capacity ${snapshot.capacity}`
+  );
+});
+
+test('with nothing dropped the panel does not print a drop line', () => {
+  // A line that appears every session is a line that means nothing: "dropped 0" is the same
+  // fault as "wired, nothing yet". It is printed only when the ring actually lost something.
+  perfReset();
+  const rows = fitAuditRows({}, AUDIT_OK);
+  assert.doesNotMatch(rows, /dropped/);
+  assert.doesNotMatch(rows, /kept \d+\/\d+/);
 });
 
 test('a ring that dropped entries says so at the top of the panel', () => {

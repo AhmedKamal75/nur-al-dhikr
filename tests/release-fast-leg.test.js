@@ -24,6 +24,15 @@ import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+/** Temp files this test puts in the tree, so an interrupted run still cleans up. */
+const TEMP_FILES = new Set();
+process.on('exit', () => {
+  for (const file of TEMP_FILES) {
+    spawnSync('git', ['reset', '--', file], { cwd: ROOT, encoding: 'utf8' });
+    rmSync(file, { force: true });
+  }
+});
+
 const ROOT = join(import.meta.dirname, '..');
 const SCRIPT = join(ROOT, 'scripts', 'push-reviewed.mjs');
 const SOURCE = readFileSync(SCRIPT, 'utf8');
@@ -71,6 +80,11 @@ describe('the release path has a fast leg that actually blocks', () => {
     // untracked file and proved a property the gate no longer has.
     const bad = join(ROOT, 'tests', '.tmp-fast-leg-broken.js');
     writeFileSync(bad, 'const x = {a:1,b:2}\nexport default x\n');
+    // (2027-01-01, Main) THE TEARDOWN BELOW IS NOT ENOUGH WHEN THE RUN IS INTERRUPTED. A clean
+    // run leaves nothing behind - measured - but a process killed mid-test leaves the file
+    // staged as intent-to-add, and the next person's `git add -A` commits something nobody
+    // meant to. The exit hook covers a signal; the finally below still covers the ordinary path.
+    TEMP_FILES.add(bad);
     spawnSync('git', ['add', '-N', bad], { cwd: ROOT, encoding: 'utf8' });
     try {
       const result = run(['--only-fast-leg', '--pieces', 'format']);
@@ -79,6 +93,7 @@ describe('the release path has a fast leg that actually blocks', () => {
     } finally {
       spawnSync('git', ['reset', '--', bad], { cwd: ROOT, encoding: 'utf8' });
       rmSync(bad, { force: true });
+      TEMP_FILES.delete(bad);
     }
   });
 
