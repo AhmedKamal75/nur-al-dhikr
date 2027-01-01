@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 506
+- js modules: 322 — data files: 34 — tests: 507
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9683,6 +9683,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/android-assets-parity.test.js` — the native bundle is a copy, and nothing kept it honest. android/app/src/main/assets/ carries its own copy of libraries that also live in data/. They are identical today. Nothing in the build reg… (pins: —)
 - `tests/appBadge.test.js` — item 1 (App-badge API) gates: 1. badgeCountFor is pure and honest (remaining prayers → streak-at-risk → cleared), degrading to the full five on hostile state; (pins: `../js/core/state/streak.js`, `../js/core/utils.js`, `../js/services/appBadge.js`)
 - `tests/appEntry.test.js` — the entry-module link gate (v3.12). v3.10 shipped a broken app: js/app.js imported resolvePage from js/mushaf.js, but that export never existed, so the ENTRY MODULE failed (pins: —)
+- `tests/arabic-reference-line.test.js` — an Arabic reference line is Arabic. The card, the focus view and the share card all draw their citation from referencePartsFor, and the field they draw it from ships in English: a (pins: `../js/domain/localeContent.js`, `../js/domain/surahMeta.js`)
 - `tests/arabic-reference-surah.test.js` — the Arabic reference line names the surah, and a punctuation mark is not a citation. (v5.17.341) referencePartsFor dropped reference.book and reference.chapter in Arabic (pins: `../js/domain/localeContent.js`, `../js/domain/surahMeta.js`)
 - `tests/arabic-reserved-words.test.js` — row 107, made true by a test instead of a note. The app's Arabic has words already spoken for (docs/ARABIC-RESERVED-WORDS.md): تنبيه and إشعار are the notification field, ملاحظة is the reader's own n… (pins: —)
 - `tests/arabic-typeface.test.js` — the Arabic reading-text typeface choice (v5.17.16). The Mushaf has always had a typeface choice. The adhkar, the duas and the (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/settings.js`)

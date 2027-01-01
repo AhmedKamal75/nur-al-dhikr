@@ -294,6 +294,41 @@ export function narratorFor(item, lang) {
 }
 
 /**
+ * (2027-01-01) A corpus name in the `hadith` slot, which is a data fault.
+ *
+ * 99 cards in data/asma.json carry {"collection":"Quran & Sunnah",
+ * "hadith":"Tirmidhi 3507"}: the corpus sits inside the field meant for a
+ * number, so the Arabic line printed «القرآن الكريم · Tirmidhi ٣٥٠٧» — a Latin
+ * name inside an Arabic citation, which is the fault this file exists to stop.
+ * There is no generator in the tree for that file, so the data cannot be fixed
+ * at a pipeline; this is a BRIDGE, not the repair, and it says so here and in
+ * the commit that added it.
+ *
+ * The pattern is anchored to a closed list of the corpora this app ships and a
+ * number: never "any word before a number", because a hadith field that
+ * legitimately begins with a word would be mangled by that. When the data is
+ * repaired the bridge can go and nothing else changes.
+ */
+const CORPUS_IN_HADITH_SLOT = new Map([
+  ['tirmidhi', 'سنن الترمذي'],
+  ['bukhari', 'صحيح البخاري'],
+  ['muslim', 'صحيح مسلم'],
+  ['abu dawud', 'سنن أبي داود'],
+  ['nasai', 'سنن النسائي'],
+  ['ibn majah', 'سنن ابن ماجه'],
+  ['ahmad', 'مسند أحمد'],
+  ['malik', 'موطأ مالك'],
+]);
+
+/** 'Tirmidhi 3507' -> 'سنن الترمذي 3507', or null when the shape does not match. */
+function corpusInHadithSlot(hadith) {
+  const m = /^([A-Za-z][A-Za-z'\u2019 ]*?)\s+(\d{1,5})$/.exec(String(hadith || '').trim());
+  if (!m) return null;
+  const ar = CORPUS_IN_HADITH_SLOT.get(m[1].toLowerCase().replace(/\s+/g, ' ').trim());
+  return ar ? `${ar} ${m[2]}` : null;
+}
+
+/**
  * (v5.17.341) The surah number a Qur'anic reference points at, from whichever
  * field carries it. Cards in the tree use three shapes: chapter = "20" with the
  * ayah in hadith; "Quran 17:80" inside the collection; and a whole-surah card
@@ -363,7 +398,8 @@ export function referencePartsFor(item, lang, narratedByLabel = '') {
   }
   if (ref.hadith) {
     const hadith = String(ref.hadith).trim();
-    parts.push(lang === 'ar' ? toArabicDigits(hadith) : hadith);
+    const bridged = lang === 'ar' ? corpusInHadithSlot(hadith) : null;
+    parts.push(lang === 'ar' ? toArabicDigits(bridged ?? hadith) : hadith);
   }
   const narrator = narratorFor(item, lang);
   if (narrator) parts.push(narratedByLabel ? `${narratedByLabel} ${narrator}` : narrator);
