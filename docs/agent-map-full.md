@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 505
+- js modules: 322 — data files: 34 — tests: 506
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -1024,7 +1024,7 @@ job: the English UI-chrome dictionary. Split out of the former i18n.js monolith 
 
 job: (v5.17.301) one place where a counted noun is turned into a phrase, digits and agreement together. The rule the app follows: a quantity in Arabic prose is Arabic-Indic, a key
 
-- exports: `digits` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `prayerCount` (function), `sampleCount` (function), `matchedCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
+- exports: `digits` (function), `groupCount` (function), `pluralBucket` (function), `countedPhrase` (function), `dayCount` (function), `surahCount` (function), `hadithCount` (function), `chapterCount` (function), `fileCount` (function), `resultCount` (function), `placeCount` (function), `timeCount` (function), `noteCount` (function), `wordCount` (function), `copyCount` (function), `itemCount` (function), `ayahCount` (function), `verseCount` (function), `passageCount` (function), `hadithUnitCount` (function), `prayerCount` (function), `sampleCount` (function), `matchedCount` (function), `ayahCountPhrase` (function), `accountCount` (function), `sectionCount` (function), `rootCount` (function), `pageCount` (function), `dhikrCount` (function), `minuteCount` (function), `questionCount` (function), `cycleCount` (function), `bannerCount` (function), `hiddenSectionCount` (function), `hiddenBannerCount` (function), `savedAccountCount` (function), `moreAyahCount` (function), `previousAyahCount` (function), `moreCopyCount` (function), `fastingDayCount` (function), `fastingYearCount` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4860,6 +4860,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gradeStateOf`: `js/domain/grades.js`
 - `gradeStep`: `js/domain/hifz.js`
 - `gridRowsTheDocumentCannotFill`: `js/domain/mushafLineRanges.js`
+- `groupCount`: `js/core/i18n/plural.js`
 - `groupUrlsFromCatalogs`: `js/app/offlineProbe.js`
 - `h`: `js/core/utils.js`
 - `hadithBookCachedBytes`: `js/app/offlineJobs.js`
@@ -7324,6 +7325,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `gridrowsthedocumentcannotfill`: `js/domain/mushafLineRanges.js`
 - `ground`: `js/domain/ambient.js`
 - `group`: `js/domain/offline.js`, `js/domain/roots.js`, `js/domain/tajweed.js`, `js/views/offline.js`
+- `groupcount`: `js/core/i18n/plural.js`
 - `grouped`: `js/ui/viewSheet.js`, `js/views/roots.js`
 - `groups`: `js/app/offlineJobs.js`, `js/core/config/nav.js`, `js/domain/offline.js`, `js/ui/shell.js`, `js/views/settings.js`
 - `groupurlsfromcatalogs`: `js/app/offlineProbe.js`
@@ -9744,6 +9746,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/content-i18n-audit.test.js` — Content & i18n audit gates. Part 1 pins the strict language-separation contract at the unit level: AR UI → Arabic matn + Arabic virtue/source only. Transliteration and (pins: `../js/domain/contentLens.js`, `../js/domain/localeContent.js`, `../js/ui/card.js`)
 - `tests/contentManage.test.js` — v4.5.2, the in-place content manage layer. The prefs lens (ordering math, hide, targets), the reducer contract (manage mode is transient + dies on navigation), the sanitizer (hostile (pins: `../js/core/config.js`, `../js/core/schema.js`, `../js/core/state/reducer.js`, `../js/services/contentPrefs.js`, `../js/views/category.js`, `../js/views/focus.js`, `../js/views/library.js`)
 - `tests/contracts.test.js` — structural gates for release protocols that previously relied on reviewer memory (v4.3). Each test pins a contract whose violation shipped a real bug in this app's history: (pins: `../js/app/events.js`, `../js/app/forms.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `./helpers/data-manifest.mjs`, `./helpers/seedMode.mjs`, `./helpers/shell-hash.mjs`)
+- `tests/count-grouping.test.js` — a counted quantity is grouped. The collections list is where a reader meets five-digit numbers: «٧٥٨٠ حديثًا» on the Bukhari tile, «٣٤٢٣٩ حديثًا» over the grid. Counting digits is the (pins: `../js/core/i18n/plural.js`)
 - `tests/count-phrases.test.js` — (v5.17.301) every counted noun, every case. The point of this test is not that the code agrees with itself. Each expected phrase below is written out in full, so a helper that loses the dual or (pins: `../js/core/i18n/plural.js`)
 - `tests/countUndo.test.js` — C14 "Undo the last count" (v5.17.182): 1. an ordinary tap's undo rewinds the counter and that tap's counting statistics (per-day, lifetime, favorite category, streak recomputed); (pins: `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/domain/celebrate.js`, `../js/domain/reflections.js`, `../js/services/countUndo.js`, `../js/services/tasbih.js`)
 - `tests/counter-feel.test.js` — the counter is a FEEL contract, and a feel cannot be asserted by a screenshot review that nobody re-runs. (v5.17.15) Measured against azkar.me's counter, ours was a 10px ring around (pins: —)

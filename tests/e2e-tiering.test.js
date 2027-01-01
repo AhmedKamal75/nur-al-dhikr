@@ -195,10 +195,8 @@ test('the tag counts are the ones the commit message reports', () => {
   // scroll model the app left. It carried two tagged tests and now carries six, every one pinned at
   // 390x844 and measuring rects or the wrap's scroll position - the sixth is the frame trace that
   // says the reveal glides rather than teleports.
-  // (2027-01-01) 68 -> 69: mushaf-page-is-a-page pins 390x844 and 320x568 and measures the page's
-  // own box every painted frame across the exit from fullscreen - a guard for the sheet collapsing
-  // to a block, which is a rect measurement and nothing else. Two widths, one declaration in a
-  // loop, so the count moves by one.
-  assert.equal(geometry, 69, `@geometry count moved to ${geometry}`);
+  // (2027-01-01) 69 -> 70: hadith-count-grouping declares one @geometry test and walks two
+  // locales through it, so the count moves by one and the two widths stay in one declaration.
+  assert.equal(geometry, 70, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

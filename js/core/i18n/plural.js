@@ -38,6 +38,25 @@ import { toEasternArabicNumerals } from '../utils.js';
  */
 export const digits = (n, lang) => (lang === 'ar' ? toEasternArabicNumerals(n) : String(n ?? ''));
 
+/**
+ * (2027-01-01) A count a reader scans is grouped: 7580 reads 7,580 in English
+ * and ٧٬٥٨٠ in Arabic. The collections list is where this shows — «٧٥٨٠ حديثًا»
+ * on the Bukhari tile made the reader count five digits to learn that the book
+ * is thousands of hadiths. The Arabic separator is U+066C, the same one the
+ * attribution rows already print, and never a Latin comma. Below a thousand
+ * nothing changes; the digits stay whatever the interface's numerals are.
+ */
+export function groupCount(n, lang = 'en') {
+  const count = Number(n);
+  if (!Number.isFinite(count)) return String(n ?? '');
+  const sign = count < 0 ? '-' : '';
+  const [intPart, decPart] = String(Math.abs(count)).split('.');
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const latin = decPart === undefined ? grouped : `${grouped}.${decPart}`;
+  if (lang !== 'ar') return sign + latin;
+  return sign + toEasternArabicNumerals(latin.replace(/,/g, '\u066C'));
+}
+
 /** Arabic: 1, 2, 3-10, 11+. English: 1 and everything else. */
 export function pluralBucket(count, lang) {
   if (lang !== 'ar') return count === 1 ? 'one' : 'many';
@@ -54,7 +73,7 @@ export function pluralBucket(count, lang) {
 export function countedPhrase(noun, n, lang = 'ar', { grammaticalCase = 'nom' } = {}) {
   const count = Number(n);
   if (!Number.isFinite(count)) return String(n ?? '');
-  const digits = lang === 'ar' ? toEasternArabicNumerals(count) : String(count);
+  const digits = groupCount(count, lang);
   if (count === 0) {
     const zeroKey = `count.${noun}.zero`;
     const zero = t(zeroKey, lang, { n: digits });
