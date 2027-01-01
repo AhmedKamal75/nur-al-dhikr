@@ -3,12 +3,26 @@
  *
  * Owns the classic reader, Mushaf progress/bookmarks, tafsir, word study,
  * roots, tajweed pool/practice stats, ayah bookmarks + folders, hifz
- * sessions/records/profiles and mutashabihat. Pure (state, action) =>
- * state; returns undefined when the action belongs to another slice (the
- * dispatcher in ../reducer.js tries each in turn).
+ * sessions/records/profiles and mutashabihat. Returns undefined when the action
+ * belongs to another slice (the dispatcher in ../reducer.js tries each in turn).
+ *
+ * (2027-01-01) IT IS NOT PURE, AND IT IS THE ONLY SLICE HERE THAT IS NOT.
+ * QURAN_META_LOADED also writes the module-level surah-name list in
+ * domain/surahMeta.js, because that list is what renderers with no state read
+ * (the share card draws a citation onto a canvas) and a subscriber that filled
+ * it would run AFTER the render - _notifyAll iterates listeners in registration
+ * order and the app's render subscriber is registered at startup. The invariant
+ * it leans on is narrow: the write is idempotent and derived only from the
+ * action payload, so reducing the same action twice leaves the same list.
+ *
+ * WHAT DOES NOT PROTECT IT: checkSlices in store.dispatch sees only the returned
+ * state, so the guard that catches an in-place mutation in every other slice
+ * cannot see this write. If this file grows a second module-level write, it
+ * needs a test of its own, because nothing else will notice it.
  */
 
 import { MUSHAF_PAGE_COUNT } from '../../config.js';
+import { setSurahMetaList } from '../../../domain/surahMeta.js';
 import { dateKey, isSafeKey, uid } from '../../utils.js';
 import { juzProgress } from '../../../domain/khatma.js';
 import { sanitizeWindow, expandWindow } from '../../../domain/readerWindow.js';
@@ -31,6 +45,14 @@ import {
 export function reduceQuran(state, action) {
   switch (action.type) {
     case 'QURAN_META_LOADED':
+      // (2027-01-01) The surah names for renderers that have no state (the
+      // share card draws a citation onto a canvas) are filled HERE, at the one
+      // choke point every quran-meta path goes through. They used to be filled
+      // only by the lazy loader, and only AFTER the dispatch that triggers the
+      // re-render - so an Arabic card drawn on a slow phone named no surah, and
+      // a meta that arrived through search or the audio paths filled no list at
+      // all. A renderer with state reads state; this is for the one that cannot.
+      setSurahMetaList(action.meta?.surahs);
       return { ...state, quran: { ...state.quran, meta: action.meta } };
 
     case 'QURAN_SURAH_LOADED':

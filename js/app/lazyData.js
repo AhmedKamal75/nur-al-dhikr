@@ -53,7 +53,6 @@ import { ayahTextForSurface } from '../domain/mushafText.js';
 import { validateEntries } from '../domain/occasionContent.js';
 import { sessionValue } from '../domain/sessionFlags.js';
 import { beginTafsirTextRequest, endTafsirTextRequest } from '../domain/tafsirRequests.js';
-import { setSurahMetaList } from '../domain/surahMeta.js';
 import { showToast } from '../ui/toast.js';
 import { setMushafDwellListener } from './mushafDwell.js';
 // (2026-12-30) THE IMPORT THAT WAS MISSING. 69c86bc1 called markGlyphFontReady
@@ -375,10 +374,10 @@ function fetchQuranMetaShared({ announce = false } = {}) {
     },
     {
       success: (meta, { current }) => {
+        // (v5.17.341) The surah names for renderers with no state are filled by
+        // the reducer on this dispatch now, so every quran-meta path fills them
+        // and the re-render it triggers already sees them. One owner, not two.
         store.dispatch(actions.setQuranMeta(meta));
-        // (v5.17.341) The surah names, for renderers that have no state — the
-        // share card draws a citation onto a canvas and cannot read the store.
-        setSurahMetaList(meta?.surahs);
         if (!current()) return false;
         flagLoad('quran-meta', false);
         return true;
