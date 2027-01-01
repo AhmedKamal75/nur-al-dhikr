@@ -16,6 +16,7 @@ import assert from 'node:assert/strict';
 import { initialState } from '../js/core/state/initial.js';
 import { reduce } from '../js/core/state/reducer.js';
 import { actions } from '../js/core/state/actions.js';
+import { batchFinalProgress } from '../js/app/offlineJobs.js';
 import { renderOffline } from '../js/views/offline.js';
 
 function state(jobs, language = 'en') {
@@ -99,6 +100,31 @@ test('the flag survives the reducer, which is where it is stored', () => {
   );
   assert.equal(stopped.offlineJobs.stopped, true, 'a cancelled batch is stored as stopped');
   assert.match(renderOffline(stopped), /Stopped at 207 of 722/);
+});
+
+test('the producer of the flag writes true only for a cancelled batch', () => {
+  // The producer, not the renderer. Every other case here builds state directly, so a call site that
+  // read the runtime flag after clearing it wrote stopped: false on every path and none of them could
+  // see it. This is the seam that makes that visible.
+  const stopped = batchFinalProgress({ cancelled: true, done: 207, total: 722, failed: 0 });
+  assert.deepEqual(stopped, {
+    running: false,
+    group: null,
+    done: 207,
+    total: 722,
+    failed: 0,
+    stopped: true,
+  });
+  for (const cancelled of [false, undefined, null, 0, 'yes']) {
+    assert.equal(
+      batchFinalProgress({ cancelled, done: 722, total: 722, failed: 0 }).stopped,
+      false,
+      `only a literal true is a stop: ${String(cancelled)}`
+    );
+  }
+  // And the object it produces renders the sentence, so the producer and the view agree.
+  const rendered = reduce(initialState(), actions.setOfflineProgress(stopped));
+  assert.match(renderOffline(rendered), /Stopped at 207 of 722/);
 });
 
 test('the Arabic sentence is the one Main wrote, with the same two figures', () => {

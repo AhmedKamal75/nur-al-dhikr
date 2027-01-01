@@ -280,6 +280,24 @@ function setProgress(patch, { force = false } = {}) {
   store.dispatch(actions.setOfflineProgress(next));
 }
 
+/**
+ * (2027-01-01, Main) THE END-OF-BATCH PROGRESS OBJECT IS A PURE FUNCTION OF ITS INPUTS, so the thing
+ * that decides the stopped sentence can be tested where it is produced rather than only where it is
+ * rendered. The bug this replaces was one word in the call site - reading rt.offlineBatchCancelled
+ * thirty-five lines after the line that clears it - and every test built state directly, so nothing
+ * drove the producer and nothing could see it write false.
+ */
+export function batchFinalProgress({ cancelled, done, total, failed }) {
+  return {
+    running: false,
+    group: null,
+    done: Number(done) || 0,
+    total: Number(total) || 0,
+    failed: Number(failed) || 0,
+    stopped: cancelled === true,
+  };
+}
+
 /** Storage preflight: refuse to start when the device can't hold the rest. */
 export async function checkOfflineRoom(groupIds, lang) {
   let estimate = null;
@@ -693,14 +711,9 @@ async function runOfflineBatchInner(groupIds) {
       // finished, so a reader whose 722 files all downloaded was told "Stopped at 722 of 722", and a
       // repair on a device that already had everything printed it too. What makes the sentence true
       // is that the batch was cancelled, so that is what travels.
-      setProgress({
-        running: false,
-        group: null,
-        done,
-        total,
-        failed,
-        stopped: rt.offlineBatchCancelled === true,
-      });
+      // `cancelled` was captured BEFORE the clear three dozen lines above; reading the runtime flag
+      // here instead answers false on every path, which made the sentence unreachable.
+      setProgress(batchFinalProgress({ cancelled, done, total, failed }));
     });
     // (CR-99) The row the reader is looking at is redrawn from the same
     // source that drew it, so a repair that finished updates the gap it just
