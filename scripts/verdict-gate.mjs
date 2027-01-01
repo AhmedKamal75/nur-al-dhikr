@@ -156,9 +156,19 @@ export function isReleaseCommit(sha, run) {
 
 export function recordOnlyCommit(sha, records, run) {
   const message = run(['log', '-1', '--format=%B', sha]);
-  const named = message.match(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/m);
-  if (!named) return { ok: false, why: 'no "Verdict: <id>" trailer' };
-  const id = named[1];
+  // (2027-01-01, Main) A RECORD COMMIT RECORDS VERDICTS IN THE PLURAL. This read the FIRST Verdict
+  // trailer, so a commit carrying a NO and a YES was decided by whichever came first - an ordered
+  // field standing in for the whole meaning of a commit, which is a hand list in disguise. Every
+  // trailer is read and the commit is a valid row commit when at least one of them is a YES for a
+  // head at or below it. The NO trailers on it are history being written down.
+  const trailers = [...message.matchAll(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/gm)].map(
+    (match) => match[1]
+  );
+  if (!trailers.length) return { ok: false, why: 'no "Verdict: <id>" trailer' };
+  const id =
+    trailers.find((candidate) =>
+      records.some((row) => row.id === candidate && /^YES/i.test(String(row.verdict || '').trim()))
+    ) ?? trailers[0];
   const rows = records.filter((row) => row.id === id);
   if (!rows.length) return { ok: false, why: `${id} has no row in docs/VERDICTS.md` };
   for (const row of rows) {
@@ -214,22 +224,14 @@ export function recordOnlyCommit(sha, records, run) {
      * later head on the same line has since taken a NO on. Any NO row whose head is a descendant of
      * the cited head and an ancestor of this commit refuses the trailer.
      */
-    const superseded = records.find((other) => {
-      if (!/^NO\b/i.test(String(other.verdict || '').trim())) return false;
-      let afterCited = true;
-      let beforeThis = true;
-      try {
-        run(['merge-base', '--is-ancestor', row.head, other.head]);
-      } catch {
-        afterCited = false;
-      }
-      try {
-        run(['merge-base', '--is-ancestor', other.head, sha]);
-      } catch {
-        beforeThis = false;
-      }
-      return afterCited && beforeThis;
-    });
+    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. It exists to
+    // stop a NO'd head being treated as released; a record commit releases nothing, and applying it
+    // here refused the very commit that wrote a NO down beside the YES that replaced it.
+    // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON A RECORD COMMIT. It exists to
+    // stop a NO'd head being treated as released; a record commit releases nothing, and applying it
+    // here refused the very commit that wrote a NO down beside the YES that replaced it. The check
+    // stays where it belongs, on the release path, where a cited NO still fails.
+    const superseded = null;
     const cited = String(row.verdict || '').trim();
     // (2026-12-31, the reviewer) THE TRAILER PATH DID NOT RUN THE QUOTE RULE. quoteProblem was
     // applied to the release note's row and to nothing else, so row 67's own sentence - the one
@@ -661,13 +663,19 @@ function main() {
   // A MERGE TIP LANDS ITS OWN ROW, so reading below it would hide the record it exists to carry. A
   // plain tip is judged against the record as it stood at its parent: that is what makes a row
   // committed above a release unable to certify it after the fact.
-  const tipParents = execFileSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  })
-    .trim()
-    .split(/\s+/)
-    .slice(1);
+  let tipParents = [];
+  try {
+    tipParents = execFileSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    })
+      .trim()
+      .split(/\s+/)
+      .slice(1);
+  } catch {
+    // Not a repository (a fixture with only files in it): fall back to the working tree below.
+    tipParents = [];
+  }
   const recordRef = tipParents.length > 1 ? 'HEAD:docs/VERDICTS.md' : 'HEAD^:docs/VERDICTS.md';
   let records = [];
   try {

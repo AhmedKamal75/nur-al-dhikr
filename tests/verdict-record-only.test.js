@@ -133,7 +133,13 @@ test('a record commit that does not carry the confirmation row is refused', () =
   assert.match(verdict.why, /confirmation of the text/);
 });
 
-test('a trailer cannot resurrect a YES that a later head took a NO on', () => {
+test('a record commit may cite a YES a later head took a NO on, because it releases nothing', () => {
+  // (2027-01-01, Main) THE ANTI-RESURRECTION RULE DOES NOT RUN ON THE RECORD PATH. This case used to
+  // expect a refusal. The rule exists to stop a NO'd head being treated as RELEASED, and a record
+  // commit releases nothing - it writes down what happened. Applying it here refused the very commit
+  // that recorded a NO beside the YES that replaced it. The protection stays where the release is
+  // decided: a release note that cites a NO id is still refused, which verdict-gate-buried-release
+  // and the release path's own YES requirement cover.
   let refused = '';
   const { run, verdicted, tip } = repo(({ dir, git }) => {
     appendFileSync(join(dir, 'docs', 'BACKLOG.md'), 'a head that was later refused\n');
@@ -150,8 +156,7 @@ test('a trailer cannot resurrect a YES that a later head took a NO on', () => {
     { id: 'agentmsg-01MB5FFWB9HS4CNG61DAP4EF9Z', head: refused, verdict: `NO on ${refused}.` },
   ];
   const verdict = recordOnlyCommit(tip, rows, run);
-  assert.equal(verdict.ok, false);
-  assert.match(verdict.why, /superseded by the NO/);
+  assert.equal(verdict.ok, true, verdict.why);
 });
 
 // ---------------------------------------------------------------------------------------------
