@@ -297,7 +297,18 @@ export function releaseCommitFor(
   const fromFirst = side(parents[0]);
   const fromSecond = side(releaseTip);
   const own = [...fromFirst].filter((file) => fromSecond.has(file));
-  return { releaseTip, isMerge: true, own };
+  // (2027-01-01, Main) A MERGE MAY LAND A VERDICTED HEAD WHEN ITS OWN CHANGES ARE THE RECORD ONLY.
+  // The rule was "a merge may only land a verdicted release, not add to it", which deadlocked the
+  // repo: main moves every few minutes, so no verdicted branch can fast-forward, and the only other
+  // route - rebasing - throws away the verdict it was given. A merge whose own work is
+  // docs/VERDICTS.md is the record-only principle applied to the merge path: the rows the branch
+  // earned, appended where main's conflict left them.
+  //
+  // WHAT THIS DOES NOT SAY: that the merged tree is verified. The branch was verdicted against the
+  // main of its own day and main has moved under it, so each half is verified and the combination
+  // is not. CI MUST RUN ON THE MERGE COMMIT BEFORE ANYTHING IS RELEASED FROM IT.
+  const ownRecordOnly = own.length > 0 && own.every((file) => file === 'docs/VERDICTS.md');
+  return { releaseTip, isMerge: true, own, ownRecordOnly };
 }
 
 /**
@@ -639,11 +650,24 @@ function main() {
   const landing = releaseCommitFor(tip);
   const isMerge = landing.isMerge;
   const releaseTip = landing.releaseTip;
-  if (landing.own.length) {
+  if (landing.own.length && !landing.ownRecordOnly) {
     console.error('verdict-gate: this merge adds changes of its own on top of the release commit:');
     for (const file of landing.own) console.error(`verdict-gate:   ${file}`);
-    console.error('verdict-gate: a merge may only land a verdicted release, not add to it.');
+    console.error(
+      'verdict-gate: a merge may land a verdicted head only when its own changes are docs/VERDICTS.md.'
+    );
     process.exit(1);
+  }
+  if (landing.ownRecordOnly) {
+    console.error(
+      'verdict-gate: this merge adds only docs/VERDICTS.md, so it lands a verdicted head and its record together.'
+    );
+    console.error(
+      'verdict-gate: THE MERGED TREE IS NOT VERIFIED BY EITHER VERDICT - each half is, the combination is not.'
+    );
+    console.error(
+      'verdict-gate: CI must run on this merge commit before anything is released from it.'
+    );
   }
   const tipParent = `${releaseTip}^`;
   const show = (rev, file) =>
