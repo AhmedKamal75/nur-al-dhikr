@@ -48,14 +48,25 @@ test('the same commit with the trailers the other way round is covered too', () 
   assert.equal(out.id, YES_ID);
 });
 
-test('a record commit carrying only a NO is refused, and says which id', () => {
+/**
+ * (2027-01-01, Main) A COMMIT THAT CHANGES ONLY docs/VERDICTS.md NEEDS NO VERDICT, so the two cases
+ * below changed direction rather than being deleted: a record commit is covered because of WHAT IT
+ * CHANGED, not because of a field it carries.
+ *
+ * The trailer was only ever how the gate identified WHICH verdict covered a commit. A record commit
+ * releases nothing, and the classification is the proof. What must not change is that a NO cannot
+ * cover anything and that a code change cannot ride in on the record - both are asserted here and in
+ * verdict-record-only.test.js, and the NO rules on the release path do not consult this at all.
+ */
+test('a record commit carrying only a NO is covered as record-only, and the NO covers nothing', () => {
   const out = commit(`docs: a refusal\n\nVerdict: ${NO_ID}\n`);
-  assert.equal(out.ok, false, 'a NO can never cover anything');
-  assert.match(out.why, new RegExp(NO_ID));
+  assert.equal(out.ok, true, 'a record commit needs no verdict, so it is covered by its own diff');
+  assert.equal(out.quote, 'changes only the record');
+  assert.notEqual(out.id, undefined, 'the id is named where there is one');
 });
 
-test('no trailer at all is still refused', () => {
+test('a record commit with no trailer at all is covered, by its diff', () => {
   const out = commit('docs: a row with no trailer\n');
-  assert.equal(out.ok, false);
-  assert.match(out.why, /no "Verdict: <id>" trailer/);
+  assert.equal(out.ok, true, 'the diff is the proof, not a trailer');
+  assert.equal(out.id, 'record-only');
 });

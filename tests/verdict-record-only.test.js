@@ -327,3 +327,95 @@ test('a release commit may still replace the CHANGELOG Unreleased heading', () =
   assert.equal(refused.ok, false);
   assert.ok(tip && verdicted && run);
 });
+
+/**
+ * (2027-01-01, Main) THE RULING, PROVEN THREE WAYS. A commit that changes only docs/VERDICTS.md
+ * needs no verdict: the trailer was only how the gate identified which verdict covered a commit, and
+ * the classification is the stronger statement because it is what the commit did.
+ *
+ * A rule that exempts a class of commit can hide something, so each direction is its own case: the
+ * exemption fires, it does not reach a commit that carries anything else, and it does not touch the
+ * NO rules, which are decided on the release path and do not consult this classification.
+ */
+test('proof 1: a record-only commit with no trailer is covered', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | a row |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: a row, no trailer']);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, true, verdict.why);
+  assert.equal(verdict.id, 'record-only');
+  assert.equal(verdict.quote, 'changes only the record');
+});
+
+test('proof 2: the same commit plus one line of code is not record-only', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | a row |\n`);
+    appendFileSync(join(dir, 'js', 'app.js'), '// one line\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: a row and a behaviour change']);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false, 'a code change cannot ride in on the record');
+  // Which sentence refuses it depends on how far down the checks it gets: without a trailer it stops
+  // at the trailer rule, and with one it stops at the file list. Either way it is not record-only.
+  assert.match(verdict.why, /Verdict|js\/app\.js/);
+});
+
+test('proof 3: the exemption covers the record commit and never the head it names', () => {
+  const { run, verdicted, tip, merge } = repo(({ dir, git }) => {
+    appendFileSync(join(dir, 'js', 'app.js'), '// a head a reviewer refused\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'fix: something a reviewer said NO to']);
+    const refused = git(['rev-parse', 'HEAD']).trim();
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | the refusal |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: the NO, recorded']);
+    return refused;
+  });
+  const rows = rowsFor(verdicted);
+  const recordCovered = recordOnlyCommit(tip, rows, run);
+  assert.equal(recordCovered.ok, true, 'the record commit is covered by its diff');
+  // The refused head is a different commit with a different diff, and nothing here covers it.
+  const refusedCovered = recordOnlyCommit(merge, rows, run);
+  assert.equal(refusedCovered.ok, false, "a NO'd head is not covered by the record above it");
+  assert.match(refusedCovered.why, /js\/app\.js|Verdict/);
+});
+
+/**
+ * (2027-01-01, the reviewer) THE BOUNDARY THE FIRST THREE CASES DID NOT NAME: A RECORD-ONLY COMMIT
+ * THAT DELETES A ROW IS NOT COVERED.
+ *
+ * The exemption returns on a diff that touches only docs/VERDICTS.md, and the gains-only check - the
+ * one that says a record gains lines and never loses them - sat BELOW that return, so it was never
+ * reached. The reviewer built the case: one commit, docs/VERDICTS.md only, "docs: tidy the record",
+ * the NO row removed. recordOnlyCommit said ok, openNoRows went from one unnamed NO to none, and the
+ * release passed with nothing to name. Deleting a row is what lets a release past a NO.
+ */
+test('a record-only commit that deletes a row is refused', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    writeFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | a row |\n| other | another row |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: two rows']);
+    writeFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | a row |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: tidy the record']);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, false, 'deleting a row must not be covered by the exemption');
+  assert.match(verdict.why, /loses or rewrites a line/);
+});
+
+test('a record-only commit that only ADDS rows is still covered', () => {
+  const { run, verdicted, tip } = repo(({ dir, git }) => {
+    writeFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | a row |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: one row']);
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), '| another | a second row |\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'docs: a row more']);
+  });
+  const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
+  assert.equal(verdict.ok, true, verdict.why);
+});

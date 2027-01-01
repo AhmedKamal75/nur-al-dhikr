@@ -154,7 +154,72 @@ export function isReleaseCommit(sha, run) {
   return true;
 }
 
+/**
+ * (2027-01-01, the reviewer) WHAT A RECORD COMMIT MAY WRITE. A record gains lines; it does not delete
+ * or rewrite one. This lived inline in the trailer path, so the record-only exemption - which returns
+ * before it - never reached the one check that constrains what a record commit writes: a commit whose
+ * only diff was deleting a NO row from docs/VERDICTS.md came back covered, and the release then had
+ * nothing to name. It is a function now so both paths run it, and neither can be moved above it again
+ * without the other failing a test.
+ */
+export function recordGainsOnlyProblem(sha, files, run) {
+  for (const file of files) {
+    if (!file.startsWith('docs/') && !DOC_FILES.has(file)) continue;
+    const showAt = (rev) => {
+      try {
+        return run(['show', `${rev}:${file}`]);
+      } catch {
+        return '';
+      }
+    };
+    const gained = gainsOnly(showAt(`${sha}^`), showAt(sha), '', '', file);
+    if (!gained.ok) {
+      return { ok: false, why: `${file} loses or rewrites a line instead of gaining one` };
+    }
+  }
+  return null;
+}
+
 export function recordOnlyCommit(sha, records, run) {
+  /**
+   * (2027-01-01, Main) A COMMIT THAT CHANGES ONLY docs/VERDICTS.md NEEDS NO VERDICT.
+   *
+   * The trailer was only ever how this identified WHICH verdict covered a commit. A record commit
+   * releases nothing: its diff is the record, and the classification is the proof - a stronger
+   * statement than any field, because it is what the commit actually did rather than what it says.
+   * So the diff decides first, and a commit that touches nothing but the record is covered with no
+   * trailer at all. A commit that edits the record AND anything else is not record-only and falls
+   * through to the trailer path below, which is where a code change cannot ride in.
+   *
+   * This does not weaken the NO rules: the seen-NO and superseded checks run on the RELEASE path,
+   * which does not consult this classification at all.
+   */
+  const parentCount = run(['rev-list', '--parents', '-n', '1', sha]).trim().split(/\s+/).length - 1;
+  if (parentCount > 1) return { ok: false, why: 'a record commit cannot be a merge' };
+  const touched = run(['diff', '--name-only', `${sha}^1`, sha])
+    .trim()
+    .split('\n')
+    .filter(Boolean);
+  if (touched.length && touched.every((file) => file === 'docs/VERDICTS.md')) {
+    // (2027-01-01, the reviewer) THE EXEMPTION RUNS AFTER THE ONE CHECK THAT CONSTRAINS WHAT A RECORD
+    // MAY WRITE. Placing it above was a line's position rather than the rule, and it let a commit
+    // whose whole diff was deleting a NO row come back covered - the release then had nothing to
+    // name. Deleting a row, rewriting a verdict cell, or dropping the header paragraph is refused
+    // here, for the same reason it was refused yesterday.
+    const refused = recordGainsOnlyProblem(sha, touched, run);
+    if (refused) return refused;
+    const message = run(['log', '-1', '--format=%B', sha]);
+    const ids = [...message.matchAll(/^Verdict:\s*([a-z]+-[A-Za-z0-9]{10,})\s*$/gm)].map(
+      (match) => match[1]
+    );
+    const named =
+      ids.find((candidate) =>
+        records.some(
+          (row) => row.id === candidate && /^YES/i.test(String(row.verdict || '').trim())
+        )
+      ) ?? ids[0];
+    return { ok: true, id: named ?? 'record-only', quote: 'changes only the record' };
+  }
   const message = run(['log', '-1', '--format=%B', sha]);
   // (2027-01-01, Main) A RECORD COMMIT RECORDS VERDICTS IN THE PLURAL. This read the FIRST Verdict
   // trailer, so a commit carrying a NO and a YES was decided by whichever came first - an ordered
@@ -257,25 +322,8 @@ export function recordOnlyCommit(sha, records, run) {
     } catch {
       recordFiles = [];
     }
-    for (const file of recordFiles) {
-      // (2026-12-31, Main) THE RULE IS A PROPERTY, NOT A LIST OF FILES: a record commit cannot change
-      // a line a reader has already read. The list was written before that reason was, so a record
-      // commit could rewrite docs/FEATURES.md - a file a reader sees, named in this gate's own commit
-      // message two heads ago - and be blessed. Every file the record path can reach is checked, and
-      // a path that is not a doc is refused above.
-      if (!file.startsWith('docs/') && !DOC_FILES.has(file)) continue;
-      const showAt = (rev) => {
-        try {
-          return run(['show', `${rev}:${file}`]);
-        } catch {
-          return '';
-        }
-      };
-      const gained = gainsOnly(showAt(`${sha}^`), showAt(sha), '', '', file);
-      if (!gained.ok) {
-        return { ok: false, why: `${file} loses or rewrites a line instead of gaining one` };
-      }
-    }
+    const refused = recordGainsOnlyProblem(sha, recordFiles, run);
+    if (refused) return refused;
     return { ok: true, id, head: row.head, files, quote: cited };
   }
   return { ok: false, why: `${id}'s head is not an ancestor of this commit` };
