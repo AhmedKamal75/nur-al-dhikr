@@ -24,6 +24,7 @@
  * Usage: node scripts/verdict-gate.mjs [--ref <sha>]
  */
 import { execFileSync } from 'node:child_process';
+import { GENERATORS, MARKERS } from './bump-version.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -447,27 +448,25 @@ export function verdictIdOf(entry) {
  * judged at all - it is re-derived, because a hand-edited hash table passes every path test ever
  * written and fails regeneration.
  */
-export const MARKER_FILES = new Set([
-  // data/manifest.json is generated, not a marker: its hashes move whenever whats-new.json moves,
-  // which is a real change and not a version string. Test 2 re-derives it, and a test that refuses
-  // the honest release is as broken as one that passes the dishonest one.
-  'js/core/config.js',
-  'manifest.json',
-  'package-lock.json',
-  'package.json',
-  'sw.js',
-]);
+/**
+ * (2027-01-01, Main) THE STAMP SET IS DERIVED, NOT KEPT BY HAND. This was a hand list and it was
+ * short by the two files scripts/agent-map.mjs writes, so every release commit read as "carries
+ * work" and 421, 422 and 423 were refused by their own gate. scripts/bump-version.mjs now declares
+ * what it writes; these sets are built from that declaration, and the check below fails loudly if a
+ * declared output is not a node invocation the gate can re-derive.
+ */
+export const MARKER_FILES = new Set(MARKERS.map((marker) => marker.file));
+export const GENERATED_FILES = Object.fromEntries(
+  GENERATORS.flatMap(({ run: [cmd, args], outputs }) =>
+    outputs.map((file) => [file, cmd === 'node' ? args : null])
+  )
+);
 export const DOC_FILES = new Set([
   'CHANGELOG.md',
   'docs/BACKLOG.md',
   'docs/RELEASES.md',
   'docs/VERDICTS.md',
 ]);
-export const GENERATED_FILES = {
-  'data/manifest.json': ['scripts/data-manifest.mjs', '--write'],
-  'data/whats-new.json': ['scripts/whats-new.mjs', '--write'],
-  'tests/app-shell-hashes.json': ['scripts/snapshot-shell.mjs'],
-};
 
 /** The parent's text with the old version put where the new one goes. Anything else survives. */
 /**
