@@ -1,3 +1,7 @@
+# v5.17.422 - The app name shows in full
+
+- In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.
+
 # v5.17.421 - The name is no longer cut
 
 - On screens 360px wide or narrower, the app's name was cut off in the top bar and read "Nūr al-...". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.

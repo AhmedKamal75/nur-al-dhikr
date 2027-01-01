@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.422",
+      "title": "The app name shows in full",
+      "titleAr": "اسم التطبيق يظهر كاملاً",
+      "date": "2027-01-01",
+      "en": "In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.",
+      "ar": "في الشريط العلوي، يظهر اسم «نور الذكر» كاملاً على أي عرض شاشة. على الشاشات الضيقة جداً يظهر الرمز وحده، ويبقى الاسم مقروءاً لقارئ الشاشة."
+    },
+    {
       "version": "5.17.421",
       "title": "The name is no longer cut",
       "titleAr": "الاسم ما بقاش يتقطع",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.",
       "ar": "أسماء السور والمجموعات في سند الدعاء بقيت بالعربي. كان بيكتب Tirmidhi جوه سطر عربي، ودلوقتي بقى الترمذي."
-    },
-    {
-      "version": "5.17.417",
-      "title": "Big numbers read as numbers now",
-      "titleAr": "الأرقام الكبيرة بقت تتقري",
-      "date": "2027-01-01",
-      "en": "Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.",
-      "ar": "٧٬٥٨٠ حديثًا بدل 7580. العدّادات الكبيرة بقت بفاصلة تفصل الآلاف، عربية في العربي وعادية في الإنجليزي."
     }
   ]
 }

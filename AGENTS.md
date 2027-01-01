@@ -147,6 +147,18 @@ what you were told, say so instead of proceeding.
     and never overrides, the source, evidence, test, accessibility, offline, and religious-data
     constraints above.
 
+11. **A layout whose width comes from the reader's fonts is only verified against the widest
+    rendering you can construct.** (2027-01-01, after 5.17.421 shipped with the topbar name still
+    ellipsised at 390.) The topbar's name renders in a system-font stack with no webfont, so its
+    width is decided by whichever face the reader's machine has: the same bytes measured 93px on one
+    machine and 96px on another, and the check that passed had measured only its own. Any measurement
+    of text width, wrapping, truncation or fit must therefore name the face it was taken in, and a
+    check that claims "does not truncate" must be run with a deliberately wide face substituted for
+    the whole stack, at every integer width in the band, on the deployed build. "It fits on my
+    machine" is a statement about my machine. The same applies to what ships: a card is a claim
+    about the app, and a claim measured in one place is not measured - the 5.17.421 card said the name
+    was no longer cut, and at 390 on the deployed build it was.
+
 ## 2. The version-and-snapshot ritual
 
 Cache-first bytes are pinned on purpose. Any `js/`, `assets/css/`, or `sw.js`

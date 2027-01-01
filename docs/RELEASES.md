@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.422 - The app name shows in full
+
+Arabic title: اسم التطبيق يظهر كاملاً
+
+- In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.
+  Arabic: في الشريط العلوي، يظهر اسم «نور الذكر» كاملاً على أي عرض شاشة. على الشاشات الضيقة جداً يظهر الرمز وحده، ويبقى الاسم مقروءاً لقارئ الشاشة.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB8K6ANPBXF4DXJHNB88BQZF
+
 ## v5.17.421 - The name is no longer cut
 
 Arabic title: الاسم ما بقاش يتقطع

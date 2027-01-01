@@ -74,7 +74,14 @@
   padding: 0 var(--space-2);
   border-radius: var(--radius-md);
   font-weight: 800;
-  font-size: 1.05rem;
+  /* (2027-01-01, Main) THE BRAND'S SIZE STOPS OUTGROWING ITS TRACK. It was 1.05rem and, with the
+     compact block ending at 380, the type and the gaps grew together at 381 while the viewport
+     gained a pixel - so 381 to 399 ellipsised the app's own name on the deployed build. The width
+     of this string is decided by whichever face the reader's machine has (the stack is all system
+     faces, no webfont), so the size is chosen against the widest face rather than the one on this
+     box: 1rem leaves at least 4px of slack at every width where the name is drawn, measured with
+     DejaVu Sans forced over the whole stack. */
+  font-size: 1rem;
   letter-spacing: -0.015em;
   color: var(--color-text);
   min-width: 0;
@@ -131,7 +138,13 @@
   }
 }
 
-@media (max-width: 380px) {
+/* (2027-01-01, Main) THE OVERFLOWING BAND WAS 381 TO 399, NOT 361 TO 380. The compact metrics were
+   applied up to 380 and the base metrics took over at 381, where the room has not yet come back;
+   it returns around 400. Extending this block to 399 makes that band behave like 375, which the
+   deployed build measured whole. The type inside it is smaller than it was (0.875rem against
+   0.98rem) because the name must never be ellipsised on ANY machine's font, and this is the widest
+   band in which the name is drawn at the narrowest track. */
+@media (max-width: 399px) {
   .topbar__inner {
     gap: 2px;
     padding-inline: 8px;
@@ -144,7 +157,7 @@
   .topbar__brand {
     gap: 6px;
     padding-inline: 4px;
-    font-size: 0.98rem;
+    font-size: 0.875rem;
   }
 
   .topbar__brand-icon {
