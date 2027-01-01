@@ -304,6 +304,19 @@ export function shouldFade({ scrollHeight, scrollTop, clientHeight }) {
  * on a desk, so the app asks the question on the device that has it. First in the panel,
  * above the numbers, because if he sends one screenshot this is the line to want on it.
  */
+/**
+ * (2027-01-01, the reviewer) THE WITNESS HAS TO BE IN THE FILE HE SENDS, NOT ONLY ON THE SCREEN.
+ * The panel named the page and the copy he pastes did not, and the copy is what reaches me.
+ * One wording, two readers: the panel line and the export line say the same thing, and the
+ * word "last" is on it because the trace holds one substitution while the counter may say two.
+ */
+export function borrowTraceText(trace) {
+  if (!trace) return '';
+  return ['last', trace.page ? `page ${trace.page}` : '', trace.path, trace.pitch, trace.surface]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 export function fitAuditRows(labels, audit) {
   if (!audit) return '';
   // (2027-01-01, Main) THE COUNTER'S WITNESS. He read "2" on this line and had nothing to
@@ -313,7 +326,7 @@ export function fitAuditRows(labels, audit) {
   // came from one. Nothing is printed as zero for want of a measurement.
   const trace = mushafPitchTrace();
   const traceLine = trace
-    ? `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${[trace.page ? `page ${trace.page}` : '', trace.path, trace.pitch, trace.surface].filter(Boolean).join(' · ')}</span></p>`
+    ? `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${borrowTraceText(trace)}</span></p>`
     : '';
   // (2027-01-01, Main) A RING THAT DROPPED HALF ITS MARKS SAID SO UNDER THE FOLD. `kept
   // 400/400  dropped 464` was on line two of the export and nowhere in the panel, so the
@@ -471,6 +484,13 @@ export function debugExportText(labels, lang = 'en', unit = 'ms') {
   );
   lines.push(
     `${label(labels, 'kept')}: ${snapshot.kept} / ${snapshot.capacity}${snapshot.dropped ? ` (+${snapshot.dropped})` : ''}`
+  );
+  // (2027-01-01, the reviewer) THE COPY CARRIES THE WITNESS. The panel named the page that
+  // borrowed a pitch and this file did not, and this file is what he sends: a substitution
+  // recorded for page 525 left no '525' anywhere in the export. Same wording as the panel.
+  const borrowTrace = borrowTraceText(mushafPitchTrace());
+  lines.push(
+    `${label(labels, 'fitAuditBorrowed')}: ${mushafPitchSubstitutions()}${borrowTrace ? ` — ${borrowTrace}` : ''}`
   );
   lines.push('');
   lines.push(label(labels, 'methods'));

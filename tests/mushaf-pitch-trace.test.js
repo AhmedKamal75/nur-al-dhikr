@@ -26,7 +26,7 @@ import {
   resetMushafPitchSubstitutions,
   resetMushafFit,
 } from '../js/domain/mushafFit.js';
-import { fitAuditRows } from '../js/views/debugPanel.js';
+import { fitAuditRows, debugExportText } from '../js/views/debugPanel.js';
 import { perfMark, perfSetVerbose, perfSnapshot, perfReset } from '../js/core/perf.js';
 
 const AUDIT_OK = { ok: true, checked: 3, bad: [] };
@@ -71,6 +71,15 @@ test('the panel prints the page beside the counter, so the number has a witness'
   // The counter's own line still follows, with the hint under it.
   assert.match(rows, /Pages that borrowed a neighbour pitch/);
   assert.ok(rows.indexOf('page 525') < rows.indexOf('>1<'), 'the witness comes before the count');
+  // (2027-01-01, the reviewer) AND THE SAME WITNESS IN THE COPY HE SENDS. The panel named the
+  // page and the export did not, and the export is the file that reaches anyone else.
+  const exported = debugExportText({}, 'en');
+  assert.match(exported, /page 525/, 'the pasted copy names the page too');
+  assert.match(
+    exported,
+    /last · page 525/,
+    'and says it is the last substitution, not all of them'
+  );
 });
 
 test('with nothing borrowed the panel does not invent a trace line', () => {
