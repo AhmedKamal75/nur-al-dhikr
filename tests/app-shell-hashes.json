@@ -1,10 +1,10 @@
 {
-  "version": "5.17.414",
+  "version": "5.17.415",
   "files": {
     "index.html": "ce41b776776aaa875b51127e5413acf232e8287f19e36aaefdb69e6eccb48ccf",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "50b5db8de60b30a34c8119bf979a36ce5ba248cd126eb24cd1b1364f971cf406",
+    "manifest.json": "75d82e2ea1e35fd24b4a239a1df914e716e692a346f4f3e33dc636eb5485261d",
     "assets/css/variables.css": "9641f20d5eb74d8b118dc03e1650911ba06b1a193b4c8e316638071c7f5a96d0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "5bae39f29c3abd7080d9c8fb2b4a65b92d145ce031b80b624a69bb961ee6d99c",
@@ -86,7 +86,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "1216faf45a6deae836353128a82865476a1fd23942b472b5f9b20813c0db818e",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "6d8d8904b53df761bcfc49524223f64006615e5e9c9abeb077b63ee056a4b6dd",
+    "js/core/config.js": "4082fa209ddf91640d23ef17c3994caf4331b61816da4a6ce8fcd5bc3716c66b",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "e90eb1f6df35cd159ef9e0caa0ae2796ea68a4a2dc47cf3e5a88c6167f0b3048",
@@ -128,8 +128,8 @@
     "js/core/methodTrace.js": "af710f9c2bbacaeaa79a5286e8cacadfbf0bd3d4c0367d27caeb319269842c39",
     "js/core/traceSurfaces.js": "f1412f709240ab5ae1079d25d0c17d15f385d8afcdbaecfe6aa057552276a905",
     "js/core/traceChannel.js": "8a3ef6ce59eafcf558486d9fd68981e13471a6f11fcba4de23abc2e4cca9b660",
-    "js/core/perf.js": "7fea6b6f1054725240c6841d87ae78683bae84026fc6821e0083fe7f1d973155",
-    "js/views/debugPanel.js": "0de92c21f91c38a13a1f417d21ab6977586a97b694451a39d3107fba2cf3c93a",
+    "js/core/perf.js": "91a99900fc298a180bf66e8a8fee0b59ee907a79880a38556b6fab6eecf151a3",
+    "js/views/debugPanel.js": "a488a4daf266295d98413f71661660e5c1e18fbbafe5c18ebba11914913f7d22",
     "js/core/utils.js": "0588e0fb7d6140730314d2a56fda84f30c60384af9a0e6b9b38e06dff03ec110",
     "js/domain/adhkarTiming.js": "cd087564d789fe272bd9c58fae7d9aee14174ecee3e38a0524bbaf6b51474769",
     "js/domain/ambient.js": "7f28b04c54c3e6f87ee5d1272d03d00b3f0878b420e8482820516114aa204532",
@@ -175,7 +175,7 @@
     "js/domain/milestones.js": "0f9f4b37e1346c60f18e15d001dc33fbab75d83603464bcf09d1235bf4708392",
     "js/domain/moods.js": "20a6b7c93385e3c5ca3f77bc1478a56900b0585021f39fc3cb55ffc344bad820",
     "js/domain/mutashabihat.js": "421b5e27c3b641cbf8cfdfd73909732c3f321c82dec43c2d8b3ac8054f0713b2",
-    "js/domain/mushafFit.js": "e1306035f15a891afcd6d0129c0b00977d48212baba58db21ba9355a013c972d",
+    "js/domain/mushafFit.js": "5b34fe3533b1c06de8474c98828ba4b277e8f8b6c0b21305bcf87985ead47442",
     "js/domain/mushafFitAudit.js": "24466e4e37b9bfdfbd081d0bca570b37a9fce75e101d95d104350afac898fbb9",
     "js/domain/nudge.js": "327caa3ab42281fed5475742e49fbd9c7fcfa391881b83ef21ce0714bb28cb26",
     "js/domain/offline.js": "26b6be3af64dc2687da6cd29d889164692a4fc5e83dc80dd3765761c1bc41ab1",
@@ -360,6 +360,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "23db8db1c7b6ddde488e2173c88e57a9037765ce2d2cbf0f26bbb35c9317e147"
+    "sw.js": "382151bee2a62ad4a787a43ac320c2223e72865735afd8049180b4128fc4d3b5"
   }
 }

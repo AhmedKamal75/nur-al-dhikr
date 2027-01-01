@@ -1,3 +1,7 @@
+# v5.17.415 - The counter now names the page
+
+- The borrowed-pitch counter names the page, the path and the value behind it, on the screen and in the copy, and the log ring keeps a whole session and says at the top when it has dropped anything.
+
 # v5.17.414 - The word-by-word tafsir was showing a neighbouring ayah
 
 - In five places the tafsir's word box explained a word from the ayah after the one on screen; each is now under the ayah whose words it explains, and a check on every build fails if a quoted word is not in the ayah its entry names.

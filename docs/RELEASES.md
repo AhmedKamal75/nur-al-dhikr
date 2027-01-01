@@ -24,6 +24,14 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.415 - The counter now names the page
+
+Arabic title: العدّاد بقى يقولك أنهي صفحة
+
+- The debug panel's borrowed-pitch counter now names the page that borrowed a neighbour's pitch, which of the two paths it came from and the value it used, on the screen and in the copy the panel sends, so the number he reads arrives with the page it belongs to. The log ring keeps a whole session instead of losing marks, and says at the top of the panel when it has lost any.
+  Arabic: لما صفحة تاخد مقاس جارها، وضع الديباج بيقولك رقمها و المقاس اللي أخدته. و اللوج بقى يمسك الجلسة كلها، و لو رمى حاجة بيقولك فوق.
+  Date: 2027-01-01
+
 ## v5.17.414 - The word-by-word tafsir was showing a neighbouring ayah
 
 Arabic title: شرح الكلمات كان بيجيب آية تانية
