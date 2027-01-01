@@ -1,3 +1,7 @@
+# v5.17.417 - Big numbers read as numbers now
+
+- Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.
+
 # v5.17.416 - An answered dua counts in the month it was answered
 
 - The journal counts an answered dua in the month it was answered, not the month it was written, and the backup check no longer reports success when there is no backup on the device.
