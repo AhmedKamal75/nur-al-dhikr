@@ -743,6 +743,11 @@ function main() {
     }
     return afterCited && beforeThis;
   });
+  // (2027-01-01, the reviewer) THE LIMIT OF THIS CHECK, SAID WHERE IT IS WRITTEN: it walks ANCESTRY, so
+  // a NO whose commit was squashed before landing is invisible to it - the rejection and the head it
+  // was given on both vanish, and the release it should have stopped reads clean. The gate is only as
+  // good as the rule that NO'd heads are not squashed away. If you are reaching for a squash, read
+  // this sentence first.
   if (superseded) {
     console.error(
       `verdict-gate: ${id} is superseded by the NO on ${superseded.head.slice(0, 8)} (${superseded.id}), which came after it.`
