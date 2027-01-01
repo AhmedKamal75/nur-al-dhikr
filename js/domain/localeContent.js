@@ -310,14 +310,14 @@ export function narratorFor(item, lang) {
  * repaired the bridge can go and nothing else changes.
  */
 const CORPUS_IN_HADITH_SLOT = new Map([
+  // Only what the slot actually carries: Tirmidhi, 99 times, all in asma.json.
+  // The other seven books were listed here first and none of them occurs in this
+  // field - a closed list that names cases which never happen is a guess, not a
+  // guard. Ahmad and Malik were the worst of them: both are narrator names too, so
+  // "Ahmad 5" would have rendered as «مسند أحمد ٥». A new corpus name in this slot
+  // fails the test as a Latin word, which is the guard; this map only says how to
+  // render the one that is there.
   ['tirmidhi', 'سنن الترمذي'],
-  ['bukhari', 'صحيح البخاري'],
-  ['muslim', 'صحيح مسلم'],
-  ['abu dawud', 'سنن أبي داود'],
-  ['nasai', 'سنن النسائي'],
-  ['ibn majah', 'سنن ابن ماجه'],
-  ['ahmad', 'مسند أحمد'],
-  ['malik', 'موطأ مالك'],
 ]);
 
 /** 'Tirmidhi 3507' -> 'سنن الترمذي 3507', or null when the shape does not match. */
