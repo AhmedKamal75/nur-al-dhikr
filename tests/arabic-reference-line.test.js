@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { referenceLineFor } from '../js/domain/localeContent.js';
+import { referenceLineFor, referenceSourceFor } from '../js/domain/localeContent.js';
 import { setSurahMetaList } from '../js/domain/surahMeta.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -84,5 +84,23 @@ test('no Arabic reference line carries a Latin character but two lettered hadith
     offenders,
     [],
     `${offenders.length} Arabic reference lines carry Latin:\n  ${offenders.slice(0, 12).join('\n  ')}`
+  );
+});
+
+test('the tasbih source line carries no Latin in Arabic either', () => {
+  const offenders = [];
+  let lines = 0;
+  for (const { file, id, item } of catalogs()) {
+    const { source, grade } = referenceSourceFor(item, 'ar');
+    if (!source && !grade) continue;
+    lines++;
+    const latin = latinTokens(source + ' ' + grade).filter((token) => !ALLOW.includes(token));
+    if (latin.length) offenders.push(`${file} ${id}: ${source} · ${grade}`);
+  }
+  assert.ok(lines > 500, `expected the catalogs to carry sources, saw ${lines}`);
+  assert.deepEqual(
+    offenders,
+    [],
+    `${offenders.length} tasbih sources carry Latin:\n  ${offenders.slice(0, 12).join('\n  ')}`
   );
 });

@@ -2,6 +2,7 @@
  * views/tasbih.js
  */
 import { t } from '../core/i18n.js';
+import { referenceSourceFor } from '../domain/localeContent.js';
 import { digits } from '../core/i18n/plural.js';
 import { icon } from '../core/icons.js';
 import { escapeHTML } from '../core/utils.js';
@@ -262,12 +263,10 @@ function meaningCardHTML(state, active, isCustom, lang) {
           `<p class="tasbih-meaning__virtue" lang="${virtueLang}"><span class="tasbih-meaning__label">${t('tasbih.meaningVirtue', lang)}</span> ${escapeHTML(virtue)}</p>`
         );
       }
-      const ref = item.reference || {};
-      const refText = [ref.collection, ref.hadith]
-        .map((s) => String(s || '').trim())
-        .filter(Boolean)
-        .join(' ');
-      const grade = String(item.grade || ref.grading || '').trim();
+      // (2027-01-01) Through the shared composer, not a local join: this was the
+      // one renderer that printed the collection and the hadith raw, so Arabic
+      // read «صحيح مسلم 2734» with an English corpus and Latin digits.
+      const { source: refText, grade } = referenceSourceFor(item, lang);
       if (refText || grade) {
         rows.push(
           `<p class="tasbih-meaning__source"><span class="tasbih-meaning__label">${t('tasbih.meaningSource', lang)}</span> ${escapeHTML([refText, grade].filter(Boolean).join(' · '))}</p>`

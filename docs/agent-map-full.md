@@ -1714,7 +1714,7 @@ job: (LEX-01) field-aware lexical provenance states. The lexicon must never fabr
 
 job: Strict language-separation helpers for devotional content rendering. Contract (Content & i18n audit): AR (ar): Arabic matn only. Transliteration and translation are NEVER
 
-- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `sectionNameFor` (function), `virtueFor` (function), `setReferenceLocalisation` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceLineFor` (function), `noteFor` (function)
+- exports: `pickStrict` (re-export), `containsArabic` (function), `hasPendingScholarlyReview` (function), `showTransliterationFor` (function), `showTranslationFor` (function), `translationFor` (function), `contentTitleFor` (function), `sectionNameFor` (function), `virtueFor` (function), `setReferenceLocalisation` (function), `collectionFor` (function), `narratorFor` (function), `referencePartsFor` (function), `referenceSourceFor` (function), `referenceLineFor` (function), `noteFor` (function)
 - emits: —
 - handles: —
 - i18n: `library.sectionN`
@@ -5455,6 +5455,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reduceWorship`: `js/core/state/slices/worship.js`
 - `referenceLineFor`: `js/domain/localeContent.js`
 - `referencePartsFor`: `js/domain/localeContent.js`
+- `referenceSourceFor`: `js/domain/localeContent.js`
 - `reflectionDateLabel`: `js/domain/duaJournal.js`
 - `refocusZakatInput`: `js/app/inputs.js`
 - `refreshAppBadge`: `js/services/appBadge.js`
@@ -8558,6 +8559,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `reference`: `js/core/config/app.js`, `js/domain/garden.js`, `js/domain/surahMeta.js`
 - `referencelinefor`: `js/domain/localeContent.js`
 - `referencepartsfor`: `js/domain/localeContent.js`
+- `referencesourcefor`: `js/domain/localeContent.js`
 - `reflection`: `js/domain/duaJournal.js`, `js/views/journal.js`
 - `reflectiondatelabel`: `js/domain/duaJournal.js`
 - `reflections`: `js/app/handlers/journal.js`, `js/domain/duaJournal.js`, `js/views/journal.js`

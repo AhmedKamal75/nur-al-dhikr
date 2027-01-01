@@ -410,6 +410,31 @@ export function referencePartsFor(item, lang, narratedByLabel = '') {
 }
 
 /**
+ * (2027-01-01) The source a tasbih card prints under its phrase: the collection
+ * and the hadith, in the interface's language, and no grading in Arabic.
+ *
+ * The tasbih view built this line itself — [ref.collection, ref.hadith].join(' ')
+ * — so it was the one renderer that bypassed this file: an Arabic screen showed
+ * «صحيح مسلم 2734» with the corpus in English and the number in Latin, and the
+ * grade beside it in English too. Grading is English-only everywhere else in a
+ * reference line for the same reason the book and chapter are: the field ships
+ * in English and inventing an Arabic grade would be a claim we cannot source.
+ */
+export function referenceSourceFor(item, lang) {
+  const ref = item?.reference || {};
+  const collection = collectionFor(item, lang);
+  const rawHadith = String(ref.hadith || '').trim();
+  const bridged = lang === 'ar' ? corpusInHadithSlot(rawHadith) : null;
+  const hadith = rawHadith
+    ? lang === 'ar'
+      ? toArabicDigits(bridged ?? rawHadith)
+      : rawHadith
+    : '';
+  const grade = lang === 'ar' ? '' : String(item?.grade || ref.grading || '').trim();
+  return { source: [collection, hadith].filter(Boolean).join(' '), grade };
+}
+
+/**
  * Joined reference line in the active language (the four-line composition
  * previously written out per renderer — card, focus, shareCard).
  */
