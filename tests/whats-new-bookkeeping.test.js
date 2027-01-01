@@ -108,7 +108,19 @@ test('the generated notes carry none of the gate bookkeeping', () => {
   // 40-character sha passed on a line that had leaked. The verdict id is the part that cannot
   // survive that: it appears in no reader copy, and ten or more alphanumerics after "agentmsg-"
   // is what identifies it however the line is dressed.
+  // (2027-01-01, the reviewer) TWO EVASIONS, EACH CHECKED SEPARATELY rather than trusting a red
+  // suite: "Repaired-forward 5e7e6ddfe0 (NO 01MB8SP0ZZBKM0781GKABBWY36)" passed everything. The
+  // hyphen defeats /Repaired\s*forward/i, and stripping the "agentmsg-" transport prefix defeats an
+  // id pattern keyed on it. So the hyphen is allowed for, and the id is matched on its own body:
+  // every verdict id begins 01MB and runs 24 alphanumerics after it, prefix or no prefix.
   assert.ok(!/agentmsg-[A-Za-z0-9]{10,}/.test(text), 'a reader would see a verdict id');
-  assert.ok(!/Repaired\s*forward/i.test(text), 'a reader would see the gate line');
+  assert.ok(
+    !/\b01MB[A-Z0-9]{20,}\b/.test(text),
+    'a reader would see a verdict id without its prefix'
+  );
+  assert.ok(
+    !/Repaired[\s-]*forward/i.test(text),
+    'a reader would see the gate line, hyphen or colon'
+  );
   assert.ok(!/\b[0-9a-f]{40}\b/.test(text), 'a reader would see a commit sha');
 });
