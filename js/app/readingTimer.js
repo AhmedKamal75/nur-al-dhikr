@@ -81,9 +81,12 @@ function clearGate() {
 /** The gate has run: the reader has been here long enough to be reading. */
 export function checkReadingDwell(nowMs) {
   if (rt.readingSince != null) return false;
-  if (readingGateElapsedMs(nowMs) < READING_DWELL_MS) return false;
+  const visibleMs = readingGateElapsedMs(nowMs);
+  if (visibleMs < READING_DWELL_MS) return false;
   clearGate();
-  return unlockReadingClock(gateAt(nowMs));
+  // The visible time that opened the gate is banked with it: the gate answers whether this reader is
+  // reading, and the clock counts what he spent getting there.
+  return unlockReadingClock(gateAt(nowMs), visibleMs);
 }
 
 function armGate(nowMs) {
@@ -161,11 +164,18 @@ export function syncReadingVisibility(nowMs) {
  * gate on (markMushafPageVisited is the mushaf's own event), so its clock still
  * starts on entry. Extending the dwell to it is a product decision, not a fix.
  */
-export function unlockReadingClock(nowMs = Date.now()) {
+export function unlockReadingClock(nowMs = Date.now(), preDwellVisibleMs = 0) {
   if (rt.readingSince != null) return false;
   if (!isReadingView(store.getState().activeView)) return false;
   clearGate();
   rt.readingSince = nowMs;
+  // (2027-01-01, Main) THE DWELL DECIDES WHETHER TO CREDIT, NOT WHAT TO CREDIT. The clock used to
+  // start at the moment the dwell completed, so seventeen visible seconds banked two and the reader
+  // was told "1s" in his own record. The gate's answer is yes or no; the seconds it counts are the
+  // visible ones, all of them, so the stretch that opened the gate is banked here and the clock runs
+  // on from now. Two seconds still credits nothing, because the gate never opens.
+  const preSecs = Math.floor(Math.max(0, Number(preDwellVisibleMs) || 0) / 1000);
+  if (preSecs >= 1) store.dispatch(actions.addReadingSeconds(preSecs));
   return true;
 }
 
