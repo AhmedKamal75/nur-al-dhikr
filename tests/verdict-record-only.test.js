@@ -47,10 +47,10 @@ function repo(commitUnderTest) {
   git(['commit', '-qm', 'release: v1.0.1']);
   const release = git(['rev-parse', 'HEAD']).trim();
 
-  commitUnderTest({ dir, git });
+  const extra = commitUnderTest({ dir, git });
   const tip = git(['rev-parse', 'HEAD']).trim();
   const run = (args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
-  return { dir, run, verdicted, release, tip };
+  return { dir, run, verdicted, release, tip, merge: extra };
 }
 
 const rowsFor = (head) => [{ id: ID, head, verdict: `YES on ${head}.`, verdictCell: 'x' }];
@@ -90,6 +90,31 @@ test('a commit that also changes code is refused however it is labelled', () => 
   const verdict = recordOnlyCommit(tip, rowsFor(verdicted), run);
   assert.equal(verdict.ok, false);
   assert.match(verdict.why, /also changes js\/app\.js/);
+});
+
+test('a docs-only row after a merge that carried code is covered, and the merge is not', () => {
+  // (2027-01-01, Main) A commit is what it changed, so a record commit is measured against its own
+  // parent. Before this, the record path measured from the last pure stamp, so a docs-only row was
+  // refused for files a merge BELOW it had brought - and no trailer could cover it. The anti-smuggle
+  // property is unchanged: the merge that carried the code is still unverdicted, which is what the
+  // second assertion here pins.
+  const { run, verdicted, tip, merge } = repo(({ dir, git }) => {
+    const base = git(['rev-parse', 'HEAD^']).trim();
+    git(['checkout', '-q', '-b', 'side', base]);
+    writeFileSync(join(dir, 'js', 'app.js'), '// app changed on a side branch\n');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'work on a side branch']);
+    git(['checkout', '-q', 'main']);
+    git(['merge', '-q', '--no-ff', '-m', 'merge the side branch', 'side']);
+    const merged = git(['rev-parse', 'HEAD']).trim();
+    appendFileSync(join(dir, 'docs', 'VERDICTS.md'), `| ${ID} | ${base} | YES on ${base}. |\n`);
+    git(['add', '-A']);
+    git(['commit', '-qm', `docs: the row\n\nVerdict: ${ID}`]);
+    return merged;
+  });
+  const rows = rowsFor(verdicted);
+  assert.equal(recordOnlyCommit(tip, rows, run).ok, true, 'the row itself is docs-only');
+  assert.equal(recordOnlyCommit(merge, rows, run).ok, false, 'the merge that carried code is not');
 });
 
 test('a trailer naming an id with no row is refused', () => {

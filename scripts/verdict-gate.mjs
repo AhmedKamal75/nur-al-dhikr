@@ -179,22 +179,15 @@ export function recordOnlyCommit(sha, records, run) {
       ancestor = false;
     }
     if (!ancestor) continue;
-    // Measure from the nearest release commit between the verdicted head and this commit when
-    // there is one: a record commit that follows a release is recording THAT release, and the
-    // release's own code changes were reviewed when it was verdicted as the tip.
-    let from = row.head;
-    const range = run(['rev-list', '--ancestry-path', `${row.head}..${sha}`])
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .reverse();
-    for (const candidate of range) {
-      // (2027-01-01, Main) THE BASE IS THE LAST COMMIT THAT WAS A PURE STAMP. A commit that moves the
-      // version and carries work is not one - isReleaseCommit answers false for it - so the base does
-      // not move up to it and the commit stays in the range that needs verdicts. That is the answer
-      // to "which base does a work-carrying release leave behind": the previous stamp, unchanged.
-      if (isReleaseCommit(candidate, run)) from = candidate;
-    }
+    /**
+     * (2027-01-01, Main) A COMMIT IS WHAT IT CHANGED, SO A RECORD COMMIT IS MEASURED AGAINST ITS OWN
+     * PARENT. This walked back to the last pure stamp, which conflated "what this commit did" with
+     * "what has landed since the last release" - so a docs-only row commit was refused for files a
+     * merge below it had brought, and no trailer could cover it. The anti-smuggle property is
+     * unchanged and is proven separately: a row commit that also edits a code file is still refused,
+     * because its own parent's diff contains that file.
+     */
+    const from = `${sha}^`;
     const files = run(['diff', '--name-only', from, sha]).trim().split('\n').filter(Boolean);
     const outside = files.filter((file) => !file.startsWith('docs/'));
     if (outside.length) {
