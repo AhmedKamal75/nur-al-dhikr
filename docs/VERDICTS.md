@@ -13,6 +13,17 @@ This record begins at 5.17.398. Notes before it cite verdicts that predate the f
 docs/RELEASES.md and their heads are in the release commits, and neither has been backfilled here
 because the received times are not recorded and a guessed one would be a fabrication.
 
+**Where a verdict is given, and why it is never given on the release commit.** The verdict is
+taken on the code commit - the last commit below the release - and the release commit sits on top
+of it carrying the note, which cites the id. That order is not a preference: `scripts/verdict-gate.mjs`
+requires the head a verdict was given on to be an ancestor of the head being pushed. A verdict
+given on the release commit itself cannot be cited, because the release commit has to be amended
+to carry the citation, and amending it replaces the head the reviewer measured - so the cited head
+is no longer in the pushed history and the gate refuses the release it just approved. 5.17.415 hit
+exactly this: the verdict was given on the release commit, the amend that added the citation moved
+the head, and the release had to be re-confirmed. From 5.17.416 onward the reviewer verdicts the
+code commit, and the release commit is built on top of it.
+
 | Verdict id                          | Head                                     | Verdict                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Relayed by | Received         |
 | ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ---------------- |
 | agentmsg-01MB4CC6YD93PHBV7M0BYVF0A9 | 9606ee9ac65ba1356b163d82e2f3ee697af71ca0 | YES, shipped as 5.17.398                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Main       | 2026-12-30 23:06 |
