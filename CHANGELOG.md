@@ -1,3 +1,7 @@
+# v5.17.416 - An answered dua counts in the month it was answered
+
+- The journal counts an answered dua in the month it was answered, not the month it was written, and the backup check no longer reports success when there is no backup on the device.
+
 # v5.17.415 - The counter now names the page
 
 - The borrowed-pitch counter names the page, the path and the value behind it, on the screen and in the copy, and the log ring keeps a whole session and says at the top when it has dropped anything.

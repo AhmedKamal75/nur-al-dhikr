@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.416 - An answered dua counts in the month it was answered
+
+Arabic title: الدعاء اللي اترد بيتحسب في وقته
+
+- The journal counted both of its numbers by the month a dua was written, so a dua written in November and answered on 1 January was shown with its Answered badge beside "Entries: 0 - answered: 0 this month", and a December answer counted as January. The answered count now uses the answer's own timestamp. And the backup check ran a dry run of the live state without ever asking whether a backup existed: on a device with none it answered "Restore check passed - your backup would restore cleanly" while the same panel said "Last backup: never", so a reader was told his data was safe by the screen he opened to find out. It now refuses before the dry run, and an automatic snapshot counts as a backup.
+  Arabic: الجورنال بقى يحسب الدعاء في الشهر اللي اترد فيه، مش الشهر اللي اتكتب فيه. والنسخة الاحتياطية مابقاش يقولك إن كل حاجة تمام وفيه ولا نسخة على الجهاز.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB80SPMD1PGHWYQJEZC2QZAH
+
 ## v5.17.415 - The counter now names the page
 
 Arabic title: العدّاد بقى يقولك أنهي صفحة

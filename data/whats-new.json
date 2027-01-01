@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.416",
+      "title": "An answered dua counts in the month it was answered",
+      "titleAr": "الدعاء اللي اترد بيتحسب في وقته",
+      "date": "2027-01-01",
+      "en": "The journal counted both of its numbers by the month a dua was written, so a dua written in November and answered on 1 January was shown with its Answered badge beside \"Entries: 0 - answered: 0 this month\", and a December answer counted as January. The answered count now uses the answer's own timestamp. And the backup check ran a dry run of the live state without ever asking whether a backup existed: on a device with none it answered \"Restore check passed - your backup would restore cleanly\" while the same panel said \"Last backup: never\", so a reader was told his data was safe by the screen he opened to find out. It now refuses before the dry run, and an automatic snapshot counts as a backup.",
+      "ar": "الجورنال بقى يحسب الدعاء في الشهر اللي اترد فيه، مش الشهر اللي اتكتب فيه. والنسخة الاحتياطية مابقاش يقولك إن كل حاجة تمام وفيه ولا نسخة على الجهاز."
+    },
+    {
       "version": "5.17.415",
       "title": "The counter now names the page",
       "titleAr": "العدّاد بقى يقولك أنهي صفحة",
@@ -32,14 +40,6 @@
       "date": "2026-12-31",
       "en": "A page you swipe to is drawn at its own size on the first frame instead of at the fallback size and corrected a moment later, in both directions, because the size a page was measured at is now remembered for that page as well as for the screen and a measurement taken for another page can no longer overwrite it.",
       "ar": "الصفحة الجديدة بقت بتوصل بحجمها الصح من أول لحظة، مفيش ثانية التأخير اللي كانت بتحصل لما تسحب بسرعة."
-    },
-    {
-      "version": "5.17.409",
-      "title": "You can see who recites what",
-      "titleAr": "تشوف مين بيقرأ إيه",
-      "date": "2026-12-31",
-      "en": "When the verse-by-verse voice is not the full-surah reciter you chose, the app says so once, when the recitation starts. Both names are written in the audio settings, so you can see who recites what. …",
-      "ar": "لما صوت الآيات يكون غير القارئ اللي اخترته للسورة، البرنامج بيقولك مرة واحدة لما التلاوة تبدأ. والاسمين مكتوبين في إعدادات الصوت، فتشوف مين بيقرأ إيه."
     }
   ]
 }
