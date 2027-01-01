@@ -23,7 +23,6 @@ const RESERVED = ['تنبيه', 'إشعار', 'ملاحظة'];
 /** Keys that may use a reserved word, because that is what they are about. */
 const ALLOWED = new Set([
   'about.capPrayer',
-  'about.gd.tasbih',
   'calendar.addNote',
   'calendar.hasNotes',
   'calendar.sheet.note',

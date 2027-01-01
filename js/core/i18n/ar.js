@@ -1620,7 +1620,7 @@ export const ar = {
     'إظهار سطر ترجمة ثالث تحت سطر المقارنة الأول. يُتجاهل عندما يطابق الترجمة الرئيسية أو الأولى.',
   'settings.compareOff': 'إيقاف — ترجمة واحدة فقط',
   'settings.milestone': 'تنبيه الإنجاز',
-  'settings.milestoneHint': 'اهتزاز أقوى ونقرة أعلى خلال جلسات العدّ الطويلة.',
+  'settings.milestoneHint': 'اهتزاز أقوى ونغمة أعلى أثناء جلسات العدّ الطويلة. الإيقاف يعطّله.',
   'settings.milestoneOff': 'إيقاف',
   'settings.autoAdvanceFocus': 'الانتقال تلقائيًا إلى الذكر التالي بعد إكمال العدد',
   'settings.autoAdvanceFocusHint':

@@ -1734,7 +1734,8 @@ export const en = {
     'Show a third translation line under the first compare line. Skipped when it matches the main or first compare edition.',
   'settings.compareOff': 'Off — one translation only',
   'settings.milestone': 'Milestone ping',
-  'settings.milestoneHint': 'A stronger buzz and a higher tick during long counting sessions.',
+  'settings.milestoneHint':
+    'A stronger buzz and a higher tick during long counting sessions. Off disables it.',
   'settings.milestoneOff': 'Off',
   'settings.autoAdvanceFocus': 'Continue automatically after each completed dhikr',
   'settings.autoAdvanceFocusHint':
