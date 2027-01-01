@@ -67,6 +67,12 @@ let lastPitch = { pitch: '', key: '' };
  * it beside the page audit.
  */
 let substitutions = 0;
+/**
+ * The last substitution, as a fact rather than a count. The panel said "pages that borrowed
+ * a neighbour pitch: 2" and there was no line anywhere naming a page - a number with nothing
+ * behind it. This is what the panel prints beside it.
+ */
+let pitchTrace = null;
 
 /** How long a fit may sit in 'settling' before a later fit stops deferring to it. */
 export const FIT_STALL_MS = 8000;
@@ -122,6 +128,7 @@ export function committedPitchStyle(key = '', page = '') {
   if (value) return `--mushaf-row-pitch:${value};`;
   if (lastPitch.pitch && lastPitch.key === k) {
     substitutions += 1;
+    pitchTrace = { page: String(page ?? ''), path: 'pitch', pitch: lastPitch.pitch, surface: k };
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] page ${String(page ?? '') || '(none)'} has no pitch of its own under ${k}; substituting ${lastPitch.pitch} from this surface`
@@ -209,6 +216,7 @@ export function committedFitScale(key = '', page = '') {
     // trace. A reader sees a page drawn at another page's size and nothing in the
     // console says which page answered.
     substitutions += 1;
+    pitchTrace = { page: pg, path: 'scale', pitch: last.scale, surface: k };
     if (typeof console !== 'undefined')
       console.warn(
         `[mushaf-fit] surface fallback: page ${pg || '(none)'} has no fit under ${k}; answering ${last.scale} from ${last.key}`
@@ -229,9 +237,15 @@ export function mushafPitchSubstitutions() {
   return substitutions;
 }
 
+/** The last substitution: which page, which of the two paths, and the value it borrowed. */
+export function mushafPitchTrace() {
+  return pitchTrace ? { ...pitchTrace } : null;
+}
+
 /** Test hook: forget the substitutions as well as the values. */
 export function resetMushafPitchSubstitutions() {
   substitutions = 0;
+  pitchTrace = null;
 }
 
 /** Test hook: forget the remembered fit. */

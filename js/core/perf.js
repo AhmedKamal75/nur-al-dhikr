@@ -32,8 +32,17 @@
  * function it measures is worse than no label, because it reads like evidence.
  */
 
-/** How many entries the ring holds. Oldest fall out; the count is reported. */
-const CAPACITY = 400;
+/**
+ * How many entries the ring holds. Oldest fall out; the count is reported.
+ *
+ * (2027-01-01, the owner's swipe log) 400 WAS TOO SMALL AND IT DROPPED SILENTLY. His
+ * session ended with `kept 400/400  dropped 464` - more than half the marks were gone,
+ * and the line that says so sits under the numbers where he had to scroll to find it.
+ * A ring that drops is a ring whose evidence is missing at exactly the moment he is
+ * asked to send it, so the cap is raised and the drop count is printed at the top of
+ * the panel rather than in the export header alone.
+ */
+const CAPACITY = 2000;
 /**
  * Kept even with the switch off.
  *

@@ -15,7 +15,7 @@ import { perfSnapshot, perfExport } from '../core/perf.js';
 import { surfaceOf, coverage, CHANNELS, SURFACES } from '../core/traceSurfaces.js';
 import { prefetchPlan } from '../core/fontPrefetch.js';
 import { reportFitAudit } from '../domain/mushafFitAudit.js';
-import { mushafPitchSubstitutions } from '../domain/mushafFit.js';
+import { mushafPitchSubstitutions, mushafPitchTrace } from '../domain/mushafFit.js';
 
 /** The gesture names the app records, in the order a reader feels them. */
 export const GESTURE_ROWS = [
@@ -306,7 +306,25 @@ export function shouldFade({ scrollHeight, scrollTop, clientHeight }) {
  */
 export function fitAuditRows(labels, audit) {
   if (!audit) return '';
-  const borrowed = `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
+  // (2027-01-01, Main) THE COUNTER'S WITNESS. He read "2" on this line and had nothing to
+  // send with it: no entry anywhere named the page that borrowed a pitch. The trace goes
+  // directly under the number it explains, built from what the substitution recorded -
+  // page, which of the two paths, the value it used - and the surface only when the value
+  // came from one. Nothing is printed as zero for want of a measurement.
+  const trace = mushafPitchTrace();
+  const traceLine = trace
+    ? `<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${[trace.page ? `page ${trace.page}` : '', trace.path, trace.pitch, trace.surface].filter(Boolean).join(' · ')}</span></p>`
+    : '';
+  // (2027-01-01, Main) A RING THAT DROPPED HALF ITS MARKS SAID SO UNDER THE FOLD. `kept
+  // 400/400  dropped 464` was on line two of the export and nowhere in the panel, so the
+  // first thing he looked at could not tell him the record was short. Printed at the top,
+  // and only when something was actually dropped.
+  const snapshot = perfSnapshot();
+  const dropLine =
+    snapshot.dropped > 0
+      ? `<p class="debug-panel__line"><span class="debug-panel__value">kept ${snapshot.kept}/${snapshot.capacity} · dropped ${snapshot.dropped}</span></p>`
+      : '';
+  const borrowed = `${dropLine}${traceLine}<p class="debug-panel__line"><span class="debug-panel__label">${label(labels, 'fitAuditBorrowed')}</span><span class="debug-panel__value">${mushafPitchSubstitutions()}</span></p><p class="debug-panel__units">${label(labels, 'fitAuditHint')}</p>`;
   if (audit.ok) {
     // (2026-12-31, Main) THE COUNTER COMES FIRST. The audit asks "is a page on screen with
     // nothing" and reads ok even when a page BORROWED a pitch, because the substitution happens
