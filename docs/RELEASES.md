@@ -34,6 +34,9 @@ Arabic title: بطاقة أوضح للتحميل دون اتصال
 
 Reviewed before the merge: agentmsg-01MB8XXTV2Y57Y208ZDVYE948V
 Repaired forward: f266433c0ef98cf3b5e8b6296b59fac23cd0de95 (NO agentmsg-01MB8Y9S2H8R913FD8YQXPTG4M)
+Repaired forward: faf45e7151e47609c13bd78a015dbfd14e970bcb (NO agentmsg-01MB8W500VH9HXBZE6GVSWWB4J)
+Repaired forward: 572cc928b61df125f7203be7417f0edab37749b1 (NO agentmsg-01MB8V4XQ16MN1YDYJ8JV6WH8J)
+Repaired forward: 084a39afd5c65015aba597b3b7a2647e7ed0bc82 (NO agentmsg-01MB8YVEJ6P2EYM116PFNDVH9T)
 
 ## v5.17.424 - Stricter release checks
 
