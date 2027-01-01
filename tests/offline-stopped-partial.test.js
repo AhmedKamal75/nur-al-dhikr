@@ -37,16 +37,16 @@ test('a stopped batch shows how far it got and that the bytes stay', () => {
   assert.match(html, /Stopped at 207 of 722\./, 'the reader is told where it stopped');
   assert.match(
     html,
-    /What is already on your device stays\./,
-    'and that the files are still there'
+    /What is already on your device stays, and downloading picks up from there\./,
+    'and that the files stay and the next download resumes'
   );
 });
 
 test('the line does not appear when nothing was downloaded or a batch is running', () => {
   assert.doesNotMatch(renderOffline(state({ done: 0, total: 0 })), /Stopped at/);
   const running = renderOffline(state({ done: 207, total: 722, running: true }));
-  // This one documents the surrounding branch rather than the line's own guard: the arm that
-  // renders the stopped line is only reached when no batch is running, so it cannot fail here.
+  // This documents the surrounding branch rather than the line: the arm that renders the stopped
+  // line is only reached when no batch is running, so this assertion cannot fail on its own.
   assert.doesNotMatch(running, /Stopped at/, 'a running batch shows the progress bar instead');
   assert.match(running, /207 \/ 722/, 'the progress line is the running batch’s');
 });

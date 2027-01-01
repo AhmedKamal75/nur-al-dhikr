@@ -350,7 +350,8 @@ export const en = {
   'offline.downloadAll': 'Download everything (~{size})',
   'offline.groupAbout': '~{size}',
   'offline.stop': 'Stop',
-  'offline.stoppedPartial': 'Stopped at {done} of {total}. What is already on your device stays.',
+  'offline.stoppedPartial':
+    'Stopped at {done} of {total}. What is already on your device stays, and downloading picks up from there.',
   'offline.downloading': 'Downloading…',
   'offline.manageTitle': 'Manage offline storage',
   // (CR-105) The number is the catalog's size, which is what can be downloaded.

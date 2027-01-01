@@ -291,10 +291,10 @@ export function renderOffline(state) {
         // It says only that the files stay. Whether the next batch skips what is cached is a
         // separate claim (runOfflineBatchInner is cached-first, CR-99) and belongs in its own
         // sentence if it is made at all.
-        // `!running` is already implied by this arm - the ternary above selects it only when a batch
-        // is not running - so it is repeated here to keep the line's own condition complete rather
-        // than relying on the arm it sits in.
-        !running && Number(jobs.done) > 0
+        // This arm IS the not-running arm - the ternary above selects it only when no batch runs -
+        // so the line needs no `running` test of its own, and a repeated guard here could never
+        // fail. What decides the line is only whether anything was downloaded.
+        Number(jobs.done) > 0
           ? `<p class="panel__subtext">${escapeHTML(t('offline.stoppedPartial', lang, { done: jobs.done, total: jobs.total }))}</p>`
           : ''
       }
