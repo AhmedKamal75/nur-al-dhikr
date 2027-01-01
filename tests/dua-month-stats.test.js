@@ -10,7 +10,7 @@ process.env.TZ = 'Africa/Cairo';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { duaMonthStats } from '../js/domain/duaJournal.js';
-import { hasBackup } from '../js/services/dataHealth.js';
+import { hasBackup, verifyBackupFlow } from '../js/services/dataHealth.js';
 
 const at = (y, m, d, hh = 12) => new Date(y, m - 1, d, hh, 0, 0).getTime();
 const NOW = new Date(2027, 0, 1, 9, 0); // 1 January 2027, Cairo
@@ -52,18 +52,43 @@ test('a row with no backup on the device is not a backup to verify', () => {
   assert.equal(hasBackup({ lastBackupAt: at(2026, 12, 30) }), true);
 });
 
-test('the verify handler refuses before it runs the dry run', async () => {
-  // A source pin: the refusal has to happen BEFORE the dry run, so a reader with no backup never
-  // reaches the sentence that says his backup would restore cleanly. Invoking the handler needs a
-  // live store and a DOM toast, which is why this is pinned at the source rather than called.
+test('with no backup the check refuses, and the dry run is never reached', () => {
+  let runs = 0;
+  const out = verifyBackupFlow({
+    meta: { lastBackupAt: null, lastAutoBackupAt: null },
+    dryRun: () => {
+      runs += 1;
+      return { kept: 1, total: 1 };
+    },
+  });
+  assert.equal(out.ran, false, 'the check must refuse when there is nothing to verify');
+  assert.equal(runs, 0, 'the dry run must not run for a reader with no backup');
+});
+
+test('an auto snapshot alone is a backup: the check runs', () => {
+  let runs = 0;
+  const out = verifyBackupFlow({
+    meta: { lastBackupAt: null, lastAutoBackupAt: at(2026, 12, 30) },
+    dryRun: () => {
+      runs += 1;
+      return { ok: true, kept: 4, total: 4 };
+    },
+  });
+  assert.equal(out.ran, true, 'an auto snapshot is restorable, so it must not be refused');
+  assert.equal(runs, 1);
+  assert.equal(out.verdict, 'clean');
+});
+
+test('the handler delegates the decision, so it cannot be disabled in place', async () => {
+  // A source pin for the delegation only: the FIRING is proven by the two tests above, which fail
+  // if the guard is disabled with `&& false`. What this pins is that the handler has no refusal of
+  // its own to get out of step with the tested one.
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../js/app/handlers/system.js', import.meta.url), 'utf8');
   const start = src.indexOf("'verify-backup': () => {");
   assert.ok(start > 0, 'the verify-backup handler must exist');
   const block = src.slice(start, src.indexOf("'import-backup': () => {", start));
-  const guard = block.indexOf('hasBackup(');
-  const dryRun = block.indexOf('dryRunRestore(');
-  assert.ok(guard > 0, 'the handler must ask whether a backup exists');
-  assert.ok(dryRun > 0, 'the handler still runs the dry run');
-  assert.ok(guard < dryRun, 'the refusal must come before the dry run');
+  assert.ok(block.includes('verifyBackupFlow('), 'the handler must ask the tested flow');
+  assert.ok(block.includes('!out.ran'), 'and refuse on its answer');
+  assert.ok(!block.includes('hasBackup('), 'with no second copy of the rule to drift');
 });

@@ -25,7 +25,7 @@ import { actions, dryRunRestore, persistedSnapshot, store } from '../../core/sta
 import { clampSliderNum } from '../inputs.js';
 import { buildMushafSettingsPanel } from '../../views/tafsirPanel.js';
 import { buildReciterPick } from './quranAudio.js';
-import { dryRunVerdict, hasBackup } from '../../services/dataHealth.js';
+import { verifyBackupFlow } from '../../services/dataHealth.js';
 import * as surahPlayback from '../../services/surahPlayback.js';
 import { setAudioMuted } from '../audioEngine.js';
 import { moveHomePanel } from '../../domain/homePanels.js';
@@ -420,24 +420,26 @@ export const clickHandlers = {
     // read "passed" and never exported. The refusal uses the sentence the same panel already
     // shows when there is no export, so the two lines cannot disagree.
     const before = store.getState();
-    if (!hasBackup(before.backupMeta)) {
+    const lang = before.settings.language;
+    const out = verifyBackupFlow({
+      meta: before.backupMeta,
+      dryRun: () => dryRunRestore(persistedSnapshot(store.getState())),
+    });
+    if (!out.ran) {
       store.dispatch(actions.setDataHealthDryRun(null));
-      showToast(t('settings.dataBackupNever', before.settings.language));
+      showToast(t('settings.dataBackupNever', lang));
       return;
     }
-    const report = dryRunRestore(persistedSnapshot(store.getState()));
-    store.dispatch(actions.setDataHealthDryRun(report));
-    const verdict = dryRunVerdict(report);
-    const lang = store.getState().settings.language;
+    store.dispatch(actions.setDataHealthDryRun(out.report));
     showToast(
       t(
-        verdict === 'clean'
+        out.verdict === 'clean'
           ? 'settings.dataVerifyClean'
-          : verdict === 'lossy'
+          : out.verdict === 'lossy'
             ? 'settings.dataVerifyLossy'
             : 'settings.dataVerifyFailed',
         lang,
-        report
+        out.report
       )
     );
   },

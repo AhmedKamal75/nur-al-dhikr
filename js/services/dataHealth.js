@@ -30,7 +30,24 @@ const DAY_MS = 86400000;
  * check has to look at, kept pure so the refusal is testable without a DOM.
  */
 export function hasBackup(meta) {
-  return !!meta && Number.isFinite(meta.lastBackupAt);
+  // (2027-01-01, the reviewer) AN AUTO SNAPSHOT IS A BACKUP TOO. lastAutoBackupAt is written
+  // separately and deliberately does not touch lastBackupAt, and settings.js offers
+  // restore-auto-backup whenever that stamp exists - so a reader whose only restorable copy is an
+  // auto snapshot was told "no export yet" by the check while the button that restores it sat on
+  // the same screen. Reading only the manual stamp replaced one wrong answer with another.
+  return !!meta && (Number.isFinite(meta.lastBackupAt) || Number.isFinite(meta.lastAutoBackupAt));
+}
+
+/**
+ * (2027-01-01, the reviewer) THE REFUSAL HAS TO BE PROVABLE. A pin that reads the source can be
+ * defeated by `if (!hasBackup(meta) && false)`: the order survives, the tokens are all there, and
+ * nobody is refused. So the decision lives here, where a test can hand it a dry run it can spy on
+ * and prove that the dry run is not reached when there is no backup.
+ */
+export function verifyBackupFlow({ meta, dryRun }) {
+  if (!hasBackup(meta)) return { ran: false };
+  const report = dryRun();
+  return { ran: true, report, verdict: dryRunVerdict(report) };
 }
 
 export function daysSinceBackup(ts, now = new Date()) {
