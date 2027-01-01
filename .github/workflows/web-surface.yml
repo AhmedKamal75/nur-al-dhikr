@@ -1,0 +1,63 @@
+# A WEB FILE CHANGED ON A BRANCH NO GATE LOOKS AT.
+#
+# check.yml runs on push to main and review/**, and on pull_request. Every other branch
+# is ungated for the web app: on 1 January a one-word Arabic label change to
+# js/core/config/views.js sat on an android/* branch with no web check at all, and it was
+# caught because someone remembered to dispatch check.yml by hand. A hand dispatch is not
+# a guard, and the thing it forgets is invisible.
+#
+# The fix is not to widen check.yml's branches: that would run the whole web gate - the
+# cross-engine matrix, the visual sweeps, the browser races - on every Android push, close
+# to an hour each time, and the thing that gets skipped when a check is expensive is the
+# check. This runs the cheap half instead, always, on any branch that touches a web
+# surface, and its job name says which half it is so nobody reads a green here as the
+# release gate.
+#
+# It exists because the first thing the hand dispatch missed was `snapshot-shell --check`:
+# views.js is a shell file, the repository keeps its hash, and the gate refused the head
+# with "shell snapshot drift at v5.17.376: js/core/config/views.js (changed)". That guard
+# takes two seconds and is now part of this one.
+name: web surface
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - main
+      - 'review/**'
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'assets/**'
+      - 'data/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '*.html'
+      - '*.json'
+      - 'sw.js'
+      - '.github/workflows/**'
+
+concurrency:
+  # A newer push to the same branch supersedes the older run: this is the cheap half, and
+  # the head is what a later reader will be looking at.
+  group: web-surface-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cheap-half:
+    name: cheap half (lint, format, units, shell snapshot)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # The unit suite reads compressed data, which check.yml's cheap job generates first.
+      - run: npm run compress-data
+      - name: lint + format + manifest + whats-new + units
+        run: npm run check
+      - name: the shell snapshot matches the shell files
+        run: node scripts/snapshot-shell.mjs --check
