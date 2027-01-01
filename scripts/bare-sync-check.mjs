@@ -36,7 +36,48 @@ export function compareMains(bareMain, upstreamMain) {
 }
 
 function git(args, opts = {}) {
-  return execFileSync('git', args, { encoding: 'utf8', ...opts }).trim();
+  // A probe that fails is a fact this script reports itself, so git's own "fatal:" line for it is
+  // noise: it printed "fatal: not a git repository" and "fatal: Needed a single revision" on runs
+  // that were, by this check's rules, clean. The verdict is the sentence below, not the subprocess.
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+    ...opts,
+  }).trim();
+}
+
+/**
+ * The git dir behind a path, bare or not, or '' when the path is not a repository.
+ *
+ * `git --git-dir <path>` is only right for a bare repository: for an ordinary clone or a worktree
+ * root the git dir is <path>/.git, so the old check called a perfectly good clone "not a
+ * repository" and returned a clean result about a repository it never opened. `-C <path>` asks git
+ * to work out which kind of thing the path is, which is the question being asked.
+ */
+function gitDirFor(path) {
+  try {
+    return git(['-C', path, 'rev-parse', '--absolute-git-dir']);
+  } catch {
+    return '';
+  }
+}
+
+/** origin/main as seen from the current directory, or '' when there is none. */
+function upstreamFromCwd() {
+  try {
+    return git(['rev-parse', 'origin/main']);
+  } catch {
+    return '';
+  }
+}
+
+/** origin/main as seen from the repository under check, or '' when it has none. */
+function upstreamFromRepo(path) {
+  try {
+    return git(['-C', path, 'rev-parse', 'origin/main']);
+  } catch {
+    return '';
+  }
 }
 
 function main(argv) {
@@ -51,19 +92,32 @@ function main(argv) {
       bare = '';
     }
   }
-  let bareMain = '';
-  let upstreamMain = '';
-  try {
-    bareMain = git(['--git-dir', bare, 'rev-parse', 'main']);
-  } catch {
-    console.log(`bare-sync-check: no bare clone at ${bare}; nothing to compare`);
+  if (!bare) {
+    console.log('bare-sync-check: this checkout has no common git dir; nothing to compare');
     process.exit(0);
   }
-  try {
-    upstreamMain = git(['rev-parse', 'origin/main']);
-  } catch {
-    upstreamMain = '';
+  const gitDir = gitDirFor(bare);
+  if (!gitDir) {
+    console.log(`bare-sync-check: no repository at ${bare}; nothing to compare`);
+    process.exit(0);
   }
+  let bareMain = '';
+  try {
+    bareMain = git(['--git-dir', gitDir, 'rev-parse', '--verify', '--quiet', 'main']);
+  } catch {
+    // One sentence covered two different worlds: a path that is not a repository, and a clone that
+    // is one with no main. Both were reported as "no bare clone at <path>", which was false in the
+    // second case - a tool asserting something about a subject it had not looked at.
+    console.log(`bare-sync-check: no local main in ${bare}; nothing to compare`);
+    process.exit(0);
+  }
+  // The comparator is the current directory's origin/main when there is one - that is the real
+  // upstream - and the repository under check's own origin/main when the cwd is not a repository.
+  // Reading only the cwd meant `--bare <someone else's clone>` run from anywhere else exited 1 for
+  // the absence of a comparator rather than for a disagreement, which is a true-sounding sentence
+  // about the wrong subject.
+  let upstreamMain = upstreamFromCwd();
+  if (!upstreamMain) upstreamMain = upstreamFromRepo(bare);
   const verdict = compareMains(bareMain, upstreamMain);
   if (verdict.ok) {
     console.log(`bare-sync-check: ok (${verdict.why})`);

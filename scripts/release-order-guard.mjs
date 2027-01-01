@@ -11,7 +11,11 @@
  *   node scripts/release-order-guard.mjs --from <ref> --to <ref>
  *
  * Exit 0: pass (no bump in the range, or the bump is the last commit).
- * Exit 1: violation — commits follow the bump. Lists them.
+ * Exit 1: violation — commits follow the bump. Lists them, and names the range they were
+ * counted in, because the same commit count means different things for different ranges: the
+ * 5.17.420 bump sits on a branch that was merged, so "--from 9dba9647 --to 16a783b2" is 15 and
+ * "--from 9dba9647 --to c4cdf364" is 16 for the same repository. A count printed without its
+ * range reads as a fact about the tree when it is a fact about the invocation.
  * Exit 2: usage or git error.
  *
  * The rule is about ORDER, not about which files are shipped: the bump
@@ -26,11 +30,20 @@
  * 5.17.340 PR run did exactly that, red in preflight, while the same bytes
  * passed on the dispatch. Measure the branch's own head, or check that head
  * out; a guard that is red for a structural reason stops being a signal.
+ *
+ * THE SUBJECT FORM IS THE REPOSITORY'S, NOT THE AUTHOR'S. The first version of
+ * this pattern was `/^release\s+\d/`, which is how a release commit looks in a
+ * book. Every release in this repository is written `release: 5.17.420 - ...`
+ * — the colon form that `scripts/verdict-gate.mjs:101` also keys on — so the
+ * pattern matched nothing, `judgeOrder` answered "no release bump in the
+ * range" every time, and the guard passed on exactly the shape it exists to
+ * refuse. tests/release-order-guard.test.js now takes its subjects from real
+ * commits in this history rather than from a fixture somebody typed.
  */
 import { execFileSync } from 'node:child_process';
 
 /** A release bump's subject, as every release commit in this repo is written. */
-export const RELEASE_SUBJECT = /^release\s+\d+\.\d+\.\d+\b/i;
+export const RELEASE_SUBJECT = /^release:\s+\d+\.\d+\.\d+\b/i;
 
 /**
  * Pure verdict over a range, so the rule can be tested without a git repo.
@@ -92,7 +105,7 @@ function main(argv) {
     console.log(`release-order-guard: ok (${verdict.reason})`);
     process.exit(0);
   }
-  console.error(`release-order-guard: ${verdict.reason}`);
+  console.error(`release-order-guard: ${verdict.reason} in ${from}..${to}`);
   console.error(`  bump: ${verdict.bump}`);
   for (const c of verdict.after) console.error(`  after: ${c.sha.slice(0, 8)} ${c.subject}`);
   console.error('  fix: squash the later commit into the bump, or move the bump to the tip.');
