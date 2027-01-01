@@ -42,9 +42,12 @@ export const MARKERS = [
 
 /** Every generator the tree has, in the order that settles. */
 export const GENERATORS = [
-  { run: ['npm', ['run', 'whats-new']], outputs: ['data/whats-new.json'] },
-  { run: ['npm', ['run', 'manifest:generate']], outputs: ['data/manifest.json'] },
-  { run: ['npm', ['run', 'snapshot-shell']], outputs: ['tests/app-shell-hashes.json'] },
+  { run: ['node', ['scripts/whats-new.mjs', '--write']], outputs: ['data/whats-new.json'] },
+  { run: ['node', ['scripts/data-manifest.mjs', '--write']], outputs: ['data/manifest.json'] },
+  { run: ['node', ['scripts/snapshot-shell.mjs']], outputs: ['tests/app-shell-hashes.json'] },
+  // These are the same commands the npm aliases run - whats-new, manifest:generate, snapshot-shell -
+  // written as the node invocations the verdict gate re-derives generated files with, so the bump and
+  // the gate read one declaration instead of two lists.
   // agent-map.mjs writes BOTH map files. They were missing from the verdict gate's stamp set for
   // exactly this reason: the bump never said what it writes, so the gate kept a hand list and the
   // hand list was short by two. Declaring them here is what makes the gate's classification derived.
