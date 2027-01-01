@@ -49,10 +49,17 @@ class PaletteRowTest {
         rule.waitForIdle()
 
         // ONE COMPOSITION, NOT ELEVEN. Whether the eleventh swatch fits is a property of
-        // the row and the width, not of which palette is chosen, so the check does not
-        // depend on re-composing per palette - and a version that did was not trustworthy:
-        // it named the three off-screen swatches for the first palette and then reported
-        // every swatch displayed for the other ten, which is not true of that layout.
+        // the row and the width, not of which palette is chosen, so there is nothing to
+        // learn from re-composing per palette.
+        //
+        // AN EARLIER VERSION LOOPED AND I READ ITS FAILURE WRONG. It named three swatches
+        // for the first palette and appeared to find nothing for the other ten, which I
+        // took to mean it had stopped measuring. It had not: the test logger prints only
+        // the first two lines of a failure message, so the later lines were cut, not
+        // missing. A diagnostic that threw a hundred and thirty lines came back as two
+        // (run 53107909607), which is what settled it. The rule that came out of this is
+        // UI-RULES 5: a failure message is read through a logger that truncates it, so the
+        // first line has to carry the whole finding.
         //
         // NON-THROWING ON PURPOSE. `assertIsDisplayed()` aborts on the first failure, so a
         // loop over it can only ever name one swatch - the first version did exactly that,

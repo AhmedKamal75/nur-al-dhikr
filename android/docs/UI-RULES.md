@@ -76,3 +76,21 @@ design differences rather than into a palette branch. It is not urgent now that 
 eleven are on screen: the cost is one tap, a reader who picks True Black sees the black
 immediately and can pick again, which is a discoverable difference rather than a hidden
 one.
+
+## 5. A failure message is read through a logger that truncates it
+
+Gradle's test logger prints the first two lines of an assertion's message and stops. A
+diagnostic that threw a hundred and thirty lines of measurement on 1 January came back as
+the header and one line (run 53107909607, `java.lang.AssertionError: DIAGNOSTIC` followed
+by a single `DIAG palette=emerald root=411x707dp`), and nothing said the rest had been cut.
+
+That cost a wrong conclusion the night before: a guard that looped over the eleven palettes
+named three off-screen swatches for the first one, the log showed one entry, and the loop
+was read as having stopped measuring when it had been reporting all along. The lesson is not
+"print less" - it is that a check's evidence arrives through something that edits it, so:
+
+- the first line of a failure message carries the whole finding, because the second line is
+  the last one anybody is guaranteed to see;
+- a set is summarised on line one, not listed down the page;
+- and before concluding that a check did not report something, check whether the message
+  was cut. "It did not say" and "it was not shown" are different findings.
