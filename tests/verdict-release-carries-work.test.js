@@ -16,6 +16,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -103,4 +104,28 @@ test('the sentence says the commit needs a verdict, not that the file is refused
     false,
     'the refusal sentence is gone: it made the commit impossible instead of reviewable'
   );
+});
+
+test('a defect is fatal whether or not something else already failed', () => {
+  // (2027-01-01, Main) `problems` was printed only inside the unreviewed branch, so a head whose
+  // every commit was verdicted could carry a stale generated file and the gate exited 0 saying
+  // nothing. This pins the placement, not the words: the fatal check must sit AFTER the unreviewed
+  // branch has closed, so it runs whether or not anything else failed. A test that pins the helper
+  // cannot see its call site - the lesson of the agent map - and the call site is the fix here.
+  const source = readFileSync(new URL('../scripts/verdict-gate.mjs', import.meta.url), 'utf8');
+  const unreviewedExit = source.indexOf(
+    "console.error('verdict-gate: a release sits on reviewed commits only."
+  );
+  const fatal = source.indexOf(
+    "console.error('verdict-gate: this head carries problems of its own"
+  );
+  assert.ok(unreviewedExit > 0, 'the unreviewed branch is still there');
+  assert.ok(fatal > 0, 'the fatal-problems check exists');
+  assert.ok(
+    fatal > unreviewedExit,
+    'the fatal check must run after the unreviewed branch, not inside it'
+  );
+  // and the two species are two arrays: a work-carrying release is not a defect
+  assert.match(source, /const notStamp = \[\];/);
+  assert.match(source, /notStamp\.push\(releaseCarriesWorkProblem\(file\)\)/);
 });
