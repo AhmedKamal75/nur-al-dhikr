@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.418",
+      "title": "Citations are in Arabic now",
+      "titleAr": "المراجع بقت عربي",
+      "date": "2027-01-01",
+      "en": "Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.",
+      "ar": "أسماء السور والمجموعات في سند الدعاء بقيت بالعربي. كان بيكتب Tirmidhi جوه سطر عربي، ودلوقتي بقى الترمذي."
+    },
+    {
       "version": "5.17.417",
       "title": "Big numbers read as numbers now",
       "titleAr": "الأرقام الكبيرة بقت تتقري",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "In five places the tafsir's word box explained a word from the ayah after the one on screen: three entries were filed one ayah early, one quoted a word from a different ayah while glossing the right one, and one carried a gloss for a word that only the next ayah has. Each is now under the ayah whose words it explains, and a check runs on every build that fails if a quoted word is not in the ayah its entry names, or if an ayah whose words are glossed is left without an entry of its own.",
       "ar": "في خمس مواضع كان صندوق التفسير بيشرح كلمة من الآية اللي بعدها. دلوقتي كل شرح تحت الآية بتاعته."
-    },
-    {
-      "version": "5.17.413",
-      "title": "The page takes a size measured on your screen, and the panel counts it",
-      "titleAr": "مقاس الصفحة بقى صح",
-      "date": "2026-12-31",
-      "en": "A page that reaches the screen with no size measured for it yet now takes the size of the page beside it instead of the print's default size, so a page you swipe to arrives at a real size on the frame it appears; and the debug panel carries a count of every page that took a neighbour's size, so a page that still arrives at the default can be reported as a number rather than described.",
-      "ar": "الصفحة اللي كانت بتوصل بمقاس المصحف الافتراضي بقت بتاخد مقاس متقاس على شاشتك. و لو شفتها تاني، وضع الديباج فيه رقم بيعدّها — لو أكبر من صفر ابعتلي الصورة."
     }
   ]
 }

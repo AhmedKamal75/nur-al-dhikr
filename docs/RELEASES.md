@@ -24,6 +24,16 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.418 - Citations are in Arabic now
+
+Arabic title: المراجع بقت عربي
+
+- Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.
+  Arabic: أسماء السور والمجموعات في سند الدعاء بقيت بالعربي. كان بيكتب Tirmidhi جوه سطر عربي، ودلوقتي بقى الترمذي.
+  Date: 2027-01-01
+
+Reviewed before the merge: agentmsg-01MB840TPK393ZA75BF0CHTB6J
+
 ## v5.17.417 - Big numbers read as numbers now
 
 Arabic title: الأرقام الكبيرة بقت تتقري

@@ -1,3 +1,7 @@
+# v5.17.418 - Citations are in Arabic now
+
+- Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.
+
 # v5.17.417 - Big numbers read as numbers now
 
 - Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.
