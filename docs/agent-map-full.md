@@ -2966,7 +2966,7 @@ job: (header names file only — no job line)
 
 job: the panel the reader opens on his own phone. THE PANEL IS FOR A READER, NOT AN ENGINEER. It shows one line per number with its unit, the name of the operation that took the time, and the one line that
 
-- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `surfaceStateRows` (function), `channelRows` (function), `surfaceRows` (function), `shouldFade` (function), `fitAuditRows` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
+- exports: `GESTURE_ROWS` (const), `digits` (function), `gestureSummary` (function), `pageTraceLines` (function), `methodLines` (function), `methodRows` (function), `surfaceGroups` (function), `surfaceStateRows` (function), `channelRows` (function), `surfaceRows` (function), `shouldFade` (function), `borrowTraceText` (function), `fitAuditRows` (function), `buildDebugPanelHTML` (function), `debugExportText` (function)
 - emits: `debug-clear`, `debug-export`
 - handles: —
 - i18n: —
@@ -4357,6 +4357,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `bookmarkFor`: `js/services/mushaf.js`
 - `bookmarkPage`: `js/services/mushaf.js`
 - `boot`: `js/app/boot.js`
+- `borrowTraceText`: `js/views/debugPanel.js`
 - `buildAnswerKey`: `js/domain/tajweedPractice.js`
 - `buildAyahCardPayload`: `js/services/shareCard.js`
 - `buildAyahLinkDialog`: `js/views/ayahStudy.js`
@@ -6299,6 +6300,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `books`: `js/core/state/slices/hadith.js`, `js/services/hadith.js`, `js/ui/skeleton.js`, `js/views/palette.js`
 - `bookstanding`: `js/services/hadith.js`
 - `boot`: `js/app/audioMirrors.js`, `js/app/boot.js`, `js/app/net.js`, `js/app.js`, `js/core/state/slices/shell.js`, `js/views/quran.js`
+- `borrowtracetext`: `js/views/debugPanel.js`
 - `bottom`: `js/views/playerBar.js`
 - `boundary`: `js/app/boot.js`, `js/core/config/sanitize.js`, `js/core/idb/openDB.js`
 - `bounded`: `js/app/listeningStamp.js`, `js/ui/calendarModals.js`
