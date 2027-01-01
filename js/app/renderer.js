@@ -84,15 +84,11 @@ import { renderLibrary } from '../views/library.js';
 import { renderCategory } from '../views/category.js';
 import { renderMood } from '../views/mood.js';
 import { renderFocus } from '../views/focus.js';
-import { renderSearch } from '../views/search.js';
 import { renderFavorites } from '../views/favorites.js';
-import { renderCollections } from '../views/collections.js';
 import { renderCollection } from '../views/collection.js';
 import { renderTasbih } from '../views/tasbih.js';
 import { renderPrayer } from '../views/prayer.js';
 import { renderQibla } from '../views/qibla.js';
-import { renderChecklist } from '../views/checklist.js';
-import { renderCalendar } from '../views/calendar.js';
 import { renderRamadan } from '../views/ramadan.js';
 import { renderZakat } from '../views/zakat.js';
 import { renderSettings, settingsSectionForSlug } from '../views/settings.js';
@@ -105,15 +101,11 @@ const VIEW_TABLE = {
   [VIEWS.CATEGORY]: renderCategory,
   [VIEWS.MOOD]: renderMood,
   [VIEWS.FOCUS]: renderFocus,
-  [VIEWS.SEARCH]: renderSearch,
   [VIEWS.FAVORITES]: renderFavorites,
-  [VIEWS.COLLECTIONS]: renderCollections,
   [VIEWS.COLLECTION]: renderCollection,
   [VIEWS.TASBIH]: renderTasbih,
   [VIEWS.PRAYER]: renderPrayer,
   [VIEWS.QIBLA]: renderQibla,
-  [VIEWS.CHECKLIST]: renderChecklist,
-  [VIEWS.CALENDAR]: renderCalendar,
   [VIEWS.RAMADAN]: renderRamadan,
   [VIEWS.ZAKAT]: renderZakat,
   [VIEWS.SETTINGS]: renderSettings,
@@ -174,6 +166,14 @@ const LAZY_VIEW_LOADERS = {
   [VIEWS.MUSHAF]: () => import('../views/mushafReader.js').then((m) => m.renderMushaf),
   [VIEWS.QURAN]: () => import('../views/quran.js').then((m) => m.renderQuran),
   [VIEWS.HADITH]: () => import('../views/hadith.js').then((m) => m.renderHadith),
+  // (2027-01-01) Four more that only this file imports and that no boot path opens:
+  // measured at 14.1 KB gzipped together on the boot graph, and reachable only by
+  // navigating to their route. The startup-budget gate reads LAZY_VIEW_KEYS, so it
+  // records the move rather than having to be told about it.
+  [VIEWS.SEARCH]: () => import('../views/search.js').then((m) => m.renderSearch),
+  [VIEWS.COLLECTIONS]: () => import('../views/collections.js').then((m) => m.renderCollections),
+  [VIEWS.CHECKLIST]: () => import('../views/checklist.js').then((m) => m.renderChecklist),
+  [VIEWS.CALENDAR]: () => import('../views/calendar.js').then((m) => m.renderCalendar),
 };
 
 /** Lazy view keys, exported for the startup-budget gate. */
