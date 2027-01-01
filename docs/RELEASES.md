@@ -38,30 +38,28 @@ Reviewed before the merge: agentmsg-01MB855JT9DGHV1Z64QJ01YF5A
 
 Arabic title: السنة في التقويم بأرقام عربية
 
-- The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in: ٢٠٢٧ in Arabic, 2027 in English.
-  Arabic: كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها: ٢٠٢٧ بالعربية، و2027 بالإنجليزية.
+- The year in the calendar list was written in Latin digits inside an Arabic line. It now uses the digits of the language you read in.
+  Arabic: كانت السنة في قائمة التقويم تُكتب بالأرقام اللاتينية وسط سطر عربي. صارت تُكتب بأرقام اللغة التي تقرأ بها.
   Date: 2027-01-01
 
 Reviewed before the merge: agentmsg-01MB855JT9DGHV1Z64QJ01YF5A
 
-Repaired forward: 0a5a67c18e2454111b5c25efbb2b8e7268f1112c (NO agentmsg-01MB832PQ75TWE2487ZW4W1JV5)
-
-## v5.17.418 - Citations are in Arabic now
+## v5.17.418 - The references are in Arabic now
 
 Arabic title: المراجع بقت عربي
 
-- Surah and collection names in a dua's citation are now in Arabic, and a card no longer loses its surah name when the Quran's metadata arrives late.
-  Arabic: أسماء السور والمجموعات في سند الدعاء بقيت بالعربي. كان بيكتب Tirmidhi جوه سطر عربي، ودلوقتي بقى الترمذي.
+- Surah names and collections in the dua chain are in Arabic now. A narrator's name used to be written in Latin letters inside an Arabic line, and it is written as it is read.
+  Arabic: أسماء السور والمجموعات في سند الدعاء صارت بالعربية. كان اسم المحدّث يُكتب بحروف لاتينية داخل سطر عربي، وصار يُكتب كما يُقرأ.
   Date: 2027-01-01
 
 Reviewed before the merge: agentmsg-01MB840TPK393ZA75BF0CHTB6J
 
-## v5.17.417 - Big numbers read as numbers now
+## v5.17.417 - Big numbers now carry a separator
 
-Arabic title: الأرقام الكبيرة بقت تتقري
+Arabic title: الأرقام الكبيرة بقت بفاصلة
 
-- Counts in the thousands now carry a thousands separator, an Arabic one in Arabic and a comma in English.
-  Arabic: ٧٬٥٨٠ حديثًا بدل 7580. العدّادات الكبيرة بقت بفاصلة تفصل الآلاف، عربية في العربي وعادية في الإنجليزي.
+- Large numbers are now written with thousands separators, so a reader does not have to count digits to know how many there are.
+  Arabic: الأعداد الكبيرة صارت تُكتب بفاصلة الآلاف، فلا يحتاج القارئ إلى عدّ الخانات ليعرف كم فيها.
   Date: 2027-01-01
 
 Reviewed before the merge: agentmsg-01MB82PTR9Y49KMD3BX7CZAND1
