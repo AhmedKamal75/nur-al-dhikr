@@ -1733,9 +1733,9 @@ export const en = {
   'settings.compareHintC':
     'Show a third translation line under the first compare line. Skipped when it matches the main or first compare edition.',
   'settings.compareOff': 'Off — one translation only',
-  'settings.milestone': 'Milestone ping every N counts',
+  'settings.milestone': 'Milestone ping',
   'settings.milestoneHint':
-    'A stronger buzz and a higher tick every Nth tap during long counting sessions. Off disables it.',
+    'A stronger buzz and a higher tick during long counting sessions. Off disables it.',
   'settings.milestoneOff': 'Off',
   'settings.autoAdvanceFocus': 'Continue automatically after each completed dhikr',
   'settings.autoAdvanceFocusHint':
@@ -1873,7 +1873,11 @@ export const en = {
   'about.gd.prayer':
     'Astronomical prayer times, next-prayer countdown, full-day timeline, .ics export.',
   'about.gd.qibla': 'Compass corrected for magnetic declination, nearby-mosque map link.',
-  'about.gd.tasbih': 'Counter with haptics, milestone pings every N taps, daily goal and streaks.',
+  // (2027-01-01, Main) "every N taps" shipped a literal capital N in the guide. The app has no single
+  // interval: TASBIH_MILESTONES is {0, 10, 25, 33, 50, 100} and the reader picks one in settings, so
+  // there is no number to name and inventing one would be a second wrong claim in the same sentence.
+  // The clause is deleted rather than filled.
+  'about.gd.tasbih': 'Counter with haptics, daily goal and streaks.',
   'about.gd.ramadan': 'Suhoor–iftar countdown, fast tracker, taraweeh and last-ten-nights logs.',
   'about.gd.zakat': 'Zakat on 7 asset classes, Zakat al-Fitr, hawl reminders, sadaqah log.',
   'about.gd.journal': 'Your own duas in your own words, dated, with an answered mark.',
