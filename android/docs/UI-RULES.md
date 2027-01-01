@@ -63,7 +63,7 @@ than the still: with each of the eleven chosen in turn, every swatch must be ins
 the screen. A still claiming a property does not assert it - rule 3, in a row.
 
 RECORDED, NOT FIXED. Emerald and True Black are filled with the same teal: both
-palettes have `primary` #0F766E (`js/core/config/views.js:421-462`), and the web fills
+palettes have `primary` #0F766E (the `PALETTES` array in `js/core/config/views.js`), and the web fills
 each swatch with its primary alone (`js/views/settings.js:470`, `--sw-color:${p.primary}`).
 Two of the eleven swatches are therefore identical squares, and the thing that
 separates them - pure-black ground - is the one thing the swatch does not show. That is

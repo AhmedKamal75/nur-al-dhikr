@@ -9,9 +9,12 @@ import androidx.compose.ui.graphics.Color
 /**
  * THE READER'S COLOUR, taken from the web app rather than invented.
  *
- * Source: `js/core/config/views.js:421-462`, `export const PALETTES` - a literal array,
- * not generated from tokens, so this order is the order the web offers. The values are
- * copied verbatim, `primary` and `accent` each.
+ * Source: `export const PALETTES` in the web repo's `js/core/config/views.js` - a literal
+ * array, not generated from tokens, so this order is the order the web offers. The values
+ * are copied verbatim, `primary` and `accent` each. It is cited by name rather than by line
+ * because the array moves: it began at 421 and the entries had shifted twenty lines by the
+ * time this was reviewed, and a comment that points at the wrong line is worse than one
+ * that points at a symbol.
  *
  * The names are the web's own `name.ar` and `name.en`, with one correction agreed for
  * both apps at once: sapphire reads ياقوتي أزرق, because ياقوتي on its own is ruby, and
@@ -19,10 +22,10 @@ import androidx.compose.ui.graphics.Color
  *
  * TWO VALUES ARE LOAD-BEARING AND ARE NOT THE MIDDLE OF THEIR RAMP:
  * - amber's primary is amber-800 #92400E, not amber-700: the web uses primary as TEXT on
- *   surface-alt chips, where amber-700 measured 4.36:1 - under AA. (views.js:426-432,
- *   picked by scripts/css-contrast-audit.mjs.)
+ *   surface-alt chips, where amber-700 measured 4.36:1 - under AA. (the amber entry in
+ *   `PALETTES`, picked by scripts/css-contrast-audit.mjs.)
  * - ivory's primary is stone-600 #57534E, not stone-500: stone-500 measured 4.17:1 on the
- *   same pairing - under AA. (views.js:448-452, same audit.)
+ *   same pairing - under AA. (the ivory entry in `PALETTES`, same audit.)
  * If either is ever "tidied" to the neighbouring step, small labels stop being readable.
  *
  * The pick sets two colours and nothing else. Everything the app draws is derived from
@@ -35,7 +38,8 @@ enum class Palette(
     val nameEn: String,
     val primary: Long,
     val accent: Long,
-    /** True Black: the web forces dark mode for this palette (views.js:453-459). */
+    /** True Black: the web forces dark mode for this palette (`js/core/theme.js`, the
+     *  `effectiveMode` line: `settings.palette === 'amoled' ? 'dark' : resolvedMode`). */
     val forcesDark: Boolean = false,
 ) {
     Emerald("emerald", "زمردي", "Emerald", 0xFF0F766E, 0xFF10B981),
@@ -50,7 +54,7 @@ enum class Palette(
     Ivory("ivory", "عاجي", "Ivory", 0xFF57534E, 0xFFA8A29E),
     Amoled("amoled", "أسود نقي", "True Black", 0xFF0F766E, 0xFFD4BD77, forcesDark = true);
 
-    /** The web's default (`DEFAULT_SETTINGS.palette`, views.js:496). */
+    /** The web's default (`DEFAULT_SETTINGS.palette` in `js/core/config/views.js`). */
     companion object {
         val Default = Emerald
 

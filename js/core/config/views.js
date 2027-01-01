@@ -420,7 +420,12 @@ export const GRADE_LABELS = Object.freeze({
 
 export const PALETTES = Object.freeze([
   { id: 'emerald', name: { en: 'Emerald', ar: 'زمردي' }, primary: '#0F766E', accent: '#10B981' },
-  { id: 'sapphire', name: { en: 'Sapphire', ar: 'ياقوتي' }, primary: '#1D4ED8', accent: '#60A5FA' },
+  {
+    id: 'sapphire',
+    name: { en: 'Sapphire', ar: 'ياقوتي أزرق' },
+    primary: '#1D4ED8',
+    accent: '#60A5FA',
+  },
   {
     id: 'royal',
     name: { en: 'Royal Purple', ar: 'بنفسجي ملكي' },

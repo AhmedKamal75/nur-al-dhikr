@@ -102,8 +102,9 @@ private val Dark = darkColorScheme(
  * WHICH MODE THE APP DRAWS IN, as a function rather than a sentence.
  *
  * True Black wins over the reader's own choice, because the web forces dark for that
- * palette (views.js:453-459) and a pure-black palette in daylight is a contradiction
- * rather than a preference. Everything else follows the reader, then the system.
+ * palette (`js/core/theme.js`, the `effectiveMode` line) and a pure-black palette in
+ * daylight is a contradiction rather than a preference. Everything else follows the
+ * reader, then the system.
  */
 fun resolveDark(mode: ThemeMode, palette: Palette, systemDark: Boolean): Boolean =
     if (palette.forcesDark) true else when (mode) {
@@ -120,7 +121,7 @@ fun NurTheme(
 ) {
     val systemDark = isSystemInDarkTheme()
     // TRUE BLACK WINS OVER THE READER'S MODE, and that is the web's rule, not a choice
-    // made here: views.js:453-459 forces dark mode for the amoled palette. A reader who
+    // made here: js/core/theme.js's `effectiveMode` forces dark for the amoled palette. A reader who
     // picked Light and then picked True Black gets a dark app, because a pure-black
     // palette in daylight is a contradiction rather than a preference.
     val dark = resolveDark(mode = mode, palette = palette, systemDark = systemDark)
