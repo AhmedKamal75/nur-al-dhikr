@@ -1,8 +1,6 @@
 package com.nuraldhikr.app
 
 import android.Manifest
-import android.app.Activity
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
@@ -115,11 +113,13 @@ class LocationAskTest {
     fun aGrantedAnswerReachesTheCaller() {
         var grantedSeen: Boolean? = null
 
-        // THE ANSWER IS DISPATCHED THE WAY THE REGISTRY EXPECTS IT. dispatchResult takes
-        // an Intent?, not the parsed result: the registry runs contract.parseResult on it,
-        // and RequestPermission.parseResult answers true when the result code is RESULT_OK.
-        // That is why this passes an empty Intent and a granted result code rather than
-        // `true` - the first two attempts handed it the parsed value and did not compile.
+        // THE REGISTRY HAS TWO dispatchResult OVERLOADS and this uses the right one:
+        // `dispatchResult(requestCode: Int, result: O)` delivers the PARSED result, which
+        // for RequestPermission is the Boolean itself. The three-argument overload takes an
+        // Intent and runs the contract's parseResult on it - that is the one the first
+        // attempts reached, and on the emulator it delivered `false` from a granted result
+        // code, which is why this test failed for a day on its own harness rather than on
+        // the app.
         val owner = object : ActivityResultRegistryOwner {
             override val activityResultRegistry = object : ActivityResultRegistry() {
                 override fun <I, O> onLaunch(
@@ -128,10 +128,12 @@ class LocationAskTest {
                     input: I,
                     options: ActivityOptionsCompat?,
                 ) {
+                    @Suppress("UNCHECKED_CAST")
+                    val granted = true as O
                     // Posted, so the answer arrives after launch returns, the way the real
                     // registry delivers it.
                     Handler(Looper.getMainLooper()).post {
-                        dispatchResult(requestCode, Activity.RESULT_OK, Intent())
+                        dispatchResult(requestCode, granted)
                     }
                 }
             }
