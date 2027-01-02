@@ -85,13 +85,22 @@ class PermissionAskGuardTest {
             .filter { it.readText().contains("NotificationStateAndAsk(") }
             .map { it.relativeTo(root).invariantSeparatorsPath }
             .toList()
-        // The prayer surface, the occasions list and the settings section: one ask, and
-        // it is reachable from where the reader actually is rather than from one room.
+        // THE PROPERTY, NOT THE TALLY. This used to assert exactly three callers, which
+        // meant a fourth legitimate surface broke the build and the obvious repair was to
+        // change the 3 - a check that punishes the thing it wants. What the guard is for
+        // is that the ask reaches the places a reader actually is, so it names those and
+        // allows any surface added later.
+        val required = setOf(
+            "ui/PrayerAlertsSection.kt",
+            "ui/OccasionsScreen.kt",
+            "ui/HomeScreen.kt",
+        )
+        val missing = required - callers.toSet()
         assertEquals(
-            "the ask is mounted on ${callers.size} surface(s), expected the prayer screen, " +
-                "the occasions list and the settings section: $callers",
-            3,
-            callers.size,
+            "the ask is not mounted where the reader is - missing $missing. " +
+                "Callers found: $callers",
+            emptySet<String>(),
+            missing,
         )
     }
 }

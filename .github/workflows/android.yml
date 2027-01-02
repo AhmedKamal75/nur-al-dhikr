@@ -12,6 +12,18 @@ on:
     paths:
       - "android/**"
       - ".github/workflows/android.yml"
+  # (1 January 2027) NIGHTLY, because a green rots. This workflow is path-filtered to
+  # android/**, so it runs when the app changes and not otherwise - which means the app
+  # is proven against whatever the toolchain and the emulator image were on the day it
+  # last changed. An AGP, SDK or runner-image update can break the build with nothing in
+  # this repository moving, and nobody would know until the next android change, which
+  # may be days away and will be blamed for it.
+  #
+  # Scheduled workflows run only from the DEFAULT BRANCH, so this line does nothing
+  # until it is on main. It costs about 5.5 minutes of wall clock: build 3m00s and the
+  # emulator job 5m16s in parallel, measured on run 53112881962 at 2c677ba.
+  schedule:
+    - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
       tablet:
@@ -39,6 +51,10 @@ jobs:
     name: Refuse a second run on this ref
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Cancelling the run from inside it needs actions:write on the run's own token.
+    permissions:
+      actions: write
+      contents: read
     # No checkout here: the workflow-level `working-directory: android` does not
     # exist in this job, and a job-level default is what overrides it.
     defaults:
@@ -63,9 +79,21 @@ jobs:
             "repos/${{ github.repository }}/actions/runs?branch=${{ github.ref_name }}&status=in_progress&per_page=100" \
             --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length")
           echo "runs in progress on ${{ github.ref_name }}: $in_flight"
+          # (1 January 2027) A REFUSAL IS NOT A RESULT, AND IT USED TO WEAR A
+          # RESULT'S CLOTHES. This step used to `exit 1`, so the run went red and the
+          # only thing distinguishing "another run was in flight" from "the tests
+          # failed" was a line in a log nobody opens. On 1 January five refusals on
+          # one branch were reported - and read - as five test results, by the agent
+          # and by Main, and both of them believed the shape.
+          #
+          # A run that refuses to start says nothing about the code, so it must not
+          # conclude as either pass or fail. It cancels itself: GitHub shows
+          # "cancelled", which is neither, the jobs below never start, and the notice
+          # says what happened in words.
           if [ "$in_flight" -gt 0 ]; then
-            echo "::error::Another run is in progress on ${{ github.ref_name }}; refusing to start a second one."
-            exit 1
+            echo "::notice::REFUSED, NOT FAILED: another run is in progress on ${{ github.ref_name }}. This run is cancelled and says nothing about the code."
+            gh api -X POST "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel" || true
+            exit 0
           fi
 
   build:

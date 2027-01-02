@@ -52,8 +52,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val context = androidx.compose.ui.platform.LocalContext.current
             val (mode, setMode) = com.nuraldhikr.app.ui.theme.rememberThemeMode(context)
-            NurShell(mode = mode) {
-                AppRoot(themeMode = mode, onThemeModeChange = setMode)
+            val (palette, setPalette) = com.nuraldhikr.app.ui.theme.rememberPalette(context)
+            NurShell(mode = mode, palette = palette) {
+                AppRoot(
+                    themeMode = mode,
+                    onThemeModeChange = setMode,
+                    palette = palette,
+                    onPaletteChange = setPalette,
+                )
             }
         }
     }
@@ -67,6 +73,8 @@ class MainActivity : ComponentActivity() {
 fun AppRoot(
     themeMode: com.nuraldhikr.app.ui.theme.ThemeMode = com.nuraldhikr.app.ui.theme.ThemeMode.System,
     onThemeModeChange: (com.nuraldhikr.app.ui.theme.ThemeMode) -> Unit = {},
+    palette: com.nuraldhikr.app.ui.theme.Palette = com.nuraldhikr.app.ui.theme.Palette.Default,
+    onPaletteChange: (com.nuraldhikr.app.ui.theme.Palette) -> Unit = {},
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
     var showReading by remember { mutableStateOf(false) }
@@ -88,6 +96,8 @@ fun AppRoot(
             SettingsScreen(
                 themeMode = themeMode,
                 onThemeModeChange = onThemeModeChange,
+                palette = palette,
+                onPaletteChange = onPaletteChange,
                 onBack = { showSettings = false },
                 onOpenOccasions = { showOccasions = true },
             )

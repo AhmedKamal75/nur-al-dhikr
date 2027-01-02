@@ -16,6 +16,8 @@ import androidx.core.content.ContextCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.ui.SettingsScreen
+import com.nuraldhikr.app.ui.theme.Palette
+import com.nuraldhikr.app.ui.theme.schemeFor
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
 import org.junit.Assert.assertTrue
@@ -126,13 +128,41 @@ class NotificationAskTest {
         val red = (brightest shr 16) and 0xFF
         val green = (brightest shr 8) and 0xFF
         val blue = brightest and 0xFF
+
+        // COMPARED TO THE TWO COLOURS IT NAMES, not to a shape that happens to look
+        // goldish. The first version of this assertion asked for red > 150 && green > 110
+        // && blue < 130 while its message named rgb(216,178,90) and rgb(104,103,95): any
+        // bright pixel satisfied it, including one that was not gold, and a gold one with
+        // blue above 130 failed. That is a proxy for the thing, and a proxy is how a check
+        // ends up unable to see the fault it was written for.
+        // THE EXPECTED COLOUR IS READ FROM THE THEME, NOT HARD-CODED. It was gold while
+        // gold was the app's only colour; the palette work made the theme's primary the
+        // reader's choice, and a hard-coded gold then failed on a correct screen - the
+        // assertion being right about a world that had changed, which is still the
+        // assertion being wrong. It now asks the same scheme the screen is drawn with.
+        val expected = schemeFor(Palette.Default, dark = true).primary
+        val primary = intArrayOf(
+            (expected.red * 255f).toInt(),
+            (expected.green * 255f).toInt(),
+            (expected.blue * 255f).toInt(),
+        )
+        val disabled = intArrayOf(104, 103, 95)  // onSurface at 38% - Material's disabled ink
+        val tolerance = 24                       // per channel; antialiasing moves a pixel by a few
+        fun distanceTo(c: IntArray) = maxOf(
+            kotlin.math.abs(red - c[0]),
+            kotlin.math.abs(green - c[1]),
+            kotlin.math.abs(blue - c[2]),
+        )
+        val toPrimary = distanceTo(primary)
+        val toDisabled = distanceTo(disabled)
         assertTrue(
             "the node with tag \"notification-ask\" on the settings screen is enabled but not " +
                 "painted in the theme's action colour. Measured inside its own bounds " +
                 "[${bounds.left.toInt()},${bounds.top.toInt()} .. ${bounds.right.toInt()},${bounds.bottom.toInt()}], " +
-                "the brightest pixel is rgb($red,$green,$blue). The dark theme's primary is " +
-                "rgb(216,178,90); a disabled action is drawn around rgb(104,103,95).",
-            red > 150 && green > 110 && blue < 130,
+                "the brightest pixel is rgb($red,$green,$blue): $toPrimary away from the " +
+                "primary rgb(${primary[0]},${primary[1]},${primary[2]}) and $toDisabled away from the disabled grey " +
+                "rgb(104,103,95), tolerance $tolerance per channel.",
+            toPrimary <= tolerance && toPrimary < toDisabled,
         )
 
         ask.performClick()

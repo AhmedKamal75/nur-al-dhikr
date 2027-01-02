@@ -1,3 +1,7 @@
+# v5.17.432 - One colour, correctly named
+
+- Nothing changes on screen except one word: the palette's sapphire blue is now named ياقوتي أزرق in Arabic, because ياقوتي on its own is ruby and ruby is red on a blue swatch. The Android app is folded in behind the same release and reaches nobody yet.
+
 # v5.17.431 - You will not be left on an old version
 
 - Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.
