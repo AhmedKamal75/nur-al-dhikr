@@ -9,6 +9,10 @@ One row per verdict, appended when it is received, with the head it was given on
 was later voided keeps its row and says so - deleting it would make the record of what happened
 untrue, which is the failure this file exists to stop.
 
+A row is what was received and is never edited to satisfy a later check. When a row names a version
+that never shipped - a reviewer's mutation probe, for instance - the repair is a never-published line
+in docs/RELEASES.md, not a change here.
+
 This record begins at 5.17.398. Notes before it cite verdicts that predate the file; their ids are in
 docs/RELEASES.md and their heads are in the release commits, and neither has been backfilled here
 because the received times are not recorded and a guessed one would be a fabrication.

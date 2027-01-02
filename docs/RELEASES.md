@@ -23,6 +23,7 @@ shape how an entry has to be written:
   assume the first line of the file is the last entry.
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
+No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
 ## v5.17.426 - Palette tiles and real sizes
 
