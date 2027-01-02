@@ -126,8 +126,10 @@ class LocationAskTest {
                     // GRANT ON THE SPOT. The contract is RequestPermission, so RESULT_OK
                     // is "granted"; dispatching from a post keeps the ordering the real
                     // registry has, where the answer arrives after launch returns.
+                    @Suppress("UNCHECKED_CAST")
+                    val granted = true as O
                     android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        dispatchResult(requestCode, Activity.RESULT_OK, true)
+                        dispatchResult(requestCode, Activity.RESULT_OK, granted)
                     }
                 }
             }
