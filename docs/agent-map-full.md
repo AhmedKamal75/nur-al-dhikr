@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 528
+- js modules: 322 — data files: 34 — tests: 529
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10034,6 +10034,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/ramadan-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/ramadan.test.js` — pure-logic tests for the Ramadan companion module. Run: node --test tests/ramadan.test.js (pins: `../js/core/state/slices/worship.js`, `../js/domain/calendar.js`, `../js/domain/ramadan.js`, `../js/domain/ramadanPlanner.js`, `../js/views/ramadan.js`)
 - `tests/reader-window.test.js` — v5.2.17 (B12), permanent. The classic reader's window memory was the last module-scoped view state: render mutated it while rendering, so the store, the (pins: `../js/core/state.js`, `../js/domain/readerWindow.js`)
+- `tests/reading-clock-visible-seconds.test.js` — - READING TODAY equals the seconds a reader spent. (2027-01-01, Main) Seventeen seconds of visible time on the mushaf credited one page, one day and one streak - the ruling - and Statistics read "1s"… (pins: `../js/app/readingTimer.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/views/statistics.js`)
 - `tests/readingTimer.test.js` — the reading session timer: pure view/sync decisions, the reducer accumulation contract, and the duration format. (pins: `../js/app/readingTimer.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/utils.js`, `../js/views/statistics.js`)
 - `tests/recitation-console.test.js` — Blueprint E step 1: one console builder, three hosts. Pins the 13-action set (exactly once each), non-empty labels, mushaf-order chevrons on every host, and snapshot normalization. (pins: `../js/services/surahPlayback.js`, `../js/ui/recitationConsole.js`)
 - `tests/recitation-gapless.test.js` — (v5.10.3) ping-pong handoff + URL walk: preload() buffers the next file on the spare, play() swaps onto it when ready, mirror deaths walk silently, and only the final failure speaks. (pins: —)

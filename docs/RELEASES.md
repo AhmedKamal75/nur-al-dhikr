@@ -25,6 +25,16 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.429 - Every second on the page counts
+
+Arabic title: كل ثانية على الصفحة تُحسب
+
+- The reading clock now counts the seconds you spend on a page from the moment it appears, not from after it opens. Time that used to be dropped before the count began is now counted.
+  Arabic: سجل القراءة يحسب الآن الثواني التي تقضيها على الصفحة من لحظة ظهورها، لا من بعدها. الوقت الذي كان يُفوَّت قبل بدء العدّ صار محسوباً.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBB0AXE7S3JXNJYBWHKZAE1Y
+
 ## v5.17.428 - Citations checked against the page
 
 Arabic title: مراجع الأدعية اتظبطت على الصفحة

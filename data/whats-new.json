@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.429",
+      "title": "Every second on the page counts",
+      "titleAr": "كل ثانية على الصفحة تُحسب",
+      "date": "2027-01-02",
+      "en": "The reading clock now counts the seconds you spend on a page from the moment it appears, not from after it opens. Time that used to be dropped before the count began is now counted.",
+      "ar": "سجل القراءة يحسب الآن الثواني التي تقضيها على الصفحة من لحظة ظهورها، لا من بعدها. الوقت الذي كان يُفوَّت قبل بدء العدّ صار محسوباً."
+    },
+    {
       "version": "5.17.428",
       "title": "Citations checked against the page",
       "titleAr": "مراجع الأدعية اتظبطت على الصفحة",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "Nothing changes on screen. This release tightens how every update is checked before it ships.",
       "ar": "لا تغيير في الشاشات. هذا الإصدار يشدّد الفحص الذي يمرّ به كل تحديث قبل نزوله."
-    },
-    {
-      "version": "5.17.423",
-      "title": "The stray N is gone",
-      "titleAr": "حرف N لم يعد يظهر",
-      "date": "2027-01-01",
-      "en": "Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.",
-      "ar": "جمل في دليل التطبيق وفي إعدادات التسبيح كانت تعرض حرف N مكان رقم. أُزيلت، والإعداد يعرض الفترة التي اخترتها بنفسه."
     }
   ]
 }

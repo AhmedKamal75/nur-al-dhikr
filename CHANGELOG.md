@@ -1,3 +1,7 @@
+# v5.17.429 - Every second on the page counts
+
+- The reading clock counts the seconds you spend on a page from the moment it appears, not from after it opens.
+
 # v5.17.426 - Palette tiles and real sizes
 
 - Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.

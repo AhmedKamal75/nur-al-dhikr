@@ -90,7 +90,10 @@ function credit() {
   }
   // The same event starts the reading clock: until a page has been credited, a
   // glance in the reader banks no second and creates no day.
-  unlockReadingClock();
+  // The visible time on the credited page set is the reader's reading time, so the clock starts with
+  // it banked rather than from zero: a reader who sat seventeen seconds is credited seventeen.
+  const visibleMs = dwellElapsedMs();
+  unlockReadingClock(Date.now(), visibleMs);
   resetSet();
   if (credited && dwell.listener) {
     const after = Object.keys(store.getState().mushafPagesRead || {}).length;
