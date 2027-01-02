@@ -25,6 +25,14 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.437 - The Kids route opens Kids mode by itself
+
+Arabic title: مسار الأطفال بقى بيفتح وضع الأطفال لوحده
+
+- Opening the Kids screen from anywhere now puts the app in Kids mode while you are on it, and leaving it puts the app back. A link or a Back press cannot leave the device in Kids mode.
+  Arabic: لو فتحت شاشة الأطفال من أي مكان، التطبيق بيدخل وضع الأطفال أوتوماتيك. الحماية والشريط بقوا يتبعوه، مش كل باب لوحده لازم يفتكر.
+  Date: 2027-01-02
+
 ## v5.17.436 - The offline library is lighter to open
 
 Arabic title: المكتبة دون اتصال بقت أخف عند الفتح
