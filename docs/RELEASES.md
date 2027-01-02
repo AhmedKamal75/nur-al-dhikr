@@ -33,6 +33,8 @@ Arabic title: لون واحد باسمه الصحيح
   Arabic: في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة.
   Date: 2027-01-02
 
+Reviewed before the merge: agentmsg-01MBB6RCC1JKYZTGC1KDQQH2YG
+
 ## v5.17.431 - You will not be left on an old version
 
 Arabic title: لن تبقى على نسخة قديمة
