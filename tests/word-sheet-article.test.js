@@ -14,14 +14,14 @@ import { isolatedTranslit } from '../js/domain/wordStudy.js';
 describe('a word shown alone carries its article', () => {
   test('an ayah-initial word keeps the "al-" it already has, and does not get a second', () => {
     assert.equal(
-      isolatedTranslit({ text: 'الْحَمْدُ', translit: 'al-ḥamdu', definite: true }),
+      isolatedTranslit({ text: 'الْحَمْدُ', translit: 'al-ḥamdu', pos: 'N' }),
       'al-ḥamdu'
     );
   });
 
   test('a definite word mid-ayah gains it', () => {
     assert.equal(
-      isolatedTranslit({ text: 'الْعَالَمِينَ', translit: 'l-ʿālamīna', definite: true }),
+      isolatedTranslit({ text: 'الْعَالَمِينَ', translit: 'l-ʿālamīna', pos: 'N' }),
       'al-ʿālamīna'
     );
   });
@@ -30,18 +30,15 @@ describe('a word shown alone carries its article', () => {
     // The dataset writes "al-raḥmāni" and never "ar-raḥmān". Assimilating here
     // alone would give the app two spellings of one word.
     assert.equal(
-      isolatedTranslit({ text: 'الرَّحْمَنِ', translit: 'l-raḥmāni', definite: true }),
+      isolatedTranslit({ text: 'الرَّحْمَنِ', translit: 'l-raḥmāni', pos: 'N' }),
       'al-raḥmāni'
     );
   });
 
   test('a fused preposition and article is untouched', () => {
+    assert.equal(isolatedTranslit({ text: 'لِلَّهِ', translit: 'lillahi', pos: 'N' }), 'lillahi');
     assert.equal(
-      isolatedTranslit({ text: 'لِلَّهِ', translit: 'lillahi', definite: true }),
-      'lillahi'
-    );
-    assert.equal(
-      isolatedTranslit({ text: 'الَّذِينَ', translit: 'alladhīna', definite: true }),
+      isolatedTranslit({ text: 'الَّذِينَ', translit: 'alladhīna', pos: 'N' }),
       'alladhīna'
     );
   });
@@ -51,11 +48,11 @@ describe('a word shown alone carries its article', () => {
     // romanization starts with "l-" and a prefix rule would manufacture an
     // article. It is iltaqā, not al-taqā. The corpus flags them definite:false.
     assert.equal(
-      isolatedTranslit({ text: 'الْتَقَى', translit: 'l-taqā', definite: false }),
+      isolatedTranslit({ text: 'الْتَقَى', translit: 'l-taqā', pos: 'V', verbForm: 8 }),
       'l-taqā'
     );
     assert.equal(
-      isolatedTranslit({ text: 'الْتَقَيْتُمْ', translit: 'l-taqaytum', definite: false }),
+      isolatedTranslit({ text: 'الْتَقَيْتُمْ', translit: 'l-taqaytum', pos: 'V', verbForm: 8 }),
       'l-taqaytum'
     );
     // ...and the one that IS definite still gets it.
@@ -66,7 +63,7 @@ describe('a word shown alone carries its article', () => {
   });
 
   test('an indefinite word gains nothing', () => {
-    assert.equal(isolatedTranslit({ text: 'رَبِّ', translit: 'rabbi', definite: false }), 'rabbi');
+    assert.equal(isolatedTranslit({ text: 'رَبِّ', translit: 'rabbi', pos: 'N' }), 'rabbi');
     assert.equal(isolatedTranslit({ text: '', translit: '' }), '');
   });
 });

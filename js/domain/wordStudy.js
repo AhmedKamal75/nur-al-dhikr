@@ -239,23 +239,32 @@ export function isolatedTranslit(word) {
   if (!tr) return '';
   const text = typeof word?.text === 'string' ? word.text : '';
   /**
-   * (v5.17.436) THE RULE IS THE CORPUS'S FLAG, NOT THE SPELLING.
+   * (v5.17.437) THE RULE ASKS WHAT KIND OF WORD IT IS, NOT HOW IT IS SPELLED.
    *
    * A prefix rule over the romanization sweeps in five tokens that are not
-   * articles at all: الْتَقَى, الْتَقَتَا, الْتَقَيْتُمْ are form VIII verbs whose
+   * articles at all: الْتَقَى, الْتَقَتَا and الْتَقَيْتُمْ are form VIII verbs whose
    * initial alif is prothetic and whose lam is RADICAL. The data writes them
    * l-taqā, l-taqatā, l-taqaytum, so "starts with l-" is true of them and
-   * prepending an alif would invent an article out of a root letter and get
-   * the word wrong a second way - it is iltaqā, not al-taqā.
+   * prepending an alif invents an article out of a root letter - iltaqā, not
+   * al-taqā.
    *
-   * The corpus already knows: six `l-` tokens carry definite: false, and they
-   * are those five verbs plus الْمَوْتِ, which IS definite and correctly becomes
-   * "al-mawti". So the flag decides, and the shape of the Arabic only has to
-   * agree with it.
+   * The corpus's `definite` flag is NOT the discriminator: it is wrong on
+   * الْمَوْتِ (6:10), a plain noun marked definite: false, and keying on it left
+   * that word bare - five invented articles traded for one missed real one. So
+   * the rule asks what the token IS: pos V with verbForm 8 is a form VIII verb
+   * and gets nothing; anything else with the article written and the bare
+   * consonant in the romanization gets it back. Checked across the corpus:
+   * every sun-letter article (اللَّهِ, الرَّحْمَنِ, النَّاسَ) is a noun, and no
+   * `l-` token flagged definite is a form VIII verb.
+   *
+   * The wrong flag on 6:10 stays in the data rather than being corrected here:
+   * it is a corpus edit with its own evidence, and nothing in this function now
+   * depends on the field. A wrong field nobody reads is still a trap for the
+   * next person who does, which is why it is named in this comment.
    */
   const articleWritten = /^[\u0671\u0627]\u0644/.test(text);
-  const flagged = word?.definite === true;
-  if (articleWritten && flagged && tr.startsWith('l-')) return `a${tr}`;
+  const formEightVerb = word?.pos === 'V' && Number(word?.verbForm) === 8;
+  if (articleWritten && !formEightVerb && tr.startsWith('l-')) return `a${tr}`;
   return tr;
 }
 
