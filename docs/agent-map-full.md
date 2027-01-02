@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 523
+- js modules: 322 — data files: 34 — tests: 524
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10170,6 +10170,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verdict-record-only-merge.test.js` — a merge may land a verdicted head when its own work is the record, and nothing else. The rule was "a merge may only land a verdicted release, not add to it", which deadlocked the (pins: `./helpers/git-fixture.mjs`)
 - `tests/verdict-record-only.test.js` — a commit that changes only the record is covered by the verdict it records. (2026-12-31, Main) The gate refused every ordinary commit that followed a release: the release commit stops being exempt th… (pins: —)
 - `tests/verdict-release-carries-work.test.js` — a release that carries work needs a verdict, not a refusal. (2027-01-01, Main) isReleaseCommit answers one question - may this commit SKIP review - and the whitelist that narrows it is right. What wa… (pins: —)
+- `tests/verdict-release-exemption.test.js` — the release exemption follows the COMMIT, not the tip. (2027-01-01, Main) A release commit's content does not change when a docs commit lands above it, so its exemption must not change either. It use… (pins: —)
 - `tests/verdicts-record.test.js` — the record parses, or it cannot be cited. A row's head is what verdict-gate resolves a citation against: it must be the full sha the verdict was given on. An eight-character abbreviation looks (pins: —)
 - `tests/verify-all.test.js` — The guard on the guard: scripts/verify-all.mjs decides whether a run is complete, and a completeness check that cannot be seen failing is the same fault it exists to catch. Each test below is a run… (pins: —)
 - `tests/verify-backup-handler.test.js` — - the four lines that render the refusal. (2027-01-01, the verdict on 5.17.416) verifyBackupFlow() was proven, and the wiring from the click through it to the toast was not: no DOM test anywhere in t… (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/services/dataHealth.js`)

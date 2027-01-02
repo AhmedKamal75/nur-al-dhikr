@@ -439,7 +439,7 @@ export function recordOnlyMerge(sha, run) {
  *
  * @param {string} sha
  * @param {{verdicted: Set<string>, recordCovered: Map<string, unknown>, runGit: (a: string[]) => string,
- *          isReleaseCommit: (sha: string, run: Function) => boolean, releaseTip: string,
+ *          isReleaseCommit: (sha: string, run: Function) => boolean, releaseCommit: string,
  *          isMerge: boolean, tip: string, tipIsRelease: boolean}} ctx
  */
 export function isCoveredCommit(sha, ctx) {
@@ -449,7 +449,7 @@ export function isCoveredCommit(sha, ctx) {
     seen = new Set(),
     runGit,
     isReleaseCommit,
-    releaseTip,
+    releaseCommit,
     isMerge,
     tip,
     tipIsRelease,
@@ -465,7 +465,13 @@ export function isCoveredCommit(sha, ctx) {
   if (seen.has(sha)) return true;
   if (isReleaseCommit(sha, runGit)) return true;
   if (recordOnlyMerge(sha, runGit)) return true;
-  if ((sha === releaseTip || (isMerge && sha === tip)) && tipIsRelease) return true;
+  // (2027-01-02, the reviewer's red) THE EXEMPTION BELONGS TO THE COMMIT WHERE THE VERSION MOVED.
+  // This compared against `releaseTip`, and releaseCommitFor() returns `releaseTip: tip` whenever
+  // the tip has one parent - so the tip was ALWAYS exempt, and one unverdicted code commit on top of
+  // a release passed the gate. `releaseCommit` is the commit the release-shape path actually
+  // inspected (the version mover below the tip, or the merge's second parent); the tip is exempt
+  // only when it IS that commit.
+  if ((sha === releaseCommit || (isMerge && sha === tip)) && tipIsRelease) return true;
   return false;
 }
 
@@ -1120,7 +1126,7 @@ function main() {
     seen,
     runGit,
     isReleaseCommit,
-    releaseTip,
+    releaseCommit: inspected,
     isMerge,
     tip,
     tipIsRelease,
