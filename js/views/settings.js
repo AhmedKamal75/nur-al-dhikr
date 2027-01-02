@@ -953,11 +953,13 @@ function storageLine(state, lang) {
   if (!s) return t('settings.dataStoragePending', lang);
   if (s.unsupported) return t('settings.dataStorageUnsupported', lang);
   const used = formatBytes(s.usage, lang) ?? '—';
-  const quota = formatBytes(s.quota, lang);
-  return t('settings.dataStorage', lang, {
-    used,
-    quota: quota ?? '?',
-  });
+  // (2 Jan 2027, Main) NO DENOMINATOR, on purpose. The sentence answers the
+  // question a reader has - how much of this device is the app using - and there
+  // is no honest total to divide by: the browser cannot report free space, which
+  // is how the old line once read "of 1001 GB". A made-up denominator is worse
+  // than none, so the quota is not passed and must not be re-added here thinking
+  // its absence was an oversight.
+  return t('settings.dataStorage', lang, { used });
 }
 
 /** The restore dry-run verdict, rendered after the first "verify" tap. */

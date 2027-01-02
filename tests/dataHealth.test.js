@@ -208,11 +208,29 @@ test('Settings panel renders the health lines (EN + AR smoke)', () => {
   const html = renderSettings(base);
   assert.ok(html.includes('data-action="verify-backup"'));
   assert.ok(html.includes('Last backup: 3 days ago'));
-  assert.ok(html.includes('14 KB of 1 MB'), 'whole values carry no decimal');
+  // (2 Jan 2027, Main) This asserted the literal sentence '14 KB of 1 MB' and
+  // went red when the copy dropped the quota - a test pinned to a sentence
+  // rather than to the behaviour its message names. It asserts the number now,
+  // in both languages: whole values carry no decimal, and the Arabic leg prints
+  // Arabic-Indic digits.
+  // The panel's copy separates the number from its unit with a no-break space.
+  assert.ok(
+    html.includes('14\u00a0KB'),
+    'whole values carry no decimal, and the unit is joined by U+00A0'
+  );
+  assert.ok(!html.includes('14.0 KB'), 'a whole KB value carries no decimal point');
   assert.ok(html.includes('App version:'));
   assert.ok(!html.includes('undefined'), 'no unformatted fallback leaks');
   const ar = renderSettings({ ...base, settings: { ...base.settings, language: 'ar' } });
   assert.ok(ar.includes('آخر نسخة احتياطية'));
+  // (2 Jan 2027, Main) The Arabic digits are asserted as codepoints, not as a
+  // second call to formatBytes: an expectation computed by the formatter the
+  // panel calls breaks with it, so making formatBytes emit Latin digits for
+  // Arabic would have left this green. U+0661 U+0664 are 14.
+  const arabicAt = ar.indexOf('\u0661\u0664\u00a0');
+  assert.ok(arabicAt > 0, 'the Arabic leg prints the size in Arabic-Indic digits');
+  const near = ar.slice(Math.max(0, arabicAt - 40), arabicAt + 40);
+  assert.ok(!/[0-9]/.test(near), 'no Latin digits beside the Arabic size');
 });
 
 test('Settings panel: the dry-run verdict line renders after a verify', () => {
