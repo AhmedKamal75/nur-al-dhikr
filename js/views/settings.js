@@ -84,6 +84,24 @@ export function openSettingsSectionFor(state) {
   return stored || 'settings-sec-language';
 }
 
+// (2 Jan 2027, Main) A TILE SHOWS THE PALETTE, NOT ONE OF ITS COLOURS. `--sw-color: p.primary` filled
+// every tile with a colour picked to pass AA as TEXT on surface-alt, and with the LIGHT-mode value
+// even in dark mode, where deslopify.css overrides every palette. So True Black's tile was byte-
+// identical to Emerald's - it reuses emerald's primary - while the pure-black surface that is its
+// identity was never shown, and Ivory's tile was a dark warm grey for the palette named after pale
+// paper. The tile is now a specimen: the field is the primary for the CURRENT mode and the inset
+// mark is the accent, so both colours the palette defines are visible. True Black is the exception
+// that earns its name: its field is the surface it is named for.
+export const swatchStyle = (p) => {
+  const field = p.id === 'amoled' ? '#000000' : p.primary;
+  const fieldDark = p.id === 'amoled' ? '#000000' : p.primaryDark || p.primary;
+  // True Black's mark is its PRIMARY, not its accent: the palette's identity is the black surface,
+  // and the colour it puts on that surface is the emerald (accent #d5b65f is the gold).
+  const mark = p.id === 'amoled' ? p.primary : p.accent;
+  const markDark = p.id === 'amoled' ? p.primaryDark || p.primary : p.accentDark || p.accent;
+  return `--sw-primary:${field};--sw-primary-dark:${fieldDark};--sw-accent:${mark};--sw-accent-dark:${markDark}`;
+};
+
 const FIELD_LABELS = {
   transliteration: 'content.fieldTranslit',
   translation: 'content.fieldTranslation',
@@ -477,23 +495,6 @@ export function renderSettings(state, flags = {}) {
   const [G_SETUP, G_DISPLAY, G_CONTENT, G_AUDIO, G_PRAYER, G_ACCESS, G_BACKUP, G_DEVELOPER] =
     SETTINGS_GROUPS;
 
-  // (2 Jan 2027, Main) A TILE SHOWS THE PALETTE, NOT ONE OF ITS COLOURS. `--sw-color: p.primary` filled
-  // every tile with a colour picked to pass AA as TEXT on surface-alt, and with the LIGHT-mode value
-  // even in dark mode, where deslopify.css overrides every palette. So True Black's tile was byte-
-  // identical to Emerald's - it reuses emerald's primary - while the pure-black surface that is its
-  // identity was never shown, and Ivory's tile was a dark warm grey for the palette named after pale
-  // paper. The tile is now a specimen: the field is the primary for the CURRENT mode and the inset
-  // mark is the accent, so both colours the palette defines are visible. True Black is the exception
-  // that earns its name: its field is the surface it is named for.
-  const swatchStyle = (p) => {
-    const field = p.id === 'amoled' ? '#000000' : p.primary;
-    const fieldDark = p.id === 'amoled' ? '#000000' : p.primaryDark || p.primary;
-    // True Black's mark is its PRIMARY, not its accent: the palette's identity is the black surface,
-    // and the colour it puts on that surface is the emerald (accent #d5b65f is the gold).
-    const mark = p.id === 'amoled' ? p.primary : p.accent;
-    const markDark = p.id === 'amoled' ? p.primaryDark || p.primary : p.accentDark || p.accent;
-    return `--sw-primary:${field};--sw-primary-dark:${fieldDark};--sw-accent:${mark};--sw-accent-dark:${markDark}`;
-  };
   const paletteSwatches = PALETTES.map(
     (p) => `
     <button type="button" class="swatch ${s.palette === p.id ? 'swatch--active' : ''}" style="${swatchStyle(p)}" data-action="set-setting" data-key="palette" data-value="${p.id}" aria-label="${escapeHTML(pickLocale(p.name, lang))}" aria-pressed="${s.palette === p.id}" title="${escapeHTML(pickLocale(p.name, lang))}"></button>`

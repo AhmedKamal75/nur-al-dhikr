@@ -3133,6 +3133,15 @@ body.is-kids #main {
 }
 
 .swatch {
+  /* (2 Jan 2027) The four properties settings.js sets inline, declared here with the palette-agnostic
+     tokens as their defaults. A var() fallback is not a definition: with nothing declaring them, the
+     tile carried a reference the static token audit cannot resolve, and if the inline style never
+     arrives - settings.js failing to run, a restored document, a future caller - the tile would have
+     no colour at all. Inline values win over these, so a rendered tile is unchanged. */
+  --sw-primary: var(--color-primary);
+  --sw-accent: var(--color-accent);
+  --sw-primary-dark: var(--sw-primary);
+  --sw-accent-dark: var(--sw-accent);
   position: relative;
   width: var(--touch-target);
   height: var(--touch-target);
