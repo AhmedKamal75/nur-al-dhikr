@@ -31,8 +31,18 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
  * exhaustive dump, read only when a task names a specific file or action.
  * Both are generated from the same scan, so they cannot disagree.
  */
-const OUT = path.join(ROOT, 'docs', 'AGENT-MAP.md');
-const FULL_OUT = path.join(ROOT, 'docs', 'agent-map-full.md');
+// (2027-01-01, Main) THE GENERATOR CAN WRITE SOMEWHERE ELSE, SO A TEST CAN ASK WHAT IT WOULD WRITE
+// WITHOUT WRITING IT. tests/agent-map.test.js used to regenerate INTO these tracked files and then
+// compare - so on a stale tree the test failed AND repaired the tree, and every later run in that
+// checkout passed. A test that fixes what it reports hides the fault in the one place someone is
+// trying to reproduce it. `--out <dir>` writes both files to <dir> instead.
+const outFlag = process.argv.indexOf('--out');
+const OUT_DIR =
+  outFlag >= 0 && process.argv[outFlag + 1]
+    ? path.resolve(process.argv[outFlag + 1])
+    : path.join(ROOT, 'docs');
+const OUT = path.join(OUT_DIR, 'AGENT-MAP.md');
+const FULL_OUT = path.join(OUT_DIR, 'agent-map-full.md');
 
 /** Emitted actions with no static handler; each needs a reason. */
 const ALLOWLIST = [
@@ -1094,7 +1104,7 @@ function main() {
   const indexBytes = Buffer.byteLength(readFileSync(OUT));
   console.log(
     `agent-map: ${entries.filter((e) => !e.data).length} js files + ${dataEntries.length} data files + ` +
-      `${testEntries.length} tests → docs/agent-map-full.md; index → docs/AGENT-MAP.md ` +
+      `${testEntries.length} tests → ${path.relative(ROOT, FULL_OUT) || FULL_OUT}; index → ${path.relative(ROOT, OUT) || OUT} ` +
       `(${(indexBytes / 1024).toFixed(1)} KB)`
   );
   if (!spine.ok) {

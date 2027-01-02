@@ -20,8 +20,9 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path, { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -160,17 +161,27 @@ describe('agent-map', () => {
   });
 
   test('both files regenerate byte-identical (deterministic)', () => {
-    const beforeIndex = readFileSync(MAP);
-    const beforeFull = readFileSync(FULL);
-    execFileSync('node', [GEN], { cwd: ROOT, stdio: 'pipe' });
-    assert.ok(
-      beforeIndex.equals(readFileSync(MAP)),
-      'regeneration changed docs/AGENT-MAP.md (the index)'
-    );
-    assert.ok(
-      beforeFull.equals(readFileSync(FULL)),
-      'regeneration changed docs/agent-map-full.md (the dump)'
-    );
+    // (2027-01-01, Main) THE TEST WRITES SOMEWHERE ELSE NOW. It used to regenerate INTO the tracked
+    // files and then compare, so on a stale tree it failed AND repaired the tree: every later run in
+    // that checkout passed, and the fault was invisible exactly where someone would try to reproduce
+    // it. The generator takes --out, and the comparison is against the committed bytes without ever
+    // touching them.
+    const dir = mkdtempSync(join(tmpdir(), 'agent-map-'));
+    try {
+      execFileSync('node', [GEN, '--out', dir], { cwd: ROOT, stdio: 'pipe' });
+      const wroteIndex = readFileSync(join(dir, 'AGENT-MAP.md'));
+      const wroteFull = readFileSync(join(dir, 'agent-map-full.md'));
+      assert.ok(
+        wroteIndex.equals(readFileSync(MAP)),
+        'regeneration changed docs/AGENT-MAP.md (the index) - run node scripts/agent-map.mjs'
+      );
+      assert.ok(
+        wroteFull.equals(readFileSync(FULL)),
+        'regeneration changed docs/agent-map-full.md (the dump) - run node scripts/agent-map.mjs'
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
