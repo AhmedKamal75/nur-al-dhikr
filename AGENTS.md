@@ -73,6 +73,20 @@ what you were told, say so instead of proceeding.
      Still never `--amend`, never `--force`, never rewrite published history,
      and never push to a branch other than `main`. If `main` has moved, stop
      and report; do not resolve it by force.
+   - **The pre-push hook does not run by default here.** The sandbox invokes
+     git with `-c core.hooksPath=/dev/null` on every call, so
+     `git config core.hooksPath` reads `/dev/null`, `git rev-parse --git-path
+hooks/pre-push` resolves under `/dev/null`, and a push succeeds with
+     `scripts/pre-push.sh` never running: the review-marker gate and
+     `check:prepush` are both skipped, and the push looks like the check
+     passed. Carry the override on every push —
+     `git -c core.hooksPath="$(git rev-parse --git-common-dir)/hooks" push …`
+     — and report the hook's own exit code with the push. Do not try to
+     unset it: the setting is on the command line, not in a config file, so
+     `git config --unset core.hooksPath` is a no-op (exit 5) and the next
+     command has it back. If you skip the check with `SKIP_PREPUSH=1`, say in
+     the push which check fails and why, every time — a skip that is not
+     reported is the same silent pass the override exists to prevent.
    - **Credentials:** if the remote needs auth, use a per-command header
      (`git -c http.extraheader=...`) from `$GITHUB_TOKEN`. Never write a token
      into `.git/config`, into the remote URL, or into any tracked file.

@@ -57,7 +57,18 @@ export function versionOf(entry) {
  */
 export function verdictRecords(markdown) {
   const rows = [];
-  for (const line of markdown.split('\n')) {
+  /**
+   * (2027-01-02, Main) A ROW COUNTS ONLY ABOVE `## Voided`. The section below that heading is what
+   * the record says it no longer stands behind, and this parsed the whole file, so a row under it
+   * counted exactly like a row above it: a verdict placed in the voided section could cover a head,
+   * and the one row that sat there - 8936a263's - was read as a live row for a release citation
+   * while the file said it was voided. The heading is the record's own statement of what counts, so
+   * the parse stops there. Nothing is deleted: the section stays, and its rows simply stop being
+   * citations.
+   */
+  const lines = markdown.split('\n');
+  const voidedAt = lines.findIndex((line) => line.trim() === '## Voided');
+  for (const line of lines.slice(0, voidedAt === -1 ? lines.length : voidedAt)) {
     const cells = line
       .split('|')
       .slice(1, -1)
@@ -750,12 +761,64 @@ function main() {
       process.exit(1);
     }
   }
+  /**
+   * (2027-01-02, Main) THE EXISTENCE TEST IS SCOPED TO THE ROW THE RELEASE CITES.
+   *
+   * A row's whole claim is "this commit was read", and where the cited row names a sha that is not a
+   * commit, the hole is real: `git rev-list deadbeef...HEAD` exits 128, the try/catch swallows it,
+   * `between` comes back empty, and a release citing that row passes with an empty range - reviewed
+   * against a tree that does not exist.
+   *
+   * It is tested on the cited row and nowhere else, because everywhere else the filter is
+   * unnecessary and destructive: `between` comes from rev-list, so every sha in it exists and a row
+   * head that does not exist can never equal one; openNoRows is unaffected because merge-base fails
+   * on an absent object and answers false either way. Applied to the whole record it voided sixteen
+   * NO rows - real commits when they were refused, rewritten away afterwards - and a NO the gate
+   * itself deletes is a NO nobody reads.
+   *
+   * A SHALLOW CLONE IS NOT A BAD RECORD. In a shallow clone a legitimate old sha is absent, so the
+   * check asks whether the repository is shallow and, when it is, says it was skipped instead of
+   * accusing a good row.
+   */
+  const headIsCommit = (sha) => {
+    try {
+      execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: ROOT, stdio: 'ignore' });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  let shallow = true;
+  try {
+    shallow =
+      execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+        cwd: ROOT,
+        encoding: 'utf8',
+      }).trim() === 'true';
+  } catch {
+    shallow = true;
+  }
   // (2026-12-31, Main) YES IS REQUIRED FOR THE HEAD THE RELEASE CITES. A row is not a verdict, and a
   // release that cites a NO row would satisfy every check below - which is how a refusal becomes a
   // citation. One id can now carry more than one row, because a release commit is recorded under the
   // verdict that covered it, so prefer the YES row for this id.
   const cited = records.filter((row) => row.id === id);
   const record = cited.find((row) => /^YES/i.test(row.verdict));
+  if (record && shallow) {
+    console.log(
+      "verdict-gate: this is a shallow clone, so the cited row's head cannot be told absent from never-committed: that check was skipped."
+    );
+  }
+  if (record && !shallow && !headIsCommit(record.head)) {
+    console.error(
+      `verdict-gate: ${id} is cited on ${record.head}, which is not a commit in this repository.`
+    );
+    console.error(
+      'verdict-gate: a row names a commit that was read, and there is no commit here to'
+    );
+    console.error('verdict-gate: read. Correct the head, or cite the verdict whose commit exists.');
+    process.exit(1);
+  }
   if (!record) {
     console.error(
       `verdict-gate: ${version} cites ${id}, and no YES verdict with that id was received.`
@@ -1289,8 +1352,15 @@ function main() {
     );
   }
   if (tipIsRelease) {
+    // (2027-01-02, the reviewer's follow-up on eaafd8e3) THE EXEMPTION NAMES THE COMMIT IT EXEMPTS.
+    // tipIsRelease is computed from `inspected`, which is the tip only when nothing has landed above
+    // the release. On a record landing this named the row commit as the release commit, so the one
+    // line a reader uses to tell which commit in the range was read as the release pointed at the
+    // wrong one.
     console.log(
-      `verdict-gate: the tip ${tip.slice(0, 8)} is a release commit and is exempt from needing a verdict of its own.`
+      inspected === tip
+        ? `verdict-gate: the tip ${tip.slice(0, 8)} is a release commit and is exempt from needing a verdict of its own.`
+        : `verdict-gate: the release commit ${inspected.slice(0, 8)} is exempt from needing a verdict of its own; the tip ${tip.slice(0, 8)} is covered above it.`
     );
   }
 
