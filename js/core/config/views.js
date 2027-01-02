@@ -101,6 +101,21 @@ export function isKidsAllowedView(view) {
   return KIDS_ALLOWED_VIEWS.includes(view);
 }
 
+/**
+ * (2027-01-02, Main) ONE PREDICATE, EVERYWHERE.
+ *
+ * Kids mode is on when a parent set it (settings.kidsMode) or when the reader is
+ * on the Kids route for this visit (state.kidsSession). The fault that produced
+ * this function was not one wrong reader - it was five readers, three of them
+ * updated: the body class, the reroute hash, the file-import guard and the
+ * surah-playback mirror still asked settings alone, so a route-armed visit
+ * rendered with is-kids false and the CSS that depends on it did not apply.
+ * Every reader calls this now, and a test fails if a file asks settings directly.
+ */
+export function isKidsActive(state) {
+  return state?.settings?.kidsMode === true || state?.kidsSession === true;
+}
+
 export function resolveKidsView(view, kidsMode) {
   if (!kidsMode) return view;
   return isKidsAllowedView(view) ? view : VIEWS.KIDS;

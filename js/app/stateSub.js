@@ -69,7 +69,7 @@ import { refreshAppBadge } from '../services/appBadge.js';
 import { syncPlayingState } from '../services/mediaSession.js';
 import { armFsControlsAfterEnter, updateAmbientWakeLifecycle } from './fullscreen.js';
 import { updateMushafAutoFitLifecycle, refreshMushafFit } from './autoFit.js';
-import { VIEWS } from '../core/config.js';
+import { VIEWS, isKidsActive } from '../core/config.js';
 import { computeReaderWindow } from '../domain/readerWindow.js';
 import { resetQuranIndex, setQuranIndexReady } from '../domain/quranSearch.js';
 import { clearClassifyMemo } from '../domain/tajweed.js';
@@ -166,7 +166,7 @@ export function syncReaderWindow(state) {
  */
 export function kidsRerouteHash(action, state) {
   if (!action || action.type !== 'NAVIGATE') return null;
-  if (state?.settings?.kidsMode !== true) return null;
+  if (!isKidsActive(state)) return null;
   if (action.view === state.activeView) return null;
   return buildHash(state.activeView, state.activeParams);
 }

@@ -10,6 +10,7 @@
  */
 
 import { t } from '../core/i18n.js';
+import { isKidsActive } from '../core/config.js';
 
 export function wireSurahPlaybackMirror({
   surahPlayback,
@@ -98,7 +99,7 @@ export function wireSurahPlaybackMirror({
     // true play-throughs (manual stops never set it), and the flag is
     // single-read, so a finish can never double-count. No awards.
     const finished = surahPlayback.consumeLastFinish();
-    if (finished != null && store.getState().settings.kidsMode === true) {
+    if (finished != null && isKidsActive(store.getState())) {
       store.dispatch(actions.recordKidsHeard());
       showToast(t('kids.heardDone', store.getState().settings.language));
     }

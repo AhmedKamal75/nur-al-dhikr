@@ -9,7 +9,13 @@
 export const actions = {
   // (v5.17.300) `initial` marks boot's route resolution (see router.applyFromHash):
   // it is not a reader navigation, so it does not close an open dialog.
-  navigate: (view, params, opts) => ({ type: 'NAVIGATE', view, params, initial: !!opts?.initial }),
+  navigate: (view, params, opts) => ({
+    type: 'NAVIGATE',
+    view,
+    params,
+    initial: !!opts?.initial,
+    door: !!opts?.door,
+  }),
   bootComplete: (library) => ({ type: 'BOOT_COMPLETE', library }),
   updateSettings: (patch) => ({ type: 'SETTINGS_UPDATE', patch }),
   updatePrayerSettings: (patch) => ({ type: 'SETTINGS_UPDATE_PRAYER', patch }),
@@ -108,6 +114,7 @@ export const actions = {
   tasbihMeaningSet: (on) => ({ type: 'TASBIH_MEANING_SET', on: on === true }),
   restoreState: (payload) => ({ type: 'RESTORE_STATE', payload }),
   resetAll: () => ({ type: 'RESET_ALL' }),
+  kidsExit: () => ({ type: 'KIDS_EXIT' }),
   setQuranMeta: (meta) => ({ type: 'QURAN_META_LOADED', meta }),
   setLoadError: (key, failed) => ({ type: 'LOAD_ERROR_SET', key, failed }),
   retryDataLoad: (key) => ({ type: 'DATA_LOAD_RETRY', key }),

@@ -9,7 +9,7 @@
  */
 
 import { resolveFocusQueue } from '../../../services/focusQueue.js';
-import { VIEWS, resolveKidsView, sanitizeSettings } from '../../config.js';
+import { VIEWS, isKidsActive, resolveKidsView, sanitizeSettings } from '../../config.js';
 import { dateKey, isSafeKey } from '../../utils.js';
 import { normalizeCustomContentMap } from '../../schema.js';
 import { defaultNudgeState } from '../../../domain/nudge.js';
@@ -69,7 +69,30 @@ export function reduceShell(state, action) {
       // route — taps, deep links, palette picks, history traversals —
       // lands on the Kids home. Tap paths toast via handlers/navigation.js;
       // the reducer stays pure and silent.
-      const view = resolveKidsView(action.view, state.settings?.kidsMode === true);
+      /**
+       * (2027-01-02, Main) THE MODE IS ARMED BY THE ROUTE, ON ENTRY.
+       *
+       * Reaching #/kids by a typed or pasted address, a history traversal or a
+       * deep link used to render the whole Kids screen with kidsMode false:
+       * every guard is gated on the mode being true, so none armed, the full
+       * bar and the drawer stayed up, and the screen still offered its
+       * hold-to-exit button - an adult arriving by an ordinary door was asked
+       * to prove they were a grown-up to leave a mode that was never on.
+       *
+       * Arming here fixes both halves at the one place every door passes
+       * through, so a door added later is safe by construction. Refusing the
+       * route would be safer in the abstract and worse in practice: a link to
+       * the Kids screen should open the Kids screen, and the hold-to-exit is
+       * what makes arriving safe - there is now a mode to leave.
+       */
+      const enteringKids = action.view === VIEWS.KIDS;
+      // A door arms, a URL does not: a deliberate in-app navigation clears the
+      // session's exit memory, so a parent who exits and then taps the Kids door
+      // goes back in, while Back, a typed hash or a deep link does not undo it.
+      const byDoor = action.door === true;
+      const kidsArmed =
+        isKidsActive(state) || (enteringKids && (byDoor || state.kidsExited !== true));
+      const view = resolveKidsView(action.view, kidsArmed);
       const params =
         action.params && typeof action.params === 'object' && !Array.isArray(action.params)
           ? action.params
@@ -124,6 +147,14 @@ export function reduceShell(state, action) {
           : state.collections;
       const base = {
         ...state,
+        // The arm lives in this session only: entering sets it, leaving clears
+        // it, and nothing here touches settings, which are persisted.
+        kidsSession: enteringKids && (byDoor || state.kidsExited !== true),
+        // ONLY A DOOR INTO KIDS CLEARS THE EXIT MEMORY. The exit's own
+        // navigation home is a door too - go() sets the flag - so clearing on
+        // any door erased the memory with the very navigation the exit performs,
+        // and the next Back onto #/kids re-armed.
+        ...(byDoor && enteringKids ? { kidsExited: false } : null),
         collections,
         moodSelection: null,
         activeView: view,
@@ -617,6 +648,17 @@ export function reduceShell(state, action) {
         restored.library = { ...state.library, ...lensed };
       }
       return restored;
+    }
+
+    case 'KIDS_EXIT': {
+      // The hold and the parent gate both land here: the session arm goes and
+      // the deliberate setting goes with it, so the next route is a normal one.
+      return {
+        ...state,
+        kidsSession: false,
+        kidsExited: true,
+        settings: { ...state.settings, kidsMode: false },
+      };
     }
 
     case 'RESET_ALL': {

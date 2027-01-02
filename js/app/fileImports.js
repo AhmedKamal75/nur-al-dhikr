@@ -10,6 +10,7 @@ import { openModal } from '../ui/modal.js';
 import { buildConfirm } from '../ui/menus.js';
 import { render } from './renderer.js';
 import { t } from '../core/i18n.js';
+import { isKidsActive } from '../core/config.js';
 import { store } from '../core/state.js';
 import { refreshCustomAdhanFlags } from '../services/prayerSound.js';
 import { showToast } from '../ui/toast.js';
@@ -106,7 +107,7 @@ export async function handleImportFile(file) {
     }
     // (v5.13.0, V12) kids sandbox: imports land outside the sandbox —
     // refuse inside kids mode instead of leaking foreign content in.
-    if (store.getState().settings.kidsMode === true) {
+    if (isKidsActive(store.getState())) {
       showToast(t('kids.blocked', store.getState().settings.language));
       return;
     }
