@@ -33,8 +33,15 @@ two apps agreed - which is only true once the web change lands with it. If the f
 the web file and keeps the comment, the comment becomes a claim the tree does not support.
 
 Because a push to an `android/*` branch triggers no web check, the web half of this fold is
-proven by a dispatched `check` run on the branch and by `.github/workflows/web-surface.yml`,
-which runs the cheap half of the web gate on any branch that touches a web surface.
+proven by a dispatched `check` run on the branch:
+
+    gh workflow run check.yml --ref android/palette
+
+Nothing else watches a web file on an `android/*` branch. A workflow that would -
+`.github/workflows/web-surface.yml`, the cheap half of the web gate, on any branch that
+touches a web surface - exists on `ci/web-surface-check` and has run green on its own push,
+but it is NOT on main and it is not in this fold, so as of this writing it catches nothing.
+The dispatch above is a person remembering, not a guard.
 
 ## Order
 

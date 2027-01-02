@@ -130,3 +130,17 @@ One line of cause: `createComposeRule()` has no activity result registry. One li
 the app do?** In that order. A picture is an artefact of a harness as much as of an app, and a
 harness that can photograph a disabled control on a working screen will do it again on
 something that matters more than a colour.
+
+## What this harness cannot do: compile the tests locally
+
+The Kotlin instrumented tests can only be compiled by CI in the environment this app is
+built in. A local `./gradlew :app:compileDebugAndroidTestKotlin` needs a cold Gradle start
+that does not finish inside a 120-second command budget, and each attempt that is killed
+leaves `app/build/tmp/kotlin-classes` locked, so the next attempt spends its budget on the
+same directory. The narrow form - compiling the androidTest sources alone against the
+already-built debug classes - is the right attempt and still needs the cold start.
+
+The consequence is that CI is the first compile AND the first run of any new instrumented
+test, so a compile error costs a full round trip. What would fix it is a persistent Gradle
+daemon and a build directory that survives between commands; until then, treat a new
+instrumented test as unproven until the android workflow has compiled it.
