@@ -5,6 +5,7 @@
  */
 
 import { t } from '../../core/i18n.js';
+import { fileCount } from '../../core/i18n/plural.js';
 import { actions, store } from '../../core/state.js';
 import { showToast } from '../../ui/toast.js';
 import {
@@ -500,20 +501,17 @@ export const changeHandlers = [
     },
   },
   {
-    // (v5.17.4xx) the limit switch: off is "no limit", on starts at 200 MiB -
+    // (v5.17.433) the limit switch: off is "no limit", on starts at 200 MiB -
     // the old silent default is a fine starting point once the reader has
     // asked for a limit, and an invention until then.
+    //
+    // AND IT TELLS HIM. Turning the limit on can put a cache that is already
+    // over it under the cap immediately, and this path used to drop those files
+    // without a word - the release note says the app tells you when it deletes,
+    // so the one path that did not would have made the note false exactly where
+    // nobody looked.
     sel: '[data-action="audio-cache-limit-toggle"]',
-    run: (ds, el) => {
-      const on = el.checked === true;
-      store.dispatch(actions.setAudioPrefs({ audioCacheMB: on ? 200 : null }));
-      try {
-        applyAudioCacheCapFromSettings(store.getState().settings);
-        if (on) enforceAudioCacheCap();
-      } catch {
-        /* the pref landed; the cap applies on the next save */
-      }
-    },
+    run: (ds, el) => applyDownloadLimit(el.checked === true),
   },
   {
     // (v5.14.0, V10b) audio-budget slider (50–500 MiB): persist, apply to
@@ -542,4 +540,49 @@ export const changeHandlers = [
 function syncCompressedSwitch(on) {
   const box = document.querySelector('[data-action="offline-toggle-compressed"]');
   if (box) box.checked = on === true;
+}
+
+/**
+ * (v5.17.433) THE LIMIT SWITCH, AND THE WARNING THAT MAKES THE NOTE TRUE.
+ *
+ * Turning the limit on can put a cache that is already over it under the cap
+ * at once. That path used to drop the files without a word, so the release
+ * note's promise - "it tells you when it does" - would have been false in the
+ * one place nobody looked. The eviction and the notification are injected so
+ * the behaviour can be tested without a browser, a store or a toast root.
+ */
+export async function applyDownloadLimit(on, deps = {}) {
+  const {
+    dispatch = (patch) => store.dispatch(actions.setAudioPrefs(patch)),
+    getState = () => store.getState(),
+    applyCap = applyAudioCacheCapFromSettings,
+    evict = enforceAudioCacheCap,
+    notify = showToast,
+  } = deps;
+  dispatch({ audioCacheMB: on ? 200 : null });
+  try {
+    applyCap(getState().settings);
+    if (!on) return [];
+    const dropped = await evict();
+    if (Array.isArray(dropped) && dropped.length) {
+      const lang = getState().settings?.language;
+      // (v5.17.433) THE SAME WORDS, THE SAME NUMBER, THE SAME ANNOUNCEMENT as the
+      // two save paths (audio.js:225 and :373). A raw length here would print a
+      // Latin digit in the Arabic interface and skip the agreement fileCount
+      // exists to choose, and a polite toast would let a screen reader miss a
+      // deletion that the save path announces. The one path added to make the
+      // note true does not get to be the one that reads wrong.
+      notify(
+        t('audio.evictedWarning', lang, {
+          n: fileCount(dropped, lang, { grammaticalCase: 'gen' }),
+        }),
+        {
+          assertive: true,
+        }
+      );
+    }
+    return dropped;
+  } catch {
+    return [];
+  }
 }

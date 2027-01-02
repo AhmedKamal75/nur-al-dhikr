@@ -1,3 +1,7 @@
+# v5.17.433 - Your downloads are not deleted without telling you
+
+- The app had a 200 MB limit of its own, and past it deleted your oldest downloads in silence. That limit is gone: downloads stay, the app makes room only when the device is genuinely short, and it tells you when it does.
+
 # v5.17.432 - One colour, correctly named
 
 - Nothing changes on screen except one word: the palette's sapphire blue is now named ياقوتي أزرق in Arabic, because ياقوتي on its own is ruby and ruby is red on a blue swatch. The Android app is folded in behind the same release and reaches nobody yet.
