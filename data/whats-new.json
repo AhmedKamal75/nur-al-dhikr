@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.430",
+      "title": "No release without a description",
+      "titleAr": "لا إصدار بلا وصف",
+      "date": "2027-01-02",
+      "en": "Nothing changes on screen. From now on the app refuses to ship a version it has not described: if the changelog has no entry for the new version, the version is not written.",
+      "ar": "لا شيء يتغيّر على الشاشة. من الآن يرفض التطبيق أن يُصدر نسخة لم يصفها: إن لم يكن في سجل التغييرات مدخل للنسخة الجديدة، لم تُكتب النسخة."
+    },
+    {
       "version": "5.17.429",
       "title": "Every second on the page counts",
       "titleAr": "كل ثانية على الصفحة تُحسب",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.",
       "ar": "المكتبة دون اتصال تقول الآن ما سيكلّفه التحميل قبل أن تشغّله، ولم تعد تعرض سعة تخزين لا وجود لها على أي جهاز."
-    },
-    {
-      "version": "5.17.424",
-      "title": "Stricter release checks",
-      "titleAr": "فحص أدقّ لكل تحديث",
-      "date": "2027-01-01",
-      "en": "Nothing changes on screen. This release tightens how every update is checked before it ships.",
-      "ar": "لا تغيير في الشاشات. هذا الإصدار يشدّد الفحص الذي يمرّ به كل تحديث قبل نزوله."
     }
   ]
 }

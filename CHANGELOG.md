@@ -1,3 +1,7 @@
+# v5.17.430 - No release without a description
+
+- Nothing changes on screen. From now on the app refuses to ship a version it has not described: if the changelog has no entry for the new version, the version is not written.
+
 # v5.17.429 - Every second on the page counts
 
 - The reading clock counts the seconds you spend on a page from the moment it appears, not from after it opens.
