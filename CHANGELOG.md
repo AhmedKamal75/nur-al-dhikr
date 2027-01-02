@@ -1,3 +1,7 @@
+# v5.17.434 - The verse number opens the verse, in landscape too
+
+- In landscape, tapping a verse number opened the word underneath it, so the verse's own actions - save, listen, copy, share - had no way in. The number now opens the verse, and a word still opens the word.
+
 # v5.17.433 - Your downloads are not deleted without telling you
 
 - The app had a 200 MB limit of its own, and past it deleted your oldest downloads in silence. That limit is gone: downloads stay, the app makes room only when the device is genuinely short, and it tells you when it does.

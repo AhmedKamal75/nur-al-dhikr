@@ -25,6 +25,17 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.434 - The verse number opens the verse, in landscape too
+
+Arabic title: رقم الآية يفتح الآية، في الوضع الأفقي أيضًا
+
+- In landscape, the verse number was not the thing that opened: the tap landed on the word beneath it, so the verse's actions - save, listen, copy, share - had no way in. The number now opens the verse, and a word still opens the word.
+  Arabic: في الوضع الأفقي، رقم الآية يفتح إجراءات الآية، والكلمة تفتح الكلمة.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBBJ72T09KVKDYGHJ93XBTZ6
+Reviewed before the merge: agentmsg-01MBBJ2E74WE0ESP5S7FPFBDEQ
+
 ## v5.17.433 - Your downloads are not deleted without telling you
 
 Arabic title: تنزيلاتك لا تُحذف من غير أن تعلم
