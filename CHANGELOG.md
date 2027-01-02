@@ -1,3 +1,7 @@
+# v5.17.437 - The Kids route opens Kids mode by itself
+
+- Opening the Kids screen from anywhere now puts the app in Kids mode, so the scope and the bar follow it instead of each door having to remember.
+
 # v5.17.436 - The downloads page is lighter to open
 
 - The app re-applied the whole theme on every state change, and a state change is how anything in this app says anything happened. The theme is now applied only when the theme itself changes: on the offline library page, 172 writes to the root element on entry down to 28.

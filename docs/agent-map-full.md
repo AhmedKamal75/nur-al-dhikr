@@ -1156,7 +1156,7 @@ job: app-shell slice of the store reducer. Owns navigation, settings, boot/resto
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/core/state/slices/worship.js`
 
