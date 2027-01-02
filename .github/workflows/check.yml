@@ -219,6 +219,14 @@ jobs:
         node: [20, 24]
     steps:
       - uses: actions/checkout@v4
+        with:
+          # THE SHELL-BUMP CONTRACT READS HISTORY: HEAD against HEAD^ for the tip rule,
+          # and the merge base with main against the tip for the range rule. A default
+          # checkout is one commit deep, so HEAD^ vanishes and the merge base cannot be
+          # computed - and a test that cannot compute either would have to skip, which is
+          # the decoration this guard replaces. Full history is the price of a guard that
+          # can decide.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
