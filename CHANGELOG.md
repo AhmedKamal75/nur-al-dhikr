@@ -1,3 +1,7 @@
+# v5.17.431 - You will not be left on an old version
+
+- Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.
+
 # v5.17.430 - No release without a description
 
 - Nothing changes on screen. From now on the app refuses to ship a version it has not described: if the changelog has no entry for the new version, the version is not written.

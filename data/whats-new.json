@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.431",
+      "title": "You will not be left on an old version",
+      "titleAr": "لن تبقى على نسخة قديمة",
+      "date": "2027-01-02",
+      "en": "Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.",
+      "ar": "لا شيء يتغيّر على الشاشة. من الآن، إن تغيّر أي ملف في التطبيق دون أن يتغيّر رقم النسخة، لا يصدر التحديث - فلا يبقى القارئ على ملفات قديمة بينما النسخة الجديدة موجودة."
+    },
+    {
       "version": "5.17.430",
       "title": "No release without a description",
       "titleAr": "لا إصدار بلا وصف",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.",
       "ar": "مربّعات لوحة الألوان في الإعدادات تعرض الآن ألوان لوحتها هي في الوضع الذي تقرأ به، وصار التطبيق يقول لك ما يُتوقَّع أن يكلّفه كل تنزيل — نحو ٣١٠ ميجابايت للكل — ويعرض من التخزين بياناته هو لا بيانات الموقع كله."
-    },
-    {
-      "version": "5.17.425",
-      "title": "Clearer offline download card",
-      "titleAr": "بطاقة أوضح للتحميل دون اتصال",
-      "date": "2027-01-01",
-      "en": "The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.",
-      "ar": "المكتبة دون اتصال تقول الآن ما سيكلّفه التحميل قبل أن تشغّله، ولم تعد تعرض سعة تخزين لا وجود لها على أي جهاز."
     }
   ]
 }

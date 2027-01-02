@@ -25,6 +25,16 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.431 - You will not be left on an old version
+
+Arabic title: لن تبقى على نسخة قديمة
+
+- Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.
+  Arabic: لا شيء يتغيّر على الشاشة. من الآن، إن تغيّر أي ملف في التطبيق دون أن يتغيّر رقم النسخة، لا يصدر التحديث - فلا يبقى القارئ على ملفات قديمة بينما النسخة الجديدة موجودة.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBB3JNVR3N3ZJ5WZND4P49K9
+
 ## v5.17.430 - No release without a description
 
 Arabic title: لا إصدار بلا وصف
