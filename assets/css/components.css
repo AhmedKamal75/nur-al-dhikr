@@ -3138,7 +3138,7 @@ body.is-kids #main {
   height: var(--touch-target);
   border-radius: var(--radius-sm);
   border: 2px solid var(--color-border-strong);
-  background: var(--sw-color, var(--color-primary));
+  background: var(--sw-primary, var(--color-primary));
   cursor: pointer;
   transition:
     transform var(--dur-fast) var(--ease-standard),
@@ -3149,6 +3149,42 @@ body.is-kids #main {
   position: absolute;
   inset-block: -4px;
   inset-inline: -4px;
+}
+/* (2 Jan 2027, Main) THE ACCENT AS ONE INSET MARK. ::after is the touch-target extension and stays
+   that; the mark is ::before. Both colours the palette defines are then on the tile, and the dark
+   pair is the one deslopify.css actually applies in dark mode. */
+.swatch::before {
+  content: '';
+  position: absolute;
+  inset-block-end: 4px;
+  inset-inline-end: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sw-accent, var(--color-accent));
+}
+[data-theme='dark'] .swatch {
+  background: var(--sw-primary-dark, var(--sw-primary));
+}
+[data-theme='dark'] .swatch::before {
+  background: var(--sw-accent-dark, var(--sw-accent));
+}
+.swatch-caption {
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+  margin-block-start: var(--space-2);
+  /* (2 Jan 2027, Main) IT IS ONLY VISIBLE ONCE THE PANEL IS OPEN. The caption and the grid both sit
+     inside a collapsed <details class="panel settings-acc">, so "the caption is the answer for a
+     reader who cannot separate the tiles" is true of a reader who has expanded the panel - no more
+     hidden than the control it explains, and that is the whole of the claim.
+     CONTRAST MEASURED, not assumed: the caption is 12px at weight 400, rgb(97, 105, 97) on the
+     panel surface rgb(255, 253, 248) in light mode - 5.58:1 - and rgb(154, 168, 159) on rgb(23, 30,
+     26) in dark - 6.85:1. AA for normal text is 4.5:1, so both pass and the muted token stays.
+     THIS LINE IS THE ANSWER FOR A READER WHO CANNOT SEPARATE TWO TILES. Slate's
+     field is rgb(51, 65, 85) and Ivory's rgb(87, 83, 78) - 36 on the widest channel, measured, not a
+     claim - so the tiles are a shortcut for people who can see the difference and this label is the
+     confirmation for everyone else. It reads the name the palette already carries in both languages;
+     it is a label, not a sentence, and it adds no copy. */
 }
 .swatch:hover {
   transform: scale(1.06);
