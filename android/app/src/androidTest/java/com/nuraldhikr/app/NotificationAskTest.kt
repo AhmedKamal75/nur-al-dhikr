@@ -126,13 +126,31 @@ class NotificationAskTest {
         val red = (brightest shr 16) and 0xFF
         val green = (brightest shr 8) and 0xFF
         val blue = brightest and 0xFF
+
+        // COMPARED TO THE TWO COLOURS IT NAMES, not to a shape that happens to look
+        // goldish. The first version of this assertion asked for red > 150 && green > 110
+        // && blue < 130 while its message named rgb(216,178,90) and rgb(104,103,95): any
+        // bright pixel satisfied it, including one that was not gold, and a gold one with
+        // blue above 130 failed. That is a proxy for the thing, and a proxy is how a check
+        // ends up unable to see the fault it was written for.
+        val primary = intArrayOf(216, 178, 90)   // GoldBright, the dark theme's primary
+        val disabled = intArrayOf(104, 103, 95)  // onSurface at 38% - Material's disabled ink
+        val tolerance = 24                       // per channel; antialiasing moves a pixel by a few
+        fun distanceTo(c: IntArray) = maxOf(
+            kotlin.math.abs(red - c[0]),
+            kotlin.math.abs(green - c[1]),
+            kotlin.math.abs(blue - c[2]),
+        )
+        val toPrimary = distanceTo(primary)
+        val toDisabled = distanceTo(disabled)
         assertTrue(
             "the node with tag \"notification-ask\" on the settings screen is enabled but not " +
                 "painted in the theme's action colour. Measured inside its own bounds " +
                 "[${bounds.left.toInt()},${bounds.top.toInt()} .. ${bounds.right.toInt()},${bounds.bottom.toInt()}], " +
-                "the brightest pixel is rgb($red,$green,$blue). The dark theme's primary is " +
-                "rgb(216,178,90); a disabled action is drawn around rgb(104,103,95).",
-            red > 150 && green > 110 && blue < 130,
+                "the brightest pixel is rgb($red,$green,$blue): $toPrimary away from the " +
+                "primary rgb(216,178,90) and $toDisabled away from the disabled grey " +
+                "rgb(104,103,95), tolerance $tolerance per channel.",
+            toPrimary <= tolerance && toPrimary < toDisabled,
         )
 
         ask.performClick()
