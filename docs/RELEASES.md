@@ -33,6 +33,8 @@ Arabic title: تنزيلاتك لا تُحذف من غير أن تعلم
   Arabic: كان للتطبيق حدّ ٢٠٠ ميجابايت من عنده، وإذا تجاوزته كان يحذف أقدم التنزيلات في صمت. أُزيل الحدّ: التنزيلات تبقى، والتطبيق يفرّغ مكانًا فقط حين يحتاج الجهاز فعلًا، ويخبرك حين يفعل.
   Date: 2027-01-02
 
+Reviewed before the merge: agentmsg-01MBBA9PXYXZHFN1XGGAQ1TFM8
+
 ## v5.17.432 - One colour, correctly named
 
 Arabic title: لون واحد باسمه الصحيح
