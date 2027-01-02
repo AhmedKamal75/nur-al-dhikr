@@ -63,6 +63,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # FULL HISTORY, for the same reason check.yml's unit leg needs it:
+          # tests/shell-version-bump.test.js computes the merge base with main, and on a
+          # one-commit checkout it cannot - it FAILS rather than skips, which is how this
+          # workflow's first run went red on its own harness instead of on the tree.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
