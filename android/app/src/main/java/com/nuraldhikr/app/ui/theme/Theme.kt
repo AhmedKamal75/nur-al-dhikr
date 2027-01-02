@@ -98,19 +98,35 @@ private val Dark = darkColorScheme(
     onSurface = NightText,
 )
 
-@Composable
-fun NurTheme(
-    mode: ThemeMode = ThemeMode.System,
-    content: @Composable () -> Unit,
-) {
-    val systemDark = isSystemInDarkTheme()
-    val dark = when (mode) {
+/**
+ * WHICH MODE THE APP DRAWS IN, as a function rather than a sentence.
+ *
+ * True Black wins over the reader's own choice, because the web forces dark for that
+ * palette (`js/core/theme.js`, the `effectiveMode` line) and a pure-black palette in
+ * daylight is a contradiction rather than a preference. Everything else follows the
+ * reader, then the system.
+ */
+fun resolveDark(mode: ThemeMode, palette: Palette, systemDark: Boolean): Boolean =
+    if (palette.forcesDark) true else when (mode) {
         ThemeMode.System -> systemDark
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
+
+@Composable
+fun NurTheme(
+    mode: ThemeMode = ThemeMode.System,
+    palette: Palette = Palette.Default,
+    content: @Composable () -> Unit,
+) {
+    val systemDark = isSystemInDarkTheme()
+    // TRUE BLACK WINS OVER THE READER'S MODE, and that is the web's rule, not a choice
+    // made here: js/core/theme.js's `effectiveMode` forces dark for the amoled palette. A reader who
+    // picked Light and then picked True Black gets a dark app, because a pure-black
+    // palette in daylight is a contradiction rather than a preference.
+    val dark = resolveDark(mode = mode, palette = palette, systemDark = systemDark)
     MaterialTheme(
-        colorScheme = if (dark) Dark else Light,
+        colorScheme = schemeFor(palette, dark),
         typography = Typography(),
         content = content,
     )
@@ -129,10 +145,11 @@ fun NurTheme(
 @Composable
 fun NurShell(
     mode: ThemeMode = ThemeMode.System,
+    palette: Palette = Palette.Default,
     content: @Composable () -> Unit,
 ) {
     val isArabic = LocalConfiguration.current.locales[0].language == "ar"
-    NurTheme(mode = mode) {
+    NurTheme(mode = mode, palette = palette) {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background,
@@ -142,6 +159,17 @@ fun NurShell(
                 content = content,
             )
         }
+    }
+}
+
+/** The reader's colour, held in memory for the composition and persisted on change. */
+@Composable
+fun rememberPalette(context: Context): Pair<Palette, (Palette) -> Unit> {
+    val preference = remember { PalettePreference(context) }
+    var palette by remember { mutableStateOf(preference.palette) }
+    return palette to { chosen: Palette ->
+        preference.palette = chosen
+        palette = chosen
     }
 }
 

@@ -46,6 +46,7 @@ import com.nuraldhikr.app.prayer.CountryMethods
 import com.nuraldhikr.app.prayer.PrayerEngine
 import com.nuraldhikr.app.ui.HomeScreen
 import com.nuraldhikr.app.ui.theme.NurShell
+import com.nuraldhikr.app.ui.theme.Palette
 import com.nuraldhikr.app.ui.theme.ThemeMode
 import org.junit.Rule
 import org.junit.Test
@@ -461,6 +462,48 @@ class ScreenshotTest {
     @Test
     fun settingsThemePickerEnglish() = captureSettings("en")
 
+    /**
+     * THE COMBINATION THAT HAS TO RESOLVE: the reader picked Light, then picked True
+     * Black. The palette wins, so the still must be dark - and the selected swatch must
+     * show its ring, since eleven colours with no visible label are hard to tell apart.
+     */
+    @Test
+    fun settingsPaletteAmoledWhileTheReaderChoseLight() = capturePalette(
+        mode = ThemeMode.Light,
+        palette = Palette.Amoled,
+        name = "settings-amoled-light.png",
+    )
+
+    /** A second palette in the same row, so the ring is visible on a different swatch. */
+    @Test
+    fun settingsPaletteSapphire() = capturePalette(
+        mode = ThemeMode.Light,
+        palette = Palette.Sapphire,
+        name = "settings-sapphire.png",
+    )
+
+    private fun capturePalette(mode: ThemeMode, palette: Palette, name: String) {
+        val (context, config) = localizedContext("en")
+        rule.setContent {
+            CompositionLocalProvider(
+                LocalContext provides context,
+                LocalConfiguration provides config,
+            ) {
+                NurShell(mode = mode, palette = palette) {
+                    com.nuraldhikr.app.ui.SettingsScreen(
+                        themeMode = mode,
+                        onThemeModeChange = {},
+                        palette = palette,
+                        onPaletteChange = {},
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save(name, rule.onRoot().captureToImage().asAndroidBitmap())
+    }
+
     @Test
     fun settingsThemePickerArabic() = captureSettings("ar")
 
@@ -471,10 +514,11 @@ class ScreenshotTest {
                 LocalContext provides context,
                 LocalConfiguration provides config,
             ) {
-                NurShell(mode = ThemeMode.Dark) {
+                NurShell(mode = ThemeMode.Dark, palette = Palette.Default) {
                     com.nuraldhikr.app.ui.SettingsScreen(
                         themeMode = ThemeMode.System,
                         onThemeModeChange = {},
+                        palette = Palette.Default,
                         onBack = {},
                     )
                 }

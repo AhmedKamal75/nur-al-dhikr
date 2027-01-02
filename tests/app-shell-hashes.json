@@ -92,7 +92,7 @@
     "js/core/config/nav.js": "e90eb1f6df35cd159ef9e0caa0ae2796ea68a4a2dc47cf3e5a88c6167f0b3048",
     "js/core/config/quran.js": "5f9ab5314655abf6ce7a169b671633e4f6fe6340994a9d2a6f0d939f812b89e6",
     "js/core/config/sanitize.js": "6adeaaaf44b0931892765e200f214096cfcd6f6ebdafa60d4a2858edd9b130bd",
-    "js/core/config/views.js": "55e08c55130d4dd515bed93cd8119a9766b459f9ae4a0f020a07f33d2a58ec0d",
+    "js/core/config/views.js": "663006d8a6b62408cb7b91f865a496dc561f80c724e6e924133316d799fe5950",
     "js/core/config/routeCss.js": "e26162ad8b20f20404f65bc21b97b0fee6851f368a8021f98a9a57738b5970f4",
     "js/core/fetch.js": "ad1e97518b73c69e3fd88af18941d0387a74960fa13104cd4e11903553494faf",
     "js/core/i18n.js": "d95139a62bdb1b4592439e0df319cf8b46cc2a1a14768c3809cb2688374faa9f",
