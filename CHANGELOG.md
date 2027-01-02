@@ -1,3 +1,7 @@
+# v5.17.435 - A tap on a word brings the bar back
+
+- A tap on a word in fullscreen opened the word but left the bar hidden and the idle timer running, so the controls were one more tap away. The bar now comes back with the sheet, and it stays up while a sheet is open.
+
 # v5.17.434 - The verse number opens the verse, in landscape too
 
 - In landscape, tapping a verse number opened the word underneath it, so the verse's own actions - save, listen, copy, share - had no way in. The number now opens the verse, and a word still opens the word.

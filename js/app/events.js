@@ -876,10 +876,15 @@ export function bindGlobalEvents() {
   //
   // The exclusion stays exactly as it was for pointerdown, where it is correct:
   // a pointerdown on a glyph IS a tap, and that tap opens the verse.
-  const onVerseTarget = (e) =>
-    Boolean(e.target?.closest?.('[data-action="mushaf-ayah-tap"], [data-action="word-tap"]'));
   const chromeActivity = (e) => {
-    if (e.type === 'pointerdown' && onVerseTarget(e)) return;
+    // (2027-01-02, 5.17.435) A TAP ON A VERSE OR A WORD BRINGS THE CHROME BACK
+    // TOO. This returned early for a pointerdown on a glyph, so a touch on a
+    // word opened its sheet and left the bar hidden - the chrome was away while
+    // a modal sat over the page, and a reader who had just opened something had
+    // no controls. The verse handler still gets its tap: this only stops the
+    // idle timer from being skipped, it consumes nothing. Measured before the
+    // change: a touch tap on paper brought the bar back and opened nothing, a
+    // touch tap on a word opened the sheet and left mushaf-fs-idle set.
     resetFsControlsIdleTimer();
   };
   document.addEventListener('pointermove', chromeActivity, { passive: true });

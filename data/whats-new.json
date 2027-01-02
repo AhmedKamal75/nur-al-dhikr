@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.435",
+      "title": "A tap on a word brings the bar back",
+      "titleAr": "الضغط على كلمة بيرجّع الشريط",
+      "date": "2027-01-02",
+      "en": "A tap on a word in fullscreen now brings the bar back as well as opening the word, so the chrome is up whenever a sheet is open.",
+      "ar": "لما تدوس على كلمة في وضع الشاشة الكاملة، الشريط بيرجع مع فتح الكلمة. الشريط بقى ظاهر طول ما فيه نافذة مفتوحة."
+    },
+    {
       "version": "5.17.434",
       "title": "The verse number opens the verse, in landscape too",
       "titleAr": "رقم الآية يفتح الآية، في الوضع الأفقي أيضًا",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.",
       "ar": "لا شيء يتغيّر على الشاشة. من الآن، إن تغيّر أي ملف في التطبيق دون أن يتغيّر رقم النسخة، لا يصدر التحديث - فلا يبقى القارئ على ملفات قديمة بينما النسخة الجديدة موجودة."
-    },
-    {
-      "version": "5.17.430",
-      "title": "No release without a description",
-      "titleAr": "لا إصدار بلا وصف",
-      "date": "2027-01-02",
-      "en": "Nothing changes on screen. From now on the app refuses to ship a version it has not described: if the changelog has no entry for the new version, the version is not written.",
-      "ar": "لا شيء يتغيّر على الشاشة. من الآن يرفض التطبيق أن يُصدر نسخة لم يصفها: إن لم يكن في سجل التغييرات مدخل للنسخة الجديدة، لم تُكتب النسخة."
     }
   ]
 }

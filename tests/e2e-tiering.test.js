@@ -207,6 +207,9 @@ test('the tag counts are the ones the commit message reports', () => {
   // 390x844 and measures where a tap lands - a verse number's own centre, a
   // word's centre, paper with no ink on it, and every number above the fold on
   // two pages in both orientations. Five tests, all geometry.
-  assert.equal(geometry, 77, `@geometry count moved to ${geometry}`);
+  // (2027-01-02, 5.17.435) 77 -> 78: mushaf-word-tap-reveals-chrome pins the
+  // phone viewport and measures where a finger lands on a word - that a touch
+  // tap opens the word and brings the bar back with it. One test, geometry.
+  assert.equal(geometry, 78, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });
