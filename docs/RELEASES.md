@@ -25,6 +25,14 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.432 - One colour, correctly named
+
+Arabic title: لون واحد باسمه الصحيح
+
+- In the palette, the Arabic name for the sapphire blue did not match the colour; it now reads «ياقوتي أزرق». Nothing else changes on screen.
+  Arabic: في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة.
+  Date: 2027-01-02
+
 ## v5.17.431 - You will not be left on an old version
 
 Arabic title: لن تبقى على نسخة قديمة

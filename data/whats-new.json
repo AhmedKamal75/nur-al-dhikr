@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.432",
+      "title": "One colour, correctly named",
+      "titleAr": "لون واحد باسمه الصحيح",
+      "date": "2027-01-02",
+      "en": "In the palette, the Arabic name for the sapphire blue did not match the colour; it now reads «ياقوتي أزرق». Nothing else changes on screen.",
+      "ar": "في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة."
+    },
+    {
       "version": "5.17.431",
       "title": "You will not be left on an old version",
       "titleAr": "لن تبقى على نسخة قديمة",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "Every du'a card whose citation was checked now points at the number that actually carries its words. Eleven cards were corrected, one was a duplicate of a card the library already had and is gone, one cited a report that is not this du'a and now says so instead of citing it, and one carried a grade that belonged to a different report. If you saved a card and its reference looks different, it moved because the page said so - not because the card changed.",
       "ar": "كل بطاقة دعاء اتشاف مرجعها على الصفحة نفسها، مش على ملفاتنا. حداشر بطاقة اتصلح رقمها، وبطاقة كانت مكررة لبطاقة موجودة أصلاً واتشالت، وبطاقة كانت بتشاور على حديث مش بتاعها وبقت تقول كده بدل ما تسنده، وبطاقة كان معاها حكم لحديث تاني واتشال."
-    },
-    {
-      "version": "5.17.426",
-      "title": "Palette tiles and real sizes",
-      "titleAr": "مربّعات الألوان والأحجام الحقيقية",
-      "date": "2027-01-02",
-      "en": "Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.",
-      "ar": "مربّعات لوحة الألوان في الإعدادات تعرض الآن ألوان لوحتها هي في الوضع الذي تقرأ به، وصار التطبيق يقول لك ما يُتوقَّع أن يكلّفه كل تنزيل — نحو ٣١٠ ميجابايت للكل — ويعرض من التخزين بياناته هو لا بيانات الموقع كله."
     }
   ]
 }
