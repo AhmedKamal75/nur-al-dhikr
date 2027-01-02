@@ -964,8 +964,14 @@ html[dir='rtl'] .view--home .home-hero__greeting {
 
 .view--settings .swatch {
   border-color: var(--color-border);
-  background: var(--sw-color, var(--color-primary));
+  /* (2 Jan 2027) The tile's colours come from its own custom properties now - see .swatch in
+     components.css. This rule is the more specific one, so it is where the field has to read them;
+     it kept `--sw-color` and therefore kept painting every tile the current palette's primary. */
+  background: var(--sw-primary, var(--color-primary));
   border-radius: 12px;
+}
+[data-theme='dark'] .view--settings .swatch {
+  background: var(--sw-primary-dark, var(--sw-primary));
 }
 
 .view--settings .shape-btn {
