@@ -78,7 +78,7 @@ export const clickHandlers = {
   // Kids mode exit (fired by the 2s hold timer in events.js, never by tap):
   // switching the mode off returns home with the full app restored.
   'kids-exit': () => {
-    store.dispatch(actions.updateSettings({ kidsMode: false }));
+    store.dispatch(actions.kidsExit());
     showToast(t('kids.exitDone', store.getState().settings.language));
     go(VIEWS.HOME);
   },
@@ -89,7 +89,7 @@ export const clickHandlers = {
     const lang = store.getState().settings.language;
     if (ds.correct === '1') {
       closeModal();
-      store.dispatch(actions.updateSettings({ kidsMode: false }));
+      store.dispatch(actions.kidsExit());
       showToast(t('kids.exitDone', lang));
       go(VIEWS.HOME);
     } else {

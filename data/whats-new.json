@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.437",
+      "title": "The Kids route opens Kids mode by itself",
+      "titleAr": "مسار الأطفال بقى بيفتح وضع الأطفال لوحده",
+      "date": "2027-01-02",
+      "en": "Opening the Kids screen from anywhere now puts the app in Kids mode while you are on it, and leaving it puts the app back. A link or a Back press cannot leave the device in Kids mode.",
+      "ar": "لو فتحت شاشة الأطفال من أي مكان، التطبيق بيدخل وضع الأطفال أوتوماتيك. الحماية والشريط بقوا يتبعوه، مش كل باب لوحده لازم يفتكر."
+    },
+    {
       "version": "5.17.436",
       "title": "The offline library is lighter to open",
       "titleAr": "المكتبة دون اتصال بقت أخف عند الفتح",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "The app had a 200 MB limit of its own, and past it deleted your oldest downloads in silence. That limit is gone: downloads stay, the app makes room only when the device is genuinely short, and it tells you when it does.",
       "ar": "كان للتطبيق حدّ ٢٠٠ ميجابايت من عنده، وإذا تجاوزته كان يحذف أقدم التنزيلات في صمت. أُزيل الحدّ: التنزيلات تبقى، والتطبيق يفرّغ مكانًا فقط حين يحتاج الجهاز فعلًا، ويخبرك حين يفعل."
-    },
-    {
-      "version": "5.17.432",
-      "title": "One colour, correctly named",
-      "titleAr": "لون واحد باسمه الصحيح",
-      "date": "2027-01-02",
-      "en": "In the palette, the Arabic name for the sapphire blue did not match the colour; it now reads «ياقوتي أزرق». Nothing else changes on screen.",
-      "ar": "في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة."
     }
   ]
 }

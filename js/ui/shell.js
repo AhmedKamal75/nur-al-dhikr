@@ -21,7 +21,7 @@
 import { icon } from '../core/icons.js';
 import { isRTL, t } from '../core/i18n.js';
 import { buildHash } from '../core/router.js';
-import { VIEWS } from '../core/config.js';
+import { VIEWS, isKidsActive } from '../core/config.js';
 import { APP_MENU_ENTRIES, DOORS } from '../core/config/nav.js';
 import { pinnedDisclosure } from './disclosurePins.js';
 
@@ -368,7 +368,7 @@ export function renderNav(state) {
   const lang = state.settings.language;
   const active = state.activeView;
   const collapsed = !!state.settings.navCollapsed;
-  const kidsScoped = state.settings.kidsMode === true;
+  const kidsScoped = isKidsActive(state);
   const groups = kidsScoped ? KIDS_NAV_GROUPS : NAV_GROUPS;
 
   // Mobile bottom bar: all seven sections are direct doors. In the kids

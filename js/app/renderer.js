@@ -64,7 +64,7 @@ import {
   setMushafTarget,
   trackHadithReveal,
 } from '../ui/readingTokens.js';
-import { VIEWS, APP_NAME } from '../core/config.js';
+import { VIEWS, APP_NAME, isKidsActive } from '../core/config.js';
 import { ROUTE_CSS } from '../core/config/routeCss.js';
 import { t } from '../core/i18n.js';
 import { buildHash, consumePopNavigation } from '../core/router.js';
@@ -1075,7 +1075,7 @@ export function render(state, meta = {}) {
   // in accessibility.css); the renderer owns it like every body class.
   document.body.classList.toggle('is-elder', state.settings.elderMode === true);
   // Kids mode hides the bottom nav (the Kids home is the whole world).
-  document.body.classList.toggle('is-kids', state.settings.kidsMode === true);
+  document.body.classList.toggle('is-kids', isKidsActive(state));
   // (v5.2.0) Ambient nightstand display: same chrome-hiding contract as
   // mushaf fullscreen, keyed off the route (leaving the route restores
   // chrome — no stuck state possible).

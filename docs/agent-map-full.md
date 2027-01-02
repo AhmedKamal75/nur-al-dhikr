@@ -990,7 +990,7 @@ job: settings sanitization (the stored-XSS boundary). (Split from core/config.js
 
 job: routes, Mushaf type/paper choices, hadith grades, theme palettes/shapes and the DEFAULT_SETTINGS tree. (Split from core/config.js; re-exported by that facade so every existing
 
-- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `ROUTE_ALIASES` (const), `canonicalView` (function), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `readerQuranFontFamily` (function), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
+- exports: `VIEWS` (const), `DEFAULT_VIEW` (const), `ROUTE_ALIASES` (const), `canonicalView` (function), `KIDS_ALLOWED_VIEWS` (const), `AMBIENT_MODES` (const), `isKidsAllowedView` (function), `isKidsActive` (function), `resolveKidsView` (function), `MUSHAF_FONTS` (const), `DEFAULT_MUSHAF_FONT` (const), `readerQuranFontFamily` (function), `ARABIC_TEXT_FONTS` (const), `QURAN_TEXT_FONTS` (const), `DEFAULT_ARABIC_TEXT_FONT` (const), `MUSHAF_PAPERS` (const), `DEFAULT_MUSHAF_PAPER` (const), `GRADES` (const), `GRADE_LABELS` (const), `PALETTES` (const), `SHAPES` (const), `THEME_MODES` (const), `CLOCK_FORMATS` (const), `SPEECH_RATES` (const), `DEFAULT_SPEECH_RATE` (const), `DEFAULT_SETTINGS` (const)
 - emits: —
 - handles: —
 - i18n: —
@@ -1156,7 +1156,7 @@ job: app-shell slice of the store reducer. Owns navigation, settings, boot/resto
 - emits: —
 - handles: —
 - i18n: —
-- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
+- routes: `VIEWS.FOCUS`, `VIEWS.HADITH`, `VIEWS.JOURNAL`, `VIEWS.KIDS`, `VIEWS.MUSHAF`, `VIEWS.QURAN`, `VIEWS.SETTINGS`, `VIEWS.TAJWEED_COURSE`
 
 ### `js/core/state/slices/worship.js`
 
@@ -4969,6 +4969,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `isHadithIndexAllConfirmed`: `js/app/hadithData.js`
 - `isImportFileTooLarge`: `js/services/backup.js`
 - `isInviteDismissed`: `js/domain/homeInvitations.js`
+- `isKidsActive`: `js/core/config/views.js`
 - `isKidsAllowedView`: `js/core/config/views.js`
 - `isLastPage`: `js/services/mushaf.js`
 - `isLastTenNights`: `js/domain/ramadanPlanner.js`
@@ -7554,6 +7555,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `ishadithindexallconfirmed`: `js/app/hadithData.js`
 - `isimportfiletoolarge`: `js/services/backup.js`
 - `isinvitedismissed`: `js/domain/homeInvitations.js`
+- `iskidsactive`: `js/core/config/views.js`
 - `iskidsallowedview`: `js/core/config/views.js`
 - `islamic`: `js/domain/calendar.js`
 - `islamiceventsforyear`: `js/domain/calendar.js`

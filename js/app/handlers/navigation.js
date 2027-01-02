@@ -21,7 +21,7 @@ import {
 } from '../inputs.js';
 import { buildHash, go, replaceGo } from '../../core/router.js';
 import { actions, store } from '../../core/state.js';
-import { VIEWS, resolveKidsView } from '../../core/config.js';
+import { VIEWS, isKidsActive, resolveKidsView } from '../../core/config.js';
 import { t } from '../../core/i18n.js';
 import { showToast } from '../../ui/toast.js';
 import { openPalette } from '../palette.js';
@@ -34,7 +34,7 @@ import { takeJournalHandoff } from '../../views/palette.js';
 // links, history traversals, search-debounce navigations.
 function kidsScopeGuard(view) {
   const st = store.getState();
-  if (st.settings?.kidsMode !== true) return false;
+  if (!isKidsActive(st)) return false;
   if (resolveKidsView(view, true) === view) return false;
   showToast(t('kids.blocked', st.settings.language));
   if (st.activeView !== VIEWS.KIDS) go(VIEWS.KIDS);

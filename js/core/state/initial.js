@@ -28,6 +28,19 @@ export function initialState() {
     activeView: DEFAULT_VIEW,
     activeParams: {},
     moodSelection: null, // Temporary only: not persisted or restored.
+    // (2027-01-02, Main) A URL IS NOT A DECISION. Arriving at the Kids route
+    // arms the mode for THIS VISIT and never writes it to settings, which are
+    // persisted: a shared link or a mistyped address would otherwise put a
+    // device into a mode whose only exit is a two-second hold behind a parent
+    // gate, and keep it there after the URL is gone. Deliberate arming stays
+    // where a parent does it, in the settings toggle.
+    kidsSession: false,
+    // (2027-01-02, Main) AND AN EXIT IS AN ANSWER. Once a reader has left Kids
+    // mode in this session, a Back press onto the #/kids history entry must not
+    // put them back behind the hold-and-gate - the exit would otherwise be
+    // undone by a gesture that means "go back", not "enter". A fresh load starts
+    // with this false, so a link still opens the Kids screen.
+    kidsExited: false,
     library: {
       // populated at boot by app.js from catalog + fetched documents
       documents: {}, // { libraryId: normalizedDocument }
