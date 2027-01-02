@@ -988,20 +988,67 @@ function main() {
     return '';
   };
   // A merge lands the release as its second parent; otherwise it is the commit below the row.
-  const inspected = isMerge ? releaseTip : versionMover(tip) || releaseTip;
-  const tipVersion = versionAt(inspected);
-  const parentVersion = versionAt(`${inspected}^`);
-  const tipParent = `${inspected}^`;
+  //
+  // (2027-01-02, Main) A MERGE'S SECOND PARENT IS A RELEASE ONLY IF IT MOVES THE VERSION. This let a
+  // position stand for the meaning: on a merge the second parent was called "the release commit" and
+  // the stamp rules were applied to it. A merge that lands a docs commit then has that commit judged
+  // as a broken release - a stamp may only gain doc lines, so a commit that rewords one is refused -
+  // while the coverage path has already accepted the same commit on its own verdict. A commit is a
+  // release commit when the version moves on it (isReleaseCommit applies the same test), so the
+  // position decides nothing by itself. Where the second parent does not move the version there is
+  // no release commit at this head and the stamp rules have nothing to judge; the second parent is
+  // still an ordinary commit, and the coverage path still requires it to be verdicted, so this
+  // exempts nothing. Where it does move the version, everything below applies exactly as before.
+  const movesVersionAt = (sha) => {
+    if (!sha) return false;
+    try {
+      // A root commit has no parent, and asking git for one prints a fatal line that reads like the
+      // gate failing. Ask whether the parent exists first.
+      execFileSync('git', ['rev-parse', '--verify', '--quiet', `${sha}^`], {
+        cwd: ROOT,
+        stdio: 'ignore',
+      });
+    } catch {
+      return false;
+    }
+    const after = versionAt(sha);
+    return after !== '' && after !== versionAt(`${sha}^`);
+  };
+  const releaseSecondParent = isMerge && movesVersionAt(releaseTip) ? releaseTip : '';
+  // (2027-01-02, Main, shape (b)) ONE IDEA OF THE RELEASE COMMIT, NOT TWO. The second parent is the
+  // release when it moves the version; when it does not, the search falls through to the version
+  // mover, so the rules are applied to the release commit that actually exists below the merge - and
+  // the refusal at "carries these problems" needs no condition on the version, because with the right
+  // commit in hand it cannot fire on a docs commit. The `|| releaseTip` tail was the same fault on
+  // the one-parent path: a docs commit far enough above any release to defeat the walk was judged as
+  // a release and refused for rewording a line, so the fallback is now the tip only when the tip
+  // itself moves the version.
+  const inspected =
+    releaseSecondParent || versionMover(tip) || (movesVersionAt(releaseTip) ? releaseTip : '');
+  const hasReleaseCommit = inspected !== '';
+  const tipVersion = hasReleaseCommit ? versionAt(inspected) : '';
+  const parentVersion = hasReleaseCommit ? versionAt(`${inspected}^`) : '';
+  const tipParent = hasReleaseCommit ? `${inspected}^` : '';
   let tipFiles = [];
   try {
-    tipFiles = execFileSync('git', ['diff', '--name-only', tipParent, inspected], {
-      cwd: ROOT,
-      encoding: 'utf8',
-    })
-      .split('\n')
-      .filter(Boolean);
+    tipFiles = hasReleaseCommit
+      ? execFileSync('git', ['diff', '--name-only', tipParent, inspected], {
+          cwd: ROOT,
+          encoding: 'utf8',
+        })
+          .split('\n')
+          .filter(Boolean)
+      : [];
   } catch {
     tipFiles = [];
+  }
+  if (isMerge && releaseSecondParent === '') {
+    console.log(
+      `verdict-gate: the second parent ${releaseTip.slice(0, 8)} does not move the version, so it is not a release commit` +
+        (hasReleaseCommit
+          ? `: the stamp rules were applied to ${inspected.slice(0, 8)} instead.`
+          : ': the stamp rules were not applied here.')
+    );
   }
   const problems = [];
   const notStamp = [];

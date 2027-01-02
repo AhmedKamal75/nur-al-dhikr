@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 524
+- js modules: 322 — data files: 34 — tests: 525
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10164,6 +10164,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verdict-line.test.js` — the verdict line is checked before main, not after. (2026-12-28) 5.17.376 reached main without a "Reviewed before the merge:" line in its release note. Every local gate passed: the contracts suite, t… (pins: —)
 - `tests/verdict-merge-coverage.test.js` — the coverage decision itself, at the call site. The unit tests beside this one pin recordOnlyMerge, which is position-independent by construction, so they cannot see where it is called from. The fi… (pins: `./helpers/git-fixture.mjs`)
 - `tests/verdict-merge-notice.test.js` — the notice must be true of the merge it prints on. ownRecordOnly became true for every clean merge, so the record-only sentence was printed on a clean merge of a branch that adds js/probe-clean.js - … (pins: —)
+- `tests/verdict-merge-record-second-parent.test.js` — a merge's second parent is a release only if it moves the version. (2027-01-02, Main) The release-shape path sets inspected = releaseTip on a merge, and (pins: —)
 - `tests/verdict-merge.test.js` — the gate must read a merge commit as a landing, not as a release. (2026-12-31, the reviewer re-ran the exit code on main) Every release before 5.17.409 reached main by fast-forward, so the tip and th… (pins: —)
 - `tests/verdict-quote.test.js` — a verdict row must quote the message, not describe it. (2026-12-31, the reviewer refused 5.17.409 for this) docs/VERDICTS.md recorded a NO as "YES on that head, carried into 5.17.409", and scripts/ve… (pins: —)
 - `tests/verdict-record-multiple.test.js` — - a record commit records verdicts in the plural. (2027-01-01, Main) recordOnlyCommit read the FIRST Verdict trailer, so a commit carrying both the NO it was writing down and the YES that replaced it… (pins: —)
