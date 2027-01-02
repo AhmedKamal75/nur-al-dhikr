@@ -450,7 +450,7 @@ export const PALETTES = Object.freeze([
   },
   {
     id: 'sapphire',
-    name: { en: 'Sapphire', ar: 'ياقوتي' },
+    name: { en: 'Sapphire', ar: 'ياقوتي أزرق' },
     primary: '#1D4ED8',
     accent: '#60A5FA',
     primaryDark: '#78aef2',
