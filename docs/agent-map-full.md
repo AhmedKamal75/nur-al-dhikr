@@ -2458,7 +2458,7 @@ job: "Undo last tap" (v5.17.182, C14): one-level undo of the most recent count t
 
 job: the Settings "data health check" (v3.26.0). Pure, DOM-free helpers. The TODO's framing is the spec: "Backups people never test are hopes,
 
-- exports: `hasBackup` (function), `verifyBackupFlow` (function), `daysSinceBackup` (function), `formatBytes` (function), `dryRunVerdict` (function)
+- exports: `hasBackup` (function), `verifyBackupFlow` (function), `daysSinceBackup` (function), `appStoredBytes` (function), `formatBytes` (function), `dryRunVerdict` (function)
 - emits: —
 - handles: —
 - i18n: —
@@ -4284,6 +4284,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `angleDelta`: `js/domain/qibla.js`
 - `announceStatus`: `js/app/palette.js`
 - `answerClassify`: `js/app/practice.js`
+- `appStoredBytes`: `js/services/dataHealth.js`
 - `appliesToDate`: `js/services/calendarNotes.js`
 - `applyAudioCacheCapFromSettings`: `js/services/audioStore.js`
 - `applyCategoryFields`: `js/services/contentPrefs.js`
@@ -6157,6 +6158,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `applytranslationedition`: `js/app/quranData.js`
 - `approximation`: `js/domain/calendar.js`
 - `apps`: `js/domain/nudge.js`, `js/views/mushafReader.js`
+- `appstoredbytes`: `js/services/dataHealth.js`
 - `arabic`: `js/app/handlers/speech.js`, `js/core/config/views.js`, `js/core/i18n/ar.js`, `js/core/i18n/plural.js`, `js/domain/gestures.js`, `js/domain/localeContent.js`, `js/domain/quranSearch.js`, `js/domain/surahMeta.js`, `js/domain/tafsirSearch.js`, `js/services/speech.js`, `js/views/ayahStudy.js`, `js/views/mushafTray.js`, `js/views/quran.js`, `js/views/search.js`
 - `arabic101`: `js/domain/tajweedCourse.js`
 - `arabicvoicelist`: `js/services/speech.js`

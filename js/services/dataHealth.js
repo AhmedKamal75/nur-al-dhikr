@@ -60,6 +60,32 @@ export function daysSinceBackup(ts, now = new Date()) {
 /** Human byte size: '812 B', '14.2 KB', '3.4 MB' (never a bare number). */
 // (v4.1) display format for the storage-estimate line (one decimal KB,
 // null for unknown) — delegates to the shared formatter in core/utils.js.
+/**
+ * (2 Jan 2027, Main) WHAT "APP STORAGE" MEANS: the app's own bytes, not the
+ * origin's. navigator.storage.estimate().usage counts everything the origin
+ * holds - including the service worker's own registration and bookkeeping, which
+ * the reader did not ask the app to store and cannot see. Measured on a fresh
+ * profile at 390x844: usage 6,557,213 B against a breakdown of caches 6,426,558,
+ * indexedDB 73,728, serviceWorkerRegistrations 56,927 - so the panel's number
+ * was 56,927 B larger than anything the app had stored. Where the browser
+ * reports usageDetails, the app's own figure is caches + indexedDB, with an
+ * absent key counted as zero; where the browser does not report usageDetails at
+ * all, fall back to usage, which is the whole origin and at least never smaller.
+ */
+export function appStoredBytes(estimate) {
+  const details = estimate && estimate.usageDetails;
+  // An absent key means ZERO, not "cannot tell": the browser omits a storage
+  // system whose usage is zero, so a profile with no IndexedDB yet reports
+  // { caches: 400 } and nothing else. Only an absent usageDetails means the
+  // browser does not report a breakdown at all.
+  if (details && typeof details === 'object') {
+    const caches = Number.isFinite(details.caches) ? details.caches : 0;
+    const indexedDB = Number.isFinite(details.indexedDB) ? details.indexedDB : 0;
+    return caches + indexedDB;
+  }
+  return estimate && Number.isFinite(estimate.usage) ? estimate.usage : 0;
+}
+
 export function formatBytes(n, lang) {
   return canonicalFormatBytes(n, lang, { kbPrec: 1, nullish: true });
 }
