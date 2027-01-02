@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 530
+- js modules: 322 — data files: 34 — tests: 531
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10092,6 +10092,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/shareCard.test.js` — pure pieces of the image-card renderer (pins: `../js/services/shareCard.js`)
 - `tests/shell-chrome.test.js` — static-shell + sheet-host contracts (v5.12.0 hostile review): 1. the skip link exists and the renderer localizes it on boot (H1 — (pins: `../js/ui/viewSheet.js`)
 - `tests/shell-import-closure.test.js` — (2026-12-30) A MODULE IN THE SHELL IS ONLY OFFLINE IF EVERYTHING IT IMPORTS IS IN THE SHELL TOO. js/views/mushafReader.js began importing ../domain/surahNamesFace.js, and the file was in neither sw.j… (pins: —)
+- `tests/shell-version-bump.test.js` — the cache-name rule, stated directly. THE PROPERTY. The service worker serves the APP_SHELL cache-first, and the cache is named after the version. So a shell file whose bytes change without the versi… (pins: `./helpers/shell-hash.mjs`)
 - `tests/shell-version-guard.test.js` — the rule that a shipped byte cannot move without the worker version moving with it. Pure-function tests only: the git side is exercised by the CI job and by the two historical pairs (pins: —)
 - `tests/sleepTimer.test.js` — sleep timers for both audio engines. Domain math (volume curve, countdown, arm/clear) plus the full-surah player wiring: arm/clear/snapshot, volume ownership, tick subscription. (pins: `../js/domain/sleepTimer.js`)
 - `tests/slice-watch.test.js` — the check that keeps the render key's identity cache honest. (2026-12-31, Main) mushafRenderKey caches each slice's hash by object identity, which is sound only while every reducer replaces the slice… (pins: `../js/core/perf.js`, `../js/core/state/sliceWatch.js`, `../js/core/state/store.js`)
