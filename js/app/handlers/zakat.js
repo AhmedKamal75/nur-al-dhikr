@@ -52,7 +52,10 @@ export const clickHandlers = {
       currency: state.zakat.prefs.currency || '',
       netWealth: Math.round(r.netWealth * 100) / 100,
       nisabMet: r.nisabMet,
-      fitrTotal: f.total,
+      fitrTotal:
+        Number(state.zakat.prefs.fitrPer) > 0 && Number(state.zakat.prefs.fitrPeople) > 0
+          ? f.total
+          : null,
     };
     store.dispatch(actions.saveZakatSnapshot(snapshot));
     showToast(t('zakat.snapshotSaved', state.settings.language));

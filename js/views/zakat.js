@@ -165,12 +165,16 @@ function resultPanel(state, lang) {
   </section>`;
 }
 
-function fitrPanel(state, lang) {
+export function fitrPanel(state, lang) {
   // Fit values ride in zakat prefs (persisted): fitrPer + fitrPeople.
   const per = state.zakat.prefs.fitrPer || '';
   const people = state.zakat.prefs.fitrPeople ?? '';
   const f = computeFitr(per || 0, people || 0);
   const cur = state.zakat.prefs.currency || '';
+  // (v5.17.4xx) A total appears once its inputs exist. With an empty price or
+  // an empty head count there is nothing to total, and printing 0.00 tells the
+  // reader he owes nothing when he has simply not answered yet.
+  const ready = Number(per) > 0 && Number(people) > 0;
 
   return `
   <section class="panel">
@@ -187,7 +191,7 @@ function fitrPanel(state, lang) {
     </div>
     <div class="zakat-due zakat-due--fitr">
       <span class="zakat-due__label">${t('zakat.fitrTotal', lang)}</span>
-      <span class="zakat-due__amount" dir="ltr">${formatAmount(f.total, cur, lang)}</span>
+      <span class="zakat-due__amount" dir="ltr">${ready ? formatAmount(f.total, cur, lang) : '\u2014'}</span>
     </div>
     <p class="panel__subtext">${t('zakat.fitrNote', lang)}</p>
   </section>`;
