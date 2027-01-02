@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.438",
+      "title": "The wipe says what it wipes, and the colouring says where it comes from",
+      "titleAr": "اللي بيمسح بقى يقول بيمسح إيه، والتجويد بقى يقول هو فين",
+      "date": "2027-01-02",
+      "en": "The reset screen now names what it will actually take, and it ends with a line saying it is done. The tajweed colouring now says where it comes from: it is the Dar Al-Maarifah convention, it is in the reading view only, and the printed page is one ink because its type carries no colour. And the Offline card's line about the size limit follows the control: with no limit it says the app makes room only when the device needs it, with a limit it says the oldest downloads go first.",
+      "ar": "شاشة المسح بقت تسمّي اللي هيتشال فعلًا. والتجويد بقى بيقول إن التلوين في وضع القراءة بس، وإن الصفحة المطبوعة حبر واحد لأن خطّها مش ملوّن، وإن التلوين على اصطلاح دار المعرفة، وإن التقاء قاعدتين على حرف بيتحسم على وجه واحد. وسطر التحميل بقى يتبع الإعداد: من غير حد بيقول إن التطبيق بيفضّي مكان لما الجهاز يحتاج، ومع حد بيقول إن الأقدم بيتشال الأول، وجملة تسجيلات الأذان موجودة في الحالتين لأنها صح في الحالتين."
+    },
+    {
       "version": "5.17.437",
       "title": "The Kids route opens Kids mode by itself",
       "titleAr": "مسار الأطفال بقى بيفتح وضع الأطفال لوحده",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "In landscape, the verse number was not the thing that opened: the tap landed on the word beneath it, so the verse's actions - save, listen, copy, share - had no way in. The number now opens the verse, and a word still opens the word.",
       "ar": "في الوضع الأفقي، رقم الآية يفتح إجراءات الآية، والكلمة تفتح الكلمة."
-    },
-    {
-      "version": "5.17.433",
-      "title": "Your downloads are not deleted without telling you",
-      "titleAr": "تنزيلاتك لا تُحذف من غير أن تعلم",
-      "date": "2027-01-02",
-      "en": "The app had a 200 MB limit of its own, and past it deleted your oldest downloads in silence. That limit is gone: downloads stay, the app makes room only when the device is genuinely short, and it tells you when it does.",
-      "ar": "كان للتطبيق حدّ ٢٠٠ ميجابايت من عنده، وإذا تجاوزته كان يحذف أقدم التنزيلات في صمت. أُزيل الحدّ: التنزيلات تبقى، والتطبيق يفرّغ مكانًا فقط حين يحتاج الجهاز فعلًا، ويخبرك حين يفعل."
     }
   ]
 }

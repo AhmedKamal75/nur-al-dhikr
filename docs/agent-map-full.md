@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 534
+- js modules: 322 — data files: 34 — tests: 536
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -675,7 +675,7 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 - exports: `clickHandlers` (object), `changeHandlers` (const), `inputHandlers` (const)
 - emits: `home-panel-toggle`, `quick-tile-toggle`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-mushaf-pref`, `toggle-reminder`, `toggle-setting`
 - handles: `add-preset`, `add-reminder`, `backup-link-file`, `confirm-reset-all`, `delete-reminder`, `delete-reminder-confirmed`, `export-backup`, `export-plan`, `home-panel-move`, `import-backup`, `import-backup-confirmed`, `import-plan`, `import-plan-confirmed`, `kids-exit`, `kids-gate-answer`, `profile-create`, `profile-delete`, `profile-delete-confirmed`, `profile-switch`, `quick-tile-move`, `reset-all-data`, `reset-all-future-step-two`, `restore-auto-backup`, `retry-load`, `set-setting`, `stale-discard-confirmed`, `toggle-adhkar-evening-reminder`, `toggle-adhkar-morning-reminder`, `toggle-dailyverse-reminder`, `toggle-jumuah-reminder`, `toggle-zakatfitr-reminder`, `verify-backup`, `home-panel-toggle` (change/input), `quick-tile-toggle` (change/input), `toggle-elder-mode` (change/input), `toggle-kids-mode` (change/input), `toggle-mushaf-pref` (change/input), `toggle-reminder` (change/input), `toggle-setting` (change/input)
-- i18n: `audio.voiceModeAyah`, `backup.autoUnreadable`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.dataBackupNever`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm` (+8 more)
+- i18n: `audio.voiceModeAyah`, `backup.autoUnreadable`, `backup.importConfirm`, `backup.importDone`, `kids.exitDone`, `kids.gateWrong`, `plan.exported`, `plan.importDone`, `preset.added`, `preset.dailyVerseBody`, `preset.dailyVerseLabel`, `preset.exists`, `preset.jumuahBody`, `preset.jumuahTitle`, `reminder.deleteConfirm`, `settings.backupExported`, `settings.backupFileSaved`, `settings.dataBackupNever`, `settings.profileDeleteActive`, `settings.profileDeleteConfirm` (+9 more)
 - routes: `VIEWS.HOME`, `VIEWS.KIDS`
 
 ### `js/app/handlers/tasbih.js`
@@ -3259,7 +3259,7 @@ job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text
 - exports: `rowAction` (function), `renderOffline` (function)
 - emits: `audio-cache-limit-toggle`, `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-remove-fonts`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.cacheLimitNone`, `offline.cacheLimitToggle`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff` (+22 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitNone`, `offline.cacheLimitToggle`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.essentialsOn` (+21 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3419,7 +3419,7 @@ job: / A declared preference is not a claim of completed convention verification
 - exports: `tajweedConventionHTML` (function)
 - emits: `tajweed-set-convention`
 - handles: —
-- i18n: `card.details`, `tajweed.convention`, `tajweed.conventionCaveat`, `tajweed.conventionDam`, `tajweed.conventionLpmq`, `tajweed.conventionPending`, `tajweed.conventionSources`, `tajweed.recitationProfile`, `tajweed.teacherClause`
+- i18n: `card.details`, `tajweed.convention`, `tajweed.conventionCaveat`, `tajweed.conventionDam`, `tajweed.conventionLpmq`, `tajweed.conventionPending`, `tajweed.conventionSingle`, `tajweed.conventionSources`, `tajweed.recitationProfile`, `tajweed.teacherClause`
 - routes: —
 
 ### `js/views/tajweedCourseView.js`
@@ -9954,6 +9954,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/offline-gzip.test.js` — compressed downloads (v5.3.0): transparent .json.gz fetching with plain fallback, the storage-mode toggle, and the packaging script. (pins: `../js/app/handlers/offline.js`, `../js/app/net.js`, `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
 - `tests/offline-hadith-epoch.test.js` — v5.17.285. C75 gave the group probe an epoch guard so a check that started before a cache clear could not land afterwards and restore the pre-clear answer. The (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-library.test.js` — one-tap offline downloads: inventory shape, progress-slice discipline, sanitizer boundary, and view rendering. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`, `./helpers/seedMode.mjs`)
+- `tests/offline-limit-hint.test.js` — (2027-01-02) The Offline card said "Oldest downloads are removed first when full" directly under a control that reads "No limit", and 5.17.433 removed the cap that did (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/offline-limit-warning.test.js` — (no header comment) (pins: `../js/app/handlers/offline.js`)
 - `tests/offline-persistence-131.test.js` — (no header comment) (pins: —)
 - `tests/offline-probe.test.js` — (CR-99) the cache counter behind the Offline rows. The counter is the only thing standing between the reader and a row that says "Downloaded" about files that are gone, so it is tested directly: (pins: `../js/app/offlineProbe.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
@@ -10063,6 +10064,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/rendered-language-allowlist.test.js` — (no header comment) (pins: —)
 - `tests/rendered-text-integrity.test.js` — nothing renders as source code (v5.17.22) A hostile review found two things reaching the screen as literal markup: (pins: —)
 - `tests/repo-root.test.js` — the root of the repository is a surface no other gate can see. Twice now a blanket git add -A during a rebase has swept a scratch file (pins: —)
+- `tests/reset-strings.test.js` — (2027-01-02) The reset flow used to say "Reset All Data" and then a confirmation that named three things - favorites, statistics, settings - while the reset erases every (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`)
 - `tests/review-gate.test.js` — (v5.17.372) a release is read before it ships. Three releases in a row went to main before Main had relayed the reviewer's verdict on the head being pushed: 5.17.368, 5.17.370 and 5.17.371, the last (pins: —)
 - `tests/review-v3.21-fixes.test.js` — adversarial pass over v3.17–v3.20 (the 4-feature hostile review). Every test here pins a real finding: stored XSS via the quran bookmark, a mirror-drift the marker-grep test (pins: `../js/core/i18n.js`, `../js/core/state.js`, `../js/domain/fasting.js`, `../js/services/alertTriggers.js`, `../js/services/notifications.js`, `../js/views/home.js`)
 - `tests/review-v3.3-fixes.test.js` — Regression tests for the v3.3.0 adversarial-review fixes (see REVIEW-v3.3.0.md): settings sanitization, zakat symbol escaping, router malformed-hash resilience, and the service-worker precache (pins: `../js/core/config.js`, `../js/core/router.js`, `../js/core/state/initial.js`, `../js/domain/zakat.js`, `../js/views/settings.js`)

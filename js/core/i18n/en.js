@@ -1469,7 +1469,8 @@ export const en = {
   'mushaf.wordStudy': 'Tap a word for grammar & meaning',
   'mushaf.wordUnderline': 'Underline tappable words',
   'mushaf.tajweed': 'Tajweed color-coding',
-  'mushaf.tajweedPlainInk': 'The printed page is shown in one ink, because its type carries no tajweed colours.',
+  'mushaf.tajweedPlainInk':
+    'The printed page is shown in one ink, because its type carries no tajweed colours.',
   'mushaf.tajweedUnderlines': 'Show tajweed underlines',
   'mushaf.tajweedLegend': 'Tajweed Legend',
   'mushaf.tajweedUncolored': 'Deliberately uncolored',
@@ -1847,7 +1848,7 @@ export const en = {
     'Erase the notes that were saved by the newer version? This cannot be undone.',
   'settings.resetFutureErase': 'Erase them permanently',
   'settings.resetConfirm':
-    'Everything saved on this device will be erased: settings, favourites, notes, bookmarks, memorisation and reading records, counters, and anything you added. No other copy exists to come back to afterwards.',
+    'Everything saved on this device will be erased: settings, favourites, notes, bookmarks, memorisation and reading records, counters, anything you added, your khatma plan and its history, and the recitations you downloaded to listen offline. No other copy exists on this device to come back to afterwards.',
   'settings.resetDone': 'Everything is erased, and the app is back to how it was the first time.',
   'settings.themeMode.light': 'Light',
   'settings.themeMode.dark': 'Dark',

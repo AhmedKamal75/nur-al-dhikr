@@ -59,9 +59,7 @@ export function buildMushafSheet(state) {
         <input type="checkbox" data-action="toggle-mushaf-pref" data-key="${key}" ${prefs[key] ? 'checked' : ''} />
         <span class="switch__track"></span>
       </span>
-    </label>${
-      hintKey ? `<p class="mushaf-sheet__note">${t(hintKey, lang)}</p>` : ''
-    }`;
+    </label>${hintKey ? `<p class="mushaf-sheet__note">${t(hintKey, lang)}</p>` : ''}`;
 
   return `
   <div class="mushaf-sheet">

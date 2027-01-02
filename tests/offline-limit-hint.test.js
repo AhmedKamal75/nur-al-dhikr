@@ -28,7 +28,11 @@ test('the no-limit state does not promise a deletion the app no longer does', ()
     /oldest downloads are removed/i,
     'with no limit nothing is deleted, so the sentence must not say otherwise'
   );
-  assert.doesNotMatch(ar['offline.cacheLimitHintNone'], /تُحذف التحميلات الأقدم/, 'AR says the same');
+  assert.doesNotMatch(
+    ar['offline.cacheLimitHintNone'],
+    /تُحذف التحميلات الأقدم/,
+    'AR says the same'
+  );
 });
 
 test('the adhan clause is identical in both states', () => {
