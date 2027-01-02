@@ -36,10 +36,15 @@ async function holdToExit(page) {
     el.scrollIntoView({ block: 'center' });
     const r = el.getBoundingClientRect();
     const at = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-    return { x: r.x + r.width / 2, y: r.y + r.height / 2, hitIsButton: at === el || el.contains(at) };
+    return {
+      x: r.x + r.width / 2,
+      y: r.y + r.height / 2,
+      hitIsButton: at === el || el.contains(at),
+    };
   });
   if (!box) return { pressed: false, reason: 'no exit control' };
-  if (!box.hitIsButton) return { pressed: false, reason: 'the centre of the control is not the control' };
+  if (!box.hitIsButton)
+    return { pressed: false, reason: 'the centre of the control is not the control' };
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
