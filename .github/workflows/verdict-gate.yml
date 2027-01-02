@@ -1,0 +1,43 @@
+name: verdict gate
+
+# (2027-01-02, Main) THE GATE DECIDES, AND NOTHING CANCEL IT.
+#
+# The gate used to ride inside check.yml, whose concurrency group cancels a main
+# run as soon as the next push arrives. On a night with four pushes to main the
+# run carrying the gate was cancelled every time, so the check existed, triggered
+# and decided nothing. A long test suite may reasonably be superseded; a check
+# that reads git history and takes seconds may not.
+#
+# So it is its own workflow: its own concurrency group, cancel-in-progress false,
+# and it runs on every push to main. It needs no npm install - the script imports
+# only node builtins and its own sibling module - which is what makes "seconds,
+# not forty minutes" true rather than aspirational.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: verdict-gate-${{ github.ref }}
+  # NEVER cancelled: a superseded verdict check is the hole this file closes.
+  cancel-in-progress: false
+
+jobs:
+  verdict-gate:
+    name: the release note cites the verdict given on the head that shipped
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The gate walks history and reads rows out of git objects, so the
+          # checkout has to carry it.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # A non-zero exit here fails the job: the script exits 1 on every refusal
+      # and prints the sentence that says why, so a red run is readable.
+      - name: the release note cites its verdict and is the release at this head
+        run: node scripts/verdict-gate.mjs --ref "${{ github.sha }}"
