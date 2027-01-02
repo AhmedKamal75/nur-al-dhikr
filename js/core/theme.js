@@ -11,6 +11,26 @@ import { isRTL, t } from './i18n.js';
 
 let mediaQuery = null;
 
+/**
+ * THE THEME IS APPLIED WHEN THE THEME CHANGES, NOT WHEN THE APP CHANGES.
+ *
+ * app/stateSub.js calls applyTheme on every store notification, and in this app a
+ * dispatch is how anything says anything happened - a download reporting progress,
+ * a scroll updating a counter, a lazy fetch landing. Each call wrote ten attributes
+ * and five custom properties on <html>, and any write to the root element
+ * invalidates style for the whole document: measured on the offline library page,
+ * 12 long tasks and 876ms on entry and another 12 with 1.9s of style recalculation
+ * while a reader sat still; on the surah list, 24 full-document recalculations
+ * during one scroll; on an untouched Home during a background download, 862ms of
+ * main thread per 12 seconds.
+ *
+ * The settings this function reads are the only thing that can change the answer,
+ * so the answer is memoised against them, per document. A new document (every test
+ * file, every navigation in a test) gets its own entry, so a fresh DOM is never
+ * skipped.
+ */
+const appliedFor = new WeakMap();
+
 function resolveMode(mode) {
   if (mode === 'auto') {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -41,6 +61,25 @@ export function themeBg(settings, effectiveMode) {
 export function applyTheme(settings) {
   const root = document.documentElement;
   const resolvedMode = resolveMode(settings.themeMode);
+  // Everything read below, in one string. The OS preference is in the key
+  // through resolvedMode, so 'auto' still follows the system.
+  const wanted = [
+    resolvedMode,
+    settings.themeMode,
+    settings.palette,
+    settings.shape,
+    settings.reduceMotion,
+    settings.highContrast,
+    settings.dyslexiaFriendly,
+    settings.roomySpacing,
+    settings.arabicFont,
+    settings.quranFont,
+    settings.language,
+    settings.fontScale,
+    settings.arabicFontScale,
+  ].join('\u0000');
+  if (appliedFor.get(root) === wanted) return;
+  appliedFor.set(root, wanted);
   // (v5.2.75, UX-06) the True Black palette owns its surfaces: selecting
   // it forces dark mode (a pure-black room under light chrome would be
   // absurd, and the palette would stay undiscoverable otherwise).

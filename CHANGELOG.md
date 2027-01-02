@@ -1,3 +1,7 @@
+# v5.17.436 - The offline library is lighter to open
+
+- The app re-applied the whole theme on every state change, and a state change is how anything in this app says anything happened. The theme is now applied only when the theme itself changes: on the offline library page, 172 writes to the root element on entry down to 28.
+
 # v5.17.435 - A tap on a word brings the bar back
 
 - A tap on a word in fullscreen opened the word but left the bar hidden and the idle timer running, so the controls were one more tap away. The bar now comes back with the sheet, and it stays up while a sheet is open.

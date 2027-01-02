@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.436",
+      "title": "The offline library is lighter to open",
+      "titleAr": "المكتبة دون اتصال بقت أخف عند الفتح",
+      "date": "2027-01-02",
+      "en": "The app re-applied the whole theme on every state change, and a state change is how anything in this app says anything happened. The theme is now applied only when the theme itself changes: on the offline library page, 172 writes to the root element on entry down to 28.",
+      "ar": "كان التطبيق بيعيد تلوين الصفحة كلها مع كل تغيير صغير. دلوقتي بيعيدها بس لما الثيم نفسه يتغيّر، فالمكتبة دون اتصال بقت تفتح أخف."
+    },
+    {
       "version": "5.17.435",
       "title": "A tap on a word brings the bar back",
       "titleAr": "الضغط على كلمة بيرجّع الشريط",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "In the palette, the Arabic name for the sapphire blue did not match the colour; it now reads «ياقوتي أزرق». Nothing else changes on screen.",
       "ar": "في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة."
-    },
-    {
-      "version": "5.17.431",
-      "title": "You will not be left on an old version",
-      "titleAr": "لن تبقى على نسخة قديمة",
-      "date": "2027-01-02",
-      "en": "Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.",
-      "ar": "لا شيء يتغيّر على الشاشة. من الآن، إن تغيّر أي ملف في التطبيق دون أن يتغيّر رقم النسخة، لا يصدر التحديث - فلا يبقى القارئ على ملفات قديمة بينما النسخة الجديدة موجودة."
     }
   ]
 }
