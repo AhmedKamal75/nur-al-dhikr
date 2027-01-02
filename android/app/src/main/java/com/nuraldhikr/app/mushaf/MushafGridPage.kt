@@ -211,6 +211,10 @@ fun MushafGridPage(
     // measured: its em is 0.0394 of its text column. Passing it bypasses the
     // fit, so a still can show what the print's own proportion looks like.
     typeColumnRatio: Float? = null,
+    // The zoom the reader has pinched to, reported so it can be MEASURED rather than
+    // assumed: the question "does the page scale as one thing" is answered by the zoom
+    // moving while the type and the page width do not. Nothing in the app reads this.
+    onZoomChange: ((Float) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val page = remember(pageNumber) { MushafData.load(context, pageNumber) }
@@ -268,6 +272,7 @@ fun MushafGridPage(
     // be tested without a screen.
     val transform = rememberTransformableState { zoomChange, panChange, _ ->
         zoom = (zoom * zoomChange).coerceIn(1f, 5f)
+        onZoomChange?.invoke(zoom)
         pan = if (panChange == Offset.Zero) {
             // A zoom with no drag: the bounds moved, so the old offset has to be re-checked
             // against the new ones or the page keeps an offset that is illegal at this size.
