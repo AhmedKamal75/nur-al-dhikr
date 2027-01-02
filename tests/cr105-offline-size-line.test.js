@@ -30,10 +30,19 @@ const complete = (n) => {
   return probe;
 };
 
+// (2 Jan 2027, Main) This asserted the wording "can be downloaded" and went red
+// when the sentence was rewritten to state the total once. It asserts what its
+// name says now: the line states the catalog's total, and it does not claim that
+// total is on the device. No sentence is pinned.
 test('the line says what the size is, not that it is on the device', () => {
   const line = summary({});
-  assert.match(line, /can be downloaded/);
+  const totalMB = OFFLINE_GROUPS.reduce((n, g) => n + (Number(g.sizeMB) || 0), 0);
+  assert.ok(
+    line.includes(String(totalMB)),
+    `the line states the catalog total (${totalMB} MB): ${line}`
+  );
   assert.doesNotMatch(line, /available for on-device content/);
+  assert.doesNotMatch(line, /\bon this device\b/i, 'the total is not described as stored');
 });
 
 test('with no probe there is no count, and no zero standing in for one', () => {

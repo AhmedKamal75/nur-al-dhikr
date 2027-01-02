@@ -10,6 +10,7 @@
  */
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { OFFLINE_GROUPS } from '../js/domain/offline.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -306,7 +307,14 @@ test('the essentials sentence carries the same figure the rows carry', () => {
     ...base,
     settings: { ...base.settings, language: 'en', offline: {} },
   });
-  const sum = formatBytes((3 + 5) * 1024 * 1024, 'en');
+  // (2 Jan 2027, Main) Read the rows; do not add their numbers here by hand. A
+  // test that copies the table is a second table, and it reds at the next
+  // re-measure instead of following it.
+  const essentialsMB = OFFLINE_GROUPS.filter((g) => g.id === 'quran' || g.id === 'mushaf').reduce(
+    (n, g) => n + (Number(g.sizeMB) || 0),
+    0
+  );
+  const sum = formatBytes(essentialsMB * 1024 * 1024, 'en');
   assert.ok(
     en.includes(`(about ${sum})`),
     `the sentence states the rows' own sum (${sum}), not a number typed into the string`
