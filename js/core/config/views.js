@@ -795,9 +795,11 @@ export const DEFAULT_SETTINGS = Object.freeze({
     // (v5.15.0, V5) verse-session base loudness. The sleep fade multiplies
     // on top (fade owns the curve); the slider yields while sleep is armed.
     verseVolume: 1,
-    // (v5.14.0) audio IDB budget in MiB (50–500, default 200) — surfaces
-    // as a slider in the Offline library next to the usage meter.
-    audioCacheMB: 200,
+    // (v5.17.4xx) audio IDB budget in MiB (50–500) — null means NO LIMIT.
+    // It defaulted to 200 here as well as in the store, so the switch would
+    // have opened ON at a number the reader never chose: the same fault one
+    // layer up from the one this batch fixes.
+    audioCacheMB: null,
   },
   // User-added reciters: [{ id, nameEn, nameAr, rewaya, server }]. Lets a
   // person wire in ANY server following the 001.mp3..114.mp3 pattern.

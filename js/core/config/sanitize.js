@@ -285,7 +285,11 @@ function sanitizeAudio(raw) {
     verseVoiceNoticeSeen:
       p.verseVoiceNoticeSeen == null ? null : asShortStr(p.verseVoiceNoticeSeen, null, 200),
     // (v5.14.0) audio IDB budget MiB — hostile numbers clamp, never 0/NaN.
-    audioCacheMB: Math.round(asNumber(p.audioCacheMB, d.audioCacheMB ?? 200, 50, 500)),
+    // (v5.17.4xx) absent stays absent: no limit is a state, not 200 MiB.
+    audioCacheMB:
+      p.audioCacheMB == null || p.audioCacheMB === ''
+        ? null
+        : Math.round(asNumber(p.audioCacheMB, d.audioCacheMB ?? 200, 50, 500)),
   };
 }
 
