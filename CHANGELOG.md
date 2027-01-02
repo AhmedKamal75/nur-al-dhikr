@@ -1,3 +1,7 @@
+# v5.17.438 - The wipe says what it wipes, and the colouring says where it comes from
+
+- The reset screen names what it will actually take, and ends by saying it is done. The tajweed colouring says where it comes from: the Dar Al-Maarifah convention, in the reading view only, with the printed page in one ink because its type carries no colour. The Offline card's line about the size limit follows the control: no limit says the app makes room only when the device needs it, a limit says the oldest downloads go first.
+
 # v5.17.437 - The Kids route opens Kids mode by itself
 
 - Opening the Kids screen from anywhere now puts the app in Kids mode while you are on it, and leaving it puts the app back. A link or a Back press cannot leave the device in Kids mode.

@@ -52,14 +52,14 @@ export function buildMushafSheet(state) {
       ${icon(iconName, { size: 17 })}<span class="mushaf-sheet__label">${t(labelKey, lang)}</span>
     </a>`;
   };
-  const toggleRow = (key, labelKey, iconName) => `
+  const toggleRow = (key, labelKey, iconName, hintKey) => `
     <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
       ${icon(iconName, { size: 17 })}<span class="mushaf-sheet__label">${t(labelKey, lang)}</span>
       <span class="switch">
         <input type="checkbox" data-action="toggle-mushaf-pref" data-key="${key}" ${prefs[key] ? 'checked' : ''} />
         <span class="switch__track"></span>
       </span>
-    </label>`;
+    </label>${hintKey ? `<p class="mushaf-sheet__note">${t(hintKey, lang)}</p>` : ''}`;
 
   return `
   <div class="mushaf-sheet">
@@ -102,7 +102,7 @@ export function buildMushafSheet(state) {
           : ''
       }
       ${toggleRow('translationPanel', 'mushaf.translation', 'book')}
-      ${toggleRow('tajweedColoring', 'mushaf.tajweed', 'sparkle')}
+      ${toggleRow('tajweedColoring', 'mushaf.tajweed', 'sparkle', 'mushaf.tajweedPlainInk')}
       ${toggleRow('wordByWordStudy', 'mushaf.wordStudy', 'quran')}
     </div>
     <div class="mushaf-sheet__group">

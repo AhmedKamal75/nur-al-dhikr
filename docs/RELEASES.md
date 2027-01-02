@@ -25,6 +25,16 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.438 - The wipe says what it wipes, and the colouring says where it comes from
+
+Arabic title: اللي بيمسح بقى يقول بيمسح إيه، والتجويد بقى يقول هو فين
+
+- The reset screen now names what it will actually take, and it ends with a line saying it is done. The tajweed colouring now says where it comes from: it is the Dar Al-Maarifah convention, it is in the reading view only, and the printed page is one ink because its type carries no colour. And the Offline card's line about the size limit follows the control: with no limit it says the app makes room only when the device needs it, with a limit it says the oldest downloads go first.
+  Arabic: شاشة المسح بقت تسمّي اللي هيتشال فعلًا. والتجويد بقى بيقول إن التلوين في وضع القراءة بس، وإن الصفحة المطبوعة حبر واحد لأن خطّها مش ملوّن، وإن التلوين على اصطلاح دار المعرفة، وإن التقاء قاعدتين على حرف بيتحسم على وجه واحد. وسطر التحميل بقى يتبع الإعداد: من غير حد بيقول إن التطبيق بيفضّي مكان لما الجهاز يحتاج، ومع حد بيقول إن الأقدم بيتشال الأول، وجملة تسجيلات الأذان موجودة في الحالتين لأنها صح في الحالتين.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBBV7MNE5J7AGP07JFM39926
+
 ## v5.17.437 - The Kids route opens Kids mode by itself
 
 Arabic title: مسار الأطفال بقى بيفتح وضع الأطفال لوحده

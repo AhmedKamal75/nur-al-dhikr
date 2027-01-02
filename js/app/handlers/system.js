@@ -535,6 +535,11 @@ export const clickHandlers = {
     hideStaleBanner();
     closeModal();
     go(VIEWS.HOME);
+    // (2027-01-02) the wipe ends in a sentence rather than in a screen that
+    // looks the same as before: the reader just destroyed everything and is
+    // owed the confirmation that it happened and that the app is now as it was
+    // on the first run.
+    showToast(t('settings.resetDone', store.getState().settings.language));
   },
 };
 

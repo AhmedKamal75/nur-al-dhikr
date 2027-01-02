@@ -387,8 +387,16 @@ export const en = {
   'offline.cacheLimitToggle': 'Limit download size',
   'offline.cacheLimitNone': 'No limit',
 
-  'offline.cacheLimitHint':
-    'Oldest downloads are removed first when full. Your own adhan recordings are never removed.',
+  // (2027-01-02, Main) THE PANEL STOPPED TELLING THE TRUTH. The line used to say
+  // the oldest downloads are removed when full, and the 200 MB cap that did that
+  // is gone: on the default setting the app removes nothing. Two states now, and
+  // the adhan clause is identical in both on purpose - it is true in both, and
+  // keeping it in one place means the day the behaviour changes again only the
+  // first clause has to move.
+  'offline.cacheLimitHintNone':
+    'No limit: the app makes room only when the device genuinely needs it. Your own adhan recordings are never removed.',
+  'offline.cacheLimitHintSet':
+    'When the limit is reached, the oldest downloads are removed first. Your own adhan recordings are never removed.',
   'offline.storageModeTitle': 'Storage mode',
   'offline.storageModeBody':
     'Standard keeps full-size files (fast to open, about {normal}). Compressed stores zipped files (about {compressed}) and unzips on open — slower, kinder to storage and data. Applies to new downloads; switching clears downloaded text.',
@@ -1461,6 +1469,8 @@ export const en = {
   'mushaf.wordStudy': 'Tap a word for grammar & meaning',
   'mushaf.wordUnderline': 'Underline tappable words',
   'mushaf.tajweed': 'Tajweed color-coding',
+  'mushaf.tajweedPlainInk':
+    'The printed page is shown in one ink, because its type carries no tajweed colours.',
   'mushaf.tajweedUnderlines': 'Show tajweed underlines',
   'mushaf.tajweedLegend': 'Tajweed Legend',
   'mushaf.tajweedUncolored': 'Deliberately uncolored',
@@ -1831,14 +1841,15 @@ export const en = {
   'plan.importDone': 'Plan applied.',
   'plan.fileTooLarge': 'That plan file is too large to import safely (maximum 8 MB).',
   'plan.badFile': 'That file is not a shared plan.',
-  'settings.resetData': 'Reset All Data',
+  'settings.resetData': 'Erase everything',
   'settings.resetConfirmFuture':
     'The notes on this device were saved by a newer version of the app, and this version cannot read them. Resetting erases them permanently, and no copy is kept for you to recover.',
   'settings.resetConfirmFutureFinal':
     'Erase the notes that were saved by the newer version? This cannot be undone.',
   'settings.resetFutureErase': 'Erase them permanently',
   'settings.resetConfirm':
-    'This will permanently erase all favorites, statistics, and settings on this device. This cannot be undone. Continue?',
+    'Everything saved on this device will be erased: settings, favourites, notes, bookmarks, memorisation and reading records, counters, anything you added, your khatma plan and its history, and the recitations you downloaded to listen offline. No other copy exists on this device to come back to afterwards.',
+  'settings.resetDone': 'Everything is erased, and the app is back to how it was the first time.',
   'settings.themeMode.light': 'Light',
   'settings.themeMode.dark': 'Dark',
   'settings.themeMode.auto': 'Auto',
@@ -2865,6 +2876,8 @@ export const en = {
   'tajweed.convention': 'Teaching convention',
   'tajweed.conventionDam': "Dar Al-Ma'arifah",
   'tajweed.conventionLpmq': 'LPMQ (Indonesia)',
+  'tajweed.conventionSingle':
+    "The colouring follows one published convention, Dar Al-Maarifah's. Where two rules meet on one letter the app resolves it one way, and that is not a ruling between schools.",
   'tajweed.conventionPending':
     'Convention verification remains incomplete. LPMQ adds two rule-level-cited groups at corpus-located sites, not per-site visual verification. Dar Al-Maarifah remains observational only and adds no new rule colors. Other app colors remain unchanged.',
   'tajweed.conventionSources':
