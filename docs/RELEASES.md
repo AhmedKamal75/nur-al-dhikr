@@ -25,6 +25,17 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.428 - Citations checked against the page
+
+Arabic title: مراجع الأدعية اتظبطت على الصفحة
+
+- Every du'a card whose citation was checked now points at the number that actually carries its words. Eleven cards were corrected, one was a duplicate of a card the library already had and is gone, one cited a report that is not this du'a and now says so instead of citing it, and one carried a grade that belonged to a different report. If you saved a card and its reference looks different, it moved because the page said so - not because the card changed.
+  Arabic: كل بطاقة دعاء اتشاف مرجعها على الصفحة نفسها، مش على ملفاتنا. حداشر بطاقة اتصلح رقمها، وبطاقة كانت مكررة لبطاقة موجودة أصلاً واتشالت، وبطاقة كانت بتشاور على حديث مش بتاعها وبقت تقول كده بدل ما تسنده، وبطاقة كان معاها حكم لحديث تاني واتشال.
+  لو عندك بطاقة محفوظة ومرجعها اتغير، يبقى اتغير لأن الصفحة قالت كده، مش لأن الدعاء اتغير.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBAYTWGBBX2VMK2GMAQV4QE7
+
 ## v5.17.426 - Palette tiles and real sizes
 
 Arabic title: مربّعات الألوان والأحجام الحقيقية

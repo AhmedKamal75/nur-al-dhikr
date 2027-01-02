@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.428",
+      "title": "Citations checked against the page",
+      "titleAr": "مراجع الأدعية اتظبطت على الصفحة",
+      "date": "2027-01-02",
+      "en": "Every du'a card whose citation was checked now points at the number that actually carries its words. Eleven cards were corrected, one was a duplicate of a card the library already had and is gone, one cited a report that is not this du'a and now says so instead of citing it, and one carried a grade that belonged to a different report. If you saved a card and its reference looks different, it moved because the page said so - not because the card changed.",
+      "ar": "كل بطاقة دعاء اتشاف مرجعها على الصفحة نفسها، مش على ملفاتنا. حداشر بطاقة اتصلح رقمها، وبطاقة كانت مكررة لبطاقة موجودة أصلاً واتشالت، وبطاقة كانت بتشاور على حديث مش بتاعها وبقت تقول كده بدل ما تسنده، وبطاقة كان معاها حكم لحديث تاني واتشال."
+    },
+    {
       "version": "5.17.426",
       "title": "Palette tiles and real sizes",
       "titleAr": "مربّعات الألوان والأحجام الحقيقية",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "Lines in the guide and in the tasbih settings showed a literal N where a number belonged. Those are fixed, and the setting shows the interval you chose.",
       "ar": "جمل في دليل التطبيق وفي إعدادات التسبيح كانت تعرض حرف N مكان رقم. أُزيلت، والإعداد يعرض الفترة التي اخترتها بنفسه."
-    },
-    {
-      "version": "5.17.422",
-      "title": "The app name shows in full",
-      "titleAr": "اسم التطبيق يظهر كاملاً",
-      "date": "2027-01-01",
-      "en": "In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.",
-      "ar": "في الشريط العلوي، يظهر اسم «نور الذكر» كاملاً على أي عرض شاشة. على الشاشات الضيقة جداً يظهر الرمز وحده، ويبقى الاسم مقروءاً لقارئ الشاشة."
     }
   ]
 }
