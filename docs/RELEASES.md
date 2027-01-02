@@ -33,6 +33,8 @@ Arabic title: مسار الأطفال بقى بيفتح وضع الأطفال ل
   Arabic: لو فتحت شاشة الأطفال من أي مكان، التطبيق بيدخل وضع الأطفال أوتوماتيك. الحماية والشريط بقوا يتبعوه، مش كل باب لوحده لازم يفتكر.
   Date: 2027-01-02
 
+Reviewed before the merge: agentmsg-01MBBR8F0NCQZTF6TF9XVK2MMD
+
 ## v5.17.436 - The offline library is lighter to open
 
 Arabic title: المكتبة دون اتصال بقت أخف عند الفتح
