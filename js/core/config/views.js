@@ -440,22 +440,73 @@ export const GRADE_LABELS = Object.freeze({
 });
 
 export const PALETTES = Object.freeze([
-  { id: 'emerald', name: { en: 'Emerald', ar: 'زمردي' }, primary: '#0F766E', accent: '#10B981' },
-  { id: 'sapphire', name: { en: 'Sapphire', ar: 'ياقوتي' }, primary: '#1D4ED8', accent: '#60A5FA' },
+  {
+    id: 'emerald',
+    name: { en: 'Emerald', ar: 'زمردي' },
+    primary: '#0F766E',
+    accent: '#10B981',
+    primaryDark: '#55a77c',
+    accentDark: '#d5b65f',
+  },
+  {
+    id: 'sapphire',
+    name: { en: 'Sapphire', ar: 'ياقوتي' },
+    primary: '#1D4ED8',
+    accent: '#60A5FA',
+    primaryDark: '#78aef2',
+    accentDark: '#a9c9f6',
+  },
   {
     id: 'royal',
     name: { en: 'Royal Purple', ar: 'بنفسجي ملكي' },
     primary: '#6D28D9',
     accent: '#A78BFA',
+    primaryDark: '#c0a6ef',
+    accentDark: '#d7c6f5',
   },
   /* amber's primary is amber-800 (not -700): it is used as TEXT on
      surface-alt chips, and amber-700 measured 4.36:1 there — under AA.
      Same fix as ivory below; picked by scripts/css-contrast-audit.mjs. */
-  { id: 'amber', name: { en: 'Amber', ar: 'كهرماني' }, primary: '#92400E', accent: '#FBBF24' },
-  { id: 'slate', name: { en: 'Slate', ar: 'رمادي' }, primary: '#334155', accent: '#94A3B8' },
-  { id: 'rose', name: { en: 'Rose', ar: 'وردي' }, primary: '#BE123C', accent: '#FB7185' },
-  { id: 'forest', name: { en: 'Forest', ar: 'أخضر غابي' }, primary: '#14532D', accent: '#4ADE80' },
-  { id: 'ocean', name: { en: 'Ocean', ar: 'محيطي' }, primary: '#0369A1', accent: '#38BDF8' },
+  {
+    id: 'amber',
+    name: { en: 'Amber', ar: 'كهرماني' },
+    primary: '#92400E',
+    accent: '#FBBF24',
+    primaryDark: '#f0b85d',
+    accentDark: '#f4cf7b',
+  },
+  {
+    id: 'slate',
+    name: { en: 'Slate', ar: 'رمادي' },
+    primary: '#334155',
+    accent: '#94A3B8',
+    primaryDark: '#aab6c4',
+    accentDark: '#d0d8e1',
+  },
+  {
+    id: 'rose',
+    name: { en: 'Rose', ar: 'وردي' },
+    primary: '#BE123C',
+    accent: '#FB7185',
+    primaryDark: '#ee8cab',
+    accentDark: '#f2b1c4',
+  },
+  {
+    id: 'forest',
+    name: { en: 'Forest', ar: 'أخضر غابي' },
+    primary: '#14532D',
+    accent: '#4ADE80',
+    primaryDark: '#73c28e',
+    accentDark: '#a4d7b2',
+  },
+  {
+    id: 'ocean',
+    name: { en: 'Ocean', ar: 'محيطي' },
+    primary: '#0369A1',
+    accent: '#38BDF8',
+    primaryDark: '#70b5db',
+    accentDark: '#a6d2e9',
+  },
   // #111827 mixed 50% with white for the dark-theme primary-text token and
   // landed at 4.43:1 on --color-surface-alt (#202923) — a serious AA failure
   // the project forbids. #1a2338 keeps the same near-black navy identity and
@@ -465,11 +516,20 @@ export const PALETTES = Object.freeze([
     name: { en: 'Midnight', ar: 'ليلي' },
     primary: '#1a2338',
     accent: '#6B7280',
+    primaryDark: '#9eabbc',
+    accentDark: '#c3ccd7',
   },
   /* ivory's primary is stone-600 (not -500): it is used as TEXT on
      surface-alt chips, and stone-500 measured 4.17:1 there — under AA.
      Picked by scripts/css-contrast-audit.mjs. */
-  { id: 'ivory', name: { en: 'Ivory', ar: 'عاجي' }, primary: '#57534E', accent: '#A8A29E' },
+  {
+    id: 'ivory',
+    name: { en: 'Ivory', ar: 'عاجي' },
+    primary: '#57534E',
+    accent: '#A8A29E',
+    primaryDark: '#c1b9af',
+    accentDark: '#ddd3c8',
+  },
   /* (v5.2.75, UX-06) True Black room for OLED night reading: pure-black
      surfaces (see variables.css [data-palette='amoled']), forced to dark
      mode in applyTheme. The brand primary reuses emerald-700 so both AA
@@ -479,6 +539,8 @@ export const PALETTES = Object.freeze([
     name: { en: 'True Black', ar: 'أسود نقي' },
     primary: '#0F766E',
     accent: '#D4BD77',
+    primaryDark: '#55a77c',
+    accentDark: '#d5b65f',
   },
 ]);
 
