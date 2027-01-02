@@ -25,6 +25,14 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.439 - The month grid tells a day with no record from a day that has not come
+
+Arabic title: شبكة الشهر بقت تفرّق بين يوم ملوش سجل ويوم لسه مجاش
+
+- Before this, the grid drew the same shape for three different things: a day with no prayers recorded, a day not yet logged, and a day in the future. Each now says which it is, and the caption under the grid says what the record does.
+  Arabic: قبل كده كانت الشبكة بترسم نفس الشكل لتلات حالات مختلفة: يوم مفيش فيه صلوات مسجّلة، ويوم لسه ما اتسجلش، ويوم في المستقبل. دلوقتي كل واحد فيهم بيقول هو إيه، والتعليق تحت الشبكة بيقول السجل بيعمل إيه.
+  Date: 2027-01-02
+
 ## v5.17.435 - A tap on a word brings the bar back
 
 Arabic title: الضغط على كلمة بيرجّع الشريط

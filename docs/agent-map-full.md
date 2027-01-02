@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 533
+- js modules: 322 — data files: 34 — tests: 534
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -3299,7 +3299,7 @@ job: (v4.6.0) The Prayer page is FOCUSED: the next-prayer hero, the day's times,
 - exports: `PRAYER_ICONS` (object), `prayerPlaceName` (function), `alertStatusHTML` (function), `renderPrayer` (function), `sunnahPanelHTML` (function), `qadaPanelHTML` (function), `adhanPanelHTML` (function), `monthTimetableContext` (function), `buildMonthModal` (function), `calcPanelHTML` (function), `profilesPanelHTML` (function)
 - emits: `location-profile-apply`, `location-profile-save`, `plog-month-shift`, `plog-month-today`, `prayer-adhan-clear`, `prayer-adhan-import`, `prayer-enable-notifications`, `prayer-log-cycle`, `prayer-manual-location`, `prayer-month-ics`, `prayer-month-nav`, `prayer-month-print`, `prayer-request-location`, `prayer-set-alert-mode`, `prayer-test-sound`, `prayer-use-city`, `qada-add`, `qada-clear-prayer`, `qada-complete`, `sunnah-toggle`, `toggle-prayer-alert`, `toggle-prayer-quiet`, `toggle-prayer-quiet-cancel`
 - handles: —
-- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.monthCount`, `plog.mostMissed`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled`, `prayer.adhanClear`, `prayer.adhanCustomSet` (+83 more)
+- i18n: `calendar.today`, `checklist.today`, `common.am`, `common.pm`, `common.print`, `missingData.location-missing`, `nav.prayer`, `plog.bestStreak`, `plog.hint`, `plog.jamaahRate`, `plog.keyNotRecorded`, `plog.monthCount`, `plog.mostMissed`, `plog.notRecorded`, `plog.rate30`, `plog.streak`, `plog.title`, `prayer.`, `prayer.addToCalendar`, `prayer.adhanBundled` (+85 more)
 - routes: —
 
 ### `js/views/qibla.js`
@@ -9997,6 +9997,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/prayer-method-line.test.js` — merged-plan item 4: the active prayer method in plain text. The method lived only in the calc sheet and onboarding; the prayer hero (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/domain/prayer.js`, `../js/views/home.js`, `../js/views/prayer.js`)
 - `tests/prayer-methods-unchanged.test.js` — (v5.17.322, C98) the other six methods did not move. C98 replaced the Moonsighting Committee's 18/18 approximation with the rule (pins: `../js/domain/prayer.js`)
 - `tests/prayer-methods.test.js` — pins the three prayer-times controls that capability-parity work identified, by EXECUTION: 1. Calculation method (7 published conventions, angles sourced from (pins: `../js/core/config/sanitize.js`, `../js/core/i18n.js`, `../js/domain/prayer.js`)
+- `tests/prayer-month-states.test.js` — (no header comment) (pins: `../js/domain/prayerLog.js`)
 - `tests/prayer-moonsighting.test.js` — (v5.17.322, C98) the Moonsighting Committee method, asserted against the method's own authority. Every expected value below was read from moonsighting.com/praytable.php, the (pins: `../js/domain/prayer.js`)
 - `tests/prayer-umm-al-qura-external.test.js` — (v5.17.320, C97a) the one prayer expectation in this repository that comes from outside it. Every other prayer test either computes an interval with the app and asserts (pins: `../js/domain/prayer.js`)
 - `tests/prayer.test.js` — the prayer-time engine's first direct test file (v4.3). The engine had ZERO tests through v4.2 despite being the app's daily-critical computation, which is exactly how the wrapped-midnight (pins: `../js/domain/adhkarTiming.js`, `../js/domain/prayer.js`, `../js/domain/ramadan.js`)

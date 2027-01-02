@@ -1,3 +1,7 @@
+# v5.17.439 - The month grid tells a day with no record from a day that has not come
+
+- The grid drew the same shape for three different things: a day with no prayers recorded, a day not yet logged, and a day in the future. Each now says which it is, and the caption under the grid says what the record does.
+
 # v5.17.435 - A tap on a word brings the bar back
 
 - A tap on a word in fullscreen opened the word but left the bar hidden and the idle timer running, so the controls were one more tap away. The bar now comes back with the sheet, and it stays up while a sheet is open.

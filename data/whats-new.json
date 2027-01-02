@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.439",
+      "title": "The month grid tells a day with no record from a day that has not come",
+      "titleAr": "شبكة الشهر بقت تفرّق بين يوم ملوش سجل ويوم لسه مجاش",
+      "date": "2027-01-02",
+      "en": "Before this, the grid drew the same shape for three different things: a day with no prayers recorded, a day not yet logged, and a day in the future. Each now says which it is, and the caption under the grid says what the record does.",
+      "ar": "قبل كده كانت الشبكة بترسم نفس الشكل لتلات حالات مختلفة: يوم مفيش فيه صلوات مسجّلة، ويوم لسه ما اتسجلش، ويوم في المستقبل. دلوقتي كل واحد فيهم بيقول هو إيه، والتعليق تحت الشبكة بيقول السجل بيعمل إيه."
+    },
+    {
       "version": "5.17.435",
       "title": "A tap on a word brings the bar back",
       "titleAr": "الضغط على كلمة بيرجّع الشريط",
@@ -32,14 +40,6 @@
       "date": "2027-01-02",
       "en": "In the palette, the Arabic name for the sapphire blue did not match the colour; it now reads «ياقوتي أزرق». Nothing else changes on screen.",
       "ar": "في لوحة الألوان، كان اسم اللون الأزرق الياقوتي في العربية لا يطابق اللون؛ صار الآن «ياقوتي أزرق». لا شيء آخر يتغيّر على الشاشة."
-    },
-    {
-      "version": "5.17.431",
-      "title": "You will not be left on an old version",
-      "titleAr": "لن تبقى على نسخة قديمة",
-      "date": "2027-01-02",
-      "en": "Nothing changes on screen. From now on, if any file in the app changes without the version number changing, the update does not ship - so a reader is not left on old files while the new version exists.",
-      "ar": "لا شيء يتغيّر على الشاشة. من الآن، إن تغيّر أي ملف في التطبيق دون أن يتغيّر رقم النسخة، لا يصدر التحديث - فلا يبقى القارئ على ملفات قديمة بينما النسخة الجديدة موجودة."
     }
   ]
 }
