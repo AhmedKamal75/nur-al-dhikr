@@ -61,6 +61,15 @@ fun PrayerAlertsSection(modifier: Modifier = Modifier) {
     // whether this host can carry them.
     // THE LOCATION ASK COMES FROM THE SAME PLACE AS THE NOTIFICATION ASK, and the
     // sheet this section may be inside is closed before the request goes out.
+    //
+    // closeOurSurface IS NOT PASSED HERE, AND THAT IS ONLY CORRECT WHILE THIS SECTION IS
+    // INLINE. It defaults to a no-op, so nothing is closed - which is right today because
+    // the alerts section sits in the scrolling settings page and there is no surface of
+    // ours for the system dialog to hide behind. If this section ever moves into a sheet,
+    // a dialog or a bottom bar, the mechanism that stops his video's fault is already in
+    // LocationAsk and this call site will not use it: pass `closeOurSurface = { ... }`
+    // when that move happens, or the request will be raised while our own surface is
+    // still on screen and can be swallowed exactly as it was on the web.
     val locationPermission = rememberLocationAsk(onResult = { granted ->
         if (granted) {
             DeviceLocation.lastKnown(context)?.let { (lat, lon) ->
