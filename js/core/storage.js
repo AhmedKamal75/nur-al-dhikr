@@ -52,11 +52,33 @@ function readKey(key) {
  */
 let lastOwnSnapshot = null;
 
+/**
+ * (2027-01-02, Main) A WRITE TO THE MEMORY MAP IS NOT A SAVE.
+ *
+ * When localStorage is unavailable every write landed in `memoryFallback` and
+ * this returned success, so the store cleared its failure flag, never called
+ * onPersistError, and the reader was told nothing while everything they did was
+ * going to vanish when the app closed. The failure machinery works - a
+ * QuotaExceeded from setItem produces the toast correctly - and the Map is
+ * exactly what switched it off.
+ *
+ * So a write that only reached memory reports failure, with a reason of its own
+ * so a caller can tell "the disk refused" from "there is no disk".
+ */
+export const STORAGE_UNAVAILABLE = 'storage-unavailable';
+
 function writeKey(key, state) {
   try {
     const raw = JSON.stringify(state);
-    if (hasLocalStorage) localStorage.setItem(key, raw);
-    else memoryFallback.set(key, raw);
+    if (hasLocalStorage) {
+      localStorage.setItem(key, raw);
+    } else {
+      // Kept for this session so the app still behaves; reported as a failure
+      // because it is not a save.
+      memoryFallback.set(key, raw);
+      if (key === STORAGE_KEY) lastOwnSnapshot = raw;
+      return fail(new Error(STORAGE_UNAVAILABLE));
+    }
     if (key === STORAGE_KEY) lastOwnSnapshot = raw;
     return ok(true);
   } catch (err) {
@@ -138,9 +160,12 @@ export const FAULT_RESCUE_PREFIX = `${STORAGE_KEY}:future:`;
 
 function writeRawKey(key, raw) {
   try {
-    if (hasLocalStorage) localStorage.setItem(key, raw);
-    else memoryFallback.set(key, raw);
-    return ok(true);
+    if (hasLocalStorage) {
+      localStorage.setItem(key, raw);
+      return ok(true);
+    }
+    memoryFallback.set(key, raw);
+    return fail(new Error(STORAGE_UNAVAILABLE));
   } catch (err) {
     return fail(err);
   }

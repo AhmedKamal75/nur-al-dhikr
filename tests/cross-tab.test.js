@@ -13,6 +13,9 @@
  *   4. recovery — restoring adopts one copy, writes it to the shared
  *      snapshot and clears that copy; the banner copy exists in EN and AR.
  */
+// FIRST, before anything imports storage.js: these tests are about what happens
+// when a real disk is there, and storage.js decides that at import time.
+import './_localStorage-stub.js';
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
