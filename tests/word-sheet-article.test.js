@@ -46,6 +46,25 @@ describe('a word shown alone carries its article', () => {
     );
   });
 
+  test('a form VIII verb is not given an article it never had', () => {
+    // الْتَقَى / الْتَقَتَا / الْتَقَيْتُمْ: prothetic alif, RADICAL lam, so the
+    // romanization starts with "l-" and a prefix rule would manufacture an
+    // article. It is iltaqā, not al-taqā. The corpus flags them definite:false.
+    assert.equal(
+      isolatedTranslit({ text: 'الْتَقَى', translit: 'l-taqā', definite: false }),
+      'l-taqā'
+    );
+    assert.equal(
+      isolatedTranslit({ text: 'الْتَقَيْتُمْ', translit: 'l-taqaytum', definite: false }),
+      'l-taqaytum'
+    );
+    // ...and the one that IS definite still gets it.
+    assert.equal(
+      isolatedTranslit({ text: 'الْمَوْتِ', translit: 'l-mawti', definite: true }),
+      'al-mawti'
+    );
+  });
+
   test('an indefinite word gains nothing', () => {
     assert.equal(isolatedTranslit({ text: 'رَبِّ', translit: 'rabbi', definite: false }), 'rabbi');
     assert.equal(isolatedTranslit({ text: '', translit: '' }), '');

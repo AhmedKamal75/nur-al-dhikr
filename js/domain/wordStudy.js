@@ -208,12 +208,12 @@ export function ayahTranslit(words) {
 }
 
 /**
- * (v5.17.4xx) THE WORD ALONE, NOT THE WORD AFTER "rabbi".
+ * (v5.17.436) THE WORD ALONE, NOT THE WORD AFTER "rabbi".
  *
  * The bundled romanization is a CONNECTED-SPEECH transcription: the article is
  * written in full only where the word stands at the start of an ayah, and is
  * reduced to its consonant everywhere else, because that is how it sounds
- * joined to the word before it. Measured over the corpus: 8,719 definite words
+ * joined to the word before it. Measured over the corpus: 8,719 places in the text
  * carry the bare "l-" and not one of them is ayah-initial; 74 of the 133 that
  * carry "al-" are. So the data is right and "Bismi llāhi" is right.
  *
@@ -238,8 +238,24 @@ export function isolatedTranslit(word) {
   const tr = typeof word?.translit === 'string' ? word.translit.trim() : '';
   if (!tr) return '';
   const text = typeof word?.text === 'string' ? word.text : '';
+  /**
+   * (v5.17.436) THE RULE IS THE CORPUS'S FLAG, NOT THE SPELLING.
+   *
+   * A prefix rule over the romanization sweeps in five tokens that are not
+   * articles at all: الْتَقَى, الْتَقَتَا, الْتَقَيْتُمْ are form VIII verbs whose
+   * initial alif is prothetic and whose lam is RADICAL. The data writes them
+   * l-taqā, l-taqatā, l-taqaytum, so "starts with l-" is true of them and
+   * prepending an alif would invent an article out of a root letter and get
+   * the word wrong a second way - it is iltaqā, not al-taqā.
+   *
+   * The corpus already knows: six `l-` tokens carry definite: false, and they
+   * are those five verbs plus الْمَوْتِ, which IS definite and correctly becomes
+   * "al-mawti". So the flag decides, and the shape of the Arabic only has to
+   * agree with it.
+   */
   const articleWritten = /^[\u0671\u0627]\u0644/.test(text);
-  if (articleWritten && tr.startsWith('l-')) return `a${tr}`;
+  const flagged = word?.definite === true;
+  if (articleWritten && flagged && tr.startsWith('l-')) return `a${tr}`;
   return tr;
 }
 
