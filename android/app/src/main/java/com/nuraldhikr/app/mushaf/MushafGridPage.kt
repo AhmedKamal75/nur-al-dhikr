@@ -460,8 +460,16 @@ fun MushafGridPage(
             // the print rules its margins and the text block sits inside the
             // rule, so the fifteen lines lose nothing to it.
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val inset = 10.dp.toPx()
-                val stroke = 1.5.dp.toPx()
+                // THE WEB'S FRAME, MEASURED AND MATCHED, not approximated.
+                // At a 1600px window the web page draws a 1px gold rule at 4px from the
+                // page edge and a second 1px rule at 9px that measures rgb(201,176,128) -
+                // which is the same gold at 60% over the paper - plus a short corner tick
+                // where they meet. The two are shown on the same screen at the same size,
+                // so a reader switching between the site and the app sees one frame, not
+                // two. CSS px to dp one to one: the web is drawing the same physical
+                // pixels on the same device.
+                val inset = 4.dp.toPx()
+                val stroke = 1.dp.toPx()
                 drawRect(
                     color = gold,
                     topLeft = Offset(inset, inset),
@@ -471,21 +479,35 @@ fun MushafGridPage(
                     ),
                     style = Stroke(width = stroke),
                 )
-                val inner = inset + 4.dp.toPx()
+                val inner = inset + 5.dp.toPx()
                 drawRect(
-                    color = gold.copy(alpha = 0.45f),
+                    color = gold.copy(alpha = 0.60f),
                     topLeft = Offset(inner, inner),
                     size = androidx.compose.ui.geometry.Size(
                         size.width - inner * 2,
                         size.height - inner * 2,
                     ),
-                    style = Stroke(width = stroke * 0.6f),
+                    style = Stroke(width = stroke),
                 )
-                val arm = 22.dp.toPx()
-                val cornerStroke = stroke * 2f
+                // THE CORNER IS A BRACKET, NOT AN ARM. The web's `.mushaf-page__corner`
+                // is a 22px square with a 2px border, so at one CSS px to one dp the mark
+                // is a 22dp square outline of 2dp - not a line of some proportion of the
+                // page. Two earlier attempts got this wrong in the same way: a length in
+                // dp that was four times the mark, then a proportion applied to a frame
+                // that is drawn in fixed pixels. The frame does not scale with the page,
+                // so neither does its corner.
+                // TWO SIDES, NOT FOUR. The web's `.mushaf-page__corner` is a 22px box
+                // with a 2px border, and then each corner rule REMOVES the two inner
+                // sides - `--tl` is `border-block-end: none; border-inline-end: none`, and
+                // the other three do the same for their own inner sides. So the mark is an
+                // L: 22px long on each of two sides, 2px thick. Drawing a closed square
+                // put four small boxes in the margins where the web has four brackets -
+                // the declaration was read and the per-corner override was not.
+                val bracket = 22.dp.toPx()
+                val bracketStroke = 2.dp.toPx()
                 fun corner(x: Float, y: Float, dx: Float, dy: Float) {
-                    drawLine(gold, Offset(x, y), Offset(x + dx * arm, y), strokeWidth = cornerStroke)
-                    drawLine(gold, Offset(x, y), Offset(x, y + dy * arm), strokeWidth = cornerStroke)
+                    drawLine(gold, Offset(x, y), Offset(x + dx * bracket, y), strokeWidth = bracketStroke)
+                    drawLine(gold, Offset(x, y), Offset(x, y + dy * bracket), strokeWidth = bracketStroke)
                 }
                 corner(inset, inset, 1f, 1f)
                 corner(size.width - inset, inset, -1f, 1f)
