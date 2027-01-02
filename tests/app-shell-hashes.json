@@ -1,16 +1,16 @@
 {
-  "version": "5.17.433",
+  "version": "5.17.434",
   "files": {
     "index.html": "ce41b776776aaa875b51127e5413acf232e8287f19e36aaefdb69e6eccb48ccf",
     "offline.html": "d68f3af959b6c2ddcd3a2ac490207de02ee1daa1cfe2ee34519931a09889b266",
     "favicon.ico": "c22c052f94e0ff0c329258ef5e87d2a1ee347db8545c3004774839d0a7d296fd",
-    "manifest.json": "1ca7ac5401694f6358aa38bb74494009a9b8f1e12f51450744328e46327eab22",
+    "manifest.json": "a74afb05c5586561730c28bddf6aed74a76ef854350dfc5b7c2b8e643b079f03",
     "assets/css/variables.css": "9641f20d5eb74d8b118dc03e1650911ba06b1a193b4c8e316638071c7f5a96d0",
     "assets/css/base.css": "e7e5af46db23c2ed72fa5a9d7542dee9ca127b01ce828ddcc23dfc8063c58d5e",
     "assets/css/layout.css": "3544f36c80702583631aae029cc5ba8251ca8bd6645a0c85b0c5cad0976668bf",
     "assets/css/components.css": "389b4c134b2fcfe2e421b816046c0f072566e2adc97b75adce909ed8c97ec801",
     "assets/css/cards.css": "eac2f564e7b79d44a0afba7918edffc245d0423b96549a61f4a8ab3d6e095148",
-    "assets/css/quran.css": "b8e28a0f6465000b9418ef423f0781f5769784a5f70b4b202072d142aca6d4ec",
+    "assets/css/quran.css": "e08873e6b478d79fdef599a5560bf149a49ca29a12a9c141f2e57bdb0b0c8bdc",
     "assets/css/tajweed-course.css": "357219a9aba8c38657e92c446fb970fb71afa97fe8e304a26dbcf4fff98f7ca1",
     "assets/css/animations.css": "248895a7e5f93fe108af454b1bc068c340d19d430dae2136e3639e77a1c87aea",
     "assets/css/desktop.css": "eb200d865341ddb6287f2d4800796279b6ac792dbcf4f290d11cb8d0e281729f",
@@ -86,7 +86,7 @@
     "js/app/tafsirSearch.js": "d115fc908ebf75937098e00b0d1601eb735d93c7f1314abe83f9a06d5df435a7",
     "js/app/tickers.js": "32f494f7324e4bc5da779863cfd2ad7d0cb18d7307da76a2b128a65b8576137c",
     "js/app/triggers.js": "d18d001d51fd51cb29cfbe68f4be90973435ca24f7bf19aa8d53b840b8c5d62f",
-    "js/core/config.js": "1552d08ea14d4c1c780ec1628898ce4e1a418e2ecc5da4e02b864c84ecbc1930",
+    "js/core/config.js": "e3d05e53169562828e6b259c310a4b5753522a12f6891773b6be8a0f9a8855f8",
     "js/core/config/app.js": "7d6c581af31db7a6bcc8c1f05a6e544dea85c2c566699a8327f588a30c678261",
     "js/core/config/counts.js": "05c1e7db790917c61ed2a3f154d0787abd77b0c619ca5975ff9b317d1c5d39fc",
     "js/core/config/nav.js": "e90eb1f6df35cd159ef9e0caa0ae2796ea68a4a2dc47cf3e5a88c6167f0b3048",
@@ -360,6 +360,6 @@
     "data/quran-meta.json": "d8756619154035414d1e5f993aa4b490dbd7eadc04933cc25b742a35f7697ec3",
     "data/mushaf-meta.json": "a28d0bd3d5ad1cc7c3c5f29bd91810bbace766173fcbb72b805eed5eebf4812e",
     "data/mushaf/lines.json": "970563f98aec8f428f05e9dc77db7ce5abe85ab4b8026a4bf2b0ab12ee4c9896",
-    "sw.js": "1698dfa5e663e0077655f9fa86b78af4614fb2315ae20eeeccc24d12d7cc1bfa"
+    "sw.js": "c088203b922142ada25ba3ecd0d99a6bc8595fe98389cc4c12856ce959236b4d"
   }
 }
