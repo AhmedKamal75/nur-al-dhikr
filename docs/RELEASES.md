@@ -25,6 +25,14 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.435 - A tap on a word brings the bar back
+
+Arabic title: الضغط على كلمة بيرجّع الشريط
+
+- A tap on a word in fullscreen now brings the bar back as well as opening the word, so the chrome is up whenever a sheet is open.
+  Arabic: لما تدوس على كلمة في وضع الشاشة الكاملة، الشريط بيرجع مع فتح الكلمة. الشريط بقى ظاهر طول ما فيه نافذة مفتوحة.
+  Date: 2027-01-02
+
 ## v5.17.434 - The verse number opens the verse, in landscape too
 
 Arabic title: رقم الآية يفتح الآية، في الوضع الأفقي أيضًا

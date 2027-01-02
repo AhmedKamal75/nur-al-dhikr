@@ -119,7 +119,7 @@ job: the mobile "More" drawer: open/close with focus management and Tab containm
 job: (no header comment)
 
 - exports: `handlerMaps` (const), `mergedClickHandlers` (const), `changeRegistry` (const), `inputRegistry` (const), `matchRegistry` (re-export), `dispatchRegistry` (function), `openParentGate` (function), `bindInputDelegation` (function), `bindKeyDelegation` (function), `bindSubmitDelegation` (function), `bindClickDelegation` (function), `bindGlobalEvents` (function)
-- emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `mushaf-ayah-tap`, `practice-tap`, `word-tap`
+- emits: `kids-exit-hold`, `kids-gate-answer`, `modal-close`, `practice-tap`, `word-tap`
 - handles: `counter-tap` (events.js special), `kids-exit-hold` (events.js special), `modal-close-overlay` (events.js special)
 - i18n: `common.cancel`, `common.error`, `kids.exitHow`, `kids.gateHint`, `kids.gateTitle`
 - routes: `VIEWS.MUSHAF`, `VIEWS.QURAN`
@@ -3672,7 +3672,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `mood-selection-create`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `mood-selection-destination`: emitted by `js/views/mood.js`; handled in `js/app/handlers/items.js`
 - `move-to-collection`: emitted by `js/ui/menus.js`; handled in `js/app/handlers/items.js`
-- `mushaf-ayah-tap`: emitted by `js/app/events.js`, `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafTray.js`; handled in `js/app/handlers/quran.js`
+- `mushaf-ayah-tap`: emitted by `js/views/mushafAyahMarkup.js`, `js/views/mushafGlyphPage.js`, `js/views/mushafTray.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-copy-ayah`: emitted by `js/views/ayahStudy.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-find-page-result`: emitted by `js/views/mushafPageFind.js`; handled in `js/app/handlers/quran.js`
 - `mushaf-fit-page`: emitted by `js/views/mushafPlayer.js`; handled in `js/app/handlers/quran.js`
