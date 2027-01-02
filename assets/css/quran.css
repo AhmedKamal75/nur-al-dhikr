@@ -3873,6 +3873,18 @@ body.has-player .reader-immersive-echo {
 .mushaf-settings__font-sample {
   font-size: var(--fs-lg);
   flex: 1;
+  /* (2 Jan 2027) THE BOX IS THE TALLEST FACE'S LINE BOX, NOT A ROUND NUMBER. Measured at 390x844 with
+     the preview at 22px, the four faces' own LINE BOXES are 39, 54, 45 and 39px while the token gave
+     every one of them 34.1px, so Amiri Quran's line box overhung its own box by 9.9px at the top and
+     9.9px at the bottom. Its INK is 39px against that same 34.1px box, which is 2.45px a side - 2.45
+     and not rounded to 2.4, because that is the division as it comes out - and the two numbers are
+     not the same quantity: the line box is what the box has to hold, the ink is what a reader sees.
+     Scheherazade New's line box overhung by 5.4px, Hafs and Amiri by 2.45px, and the row's 56px
+     min-height was the only thing containing any of it.
+     2.6 is 57.2/22: 3.2px of headroom over the tallest line box (54) and 18.2px over the tallest ink
+     (39), so the box holds the preview with room for a webfont that falls back down the stack, rather
+     than borrowing the row. The type is untouched: a preview not at reading size is not a preview. */
+  line-height: 2.6;
 }
 .mushaf-settings__font-name {
   font-size: var(--fs-caption);
