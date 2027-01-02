@@ -145,6 +145,10 @@ test('D: a docs commit far above any release is not judged as a release', () => 
   // cannot carry the row that cites itself (the record is read at HEAD^), so the tip is always
   // named as unverdicted. What the rule decides is the SENTENCE - whether the gate tells its reader
   // a docs commit is a broken release - so that is what this case pins.
+  //
+  // (2027-01-02, the reviewer) THIS CASE PASSES ON THE UNFIXED GATE TOO: coverage exits before the
+  // problems block is reached in this state, so the sentence it forbids cannot be printed there. It
+  // guards a shape rather than demonstrating a fault, and it is not counted as a red for the fix.
   const { dir, git } = repo();
   // The tip is a verdicted docs commit that rewrites a line, and no commit in the chain moves the
   // version, so there is no release commit here at all. The `|| releaseTip` tail made the tip stand
@@ -236,5 +240,14 @@ test('F: with a docs-only second parent the stamp rules land on the release belo
     out,
     /loses or rewrites a line/,
     `the stamp rules went missing with the second parent:\n${out}`
+  );
+  // (2027-01-02, the reviewer ran this case on the unfixed gate) THE SENTENCE ALONE DOES NOT
+  // DISCRIMINATE. "loses or rewrites a line" is printed when the rules land on the second parent
+  // too, which is exactly what the unfixed gate does, so this case stayed green there. What has to
+  // be pinned is WHERE they landed: the release commit below the merge, named in the gate's output.
+  assert.match(
+    out,
+    new RegExp(`release commit ${rel.slice(0, 8)}`),
+    `the rules did not name the release below the merge (${rel.slice(0, 8)}):\n${out}`
   );
 });

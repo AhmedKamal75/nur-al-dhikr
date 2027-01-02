@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 525
+- js modules: 322 — data files: 34 — tests: 528
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -10156,6 +10156,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/v4.5-fixes.test.js` — regression suite for the v4.5 wave: - double-page spread math (right/left/next/prev) and its gating, - juz eighths ("Juz 18 · 3/8") from the real mushaf-meta index, (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/services/mushaf.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tafsirPanel.js`)
 - `tests/v4.5-flow.test.js` — the APP-FLOW.md invariant suite (v4.5). docs/APP-FLOW.md specifies the app as a DFA with eight navigation invariants (I1–I8). These tests pin the machine-checkable ones: (pins: `../js/core/config.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/ui/card.js`, `../js/views/focus.js`, `../js/views/mushafReader.js`, `../js/views/quran.js`, `../js/views/tasbih.js`)
 - `tests/validate-lexicon-parity.test.js` — validator/domain citation parity. Pins that scripts/validate-lexicon.mjs isValidCitation rejects everything js/domain/lexicalProvenance.js isValidCitation rejects: tracking/beacon (pins: `../js/domain/lexicalProvenance.js`)
+- `tests/verdict-exempt-message.test.js` — the exemption names the commit it exempts. (2027-01-02, the reviewer's follow-up on eaafd8e3) "the message at scripts/verdict-gate.mjs:1245-1247 names the wrong commit on the record landing". tipIsRe… (pins: —)
 - `tests/verdict-gate-blank-line.test.js` — a blank line is not a line a release can lose. 5.17.420 deleted one empty line between the 5.17.419 and 5.17.418 sections of docs/RELEASES.md and the release-shape check refused the release for it: "… (pins: —)
 - `tests/verdict-gate-buried-release.test.js` — the release commit under a row is still inspected. (2027-01-01, the reviewer's fixture, rebuilt) Every release-shape check in the gate is computed over ONE commit's own diff, and that commit was rel… (pins: —)
 - `tests/verdict-gate-generated-exemption.test.js` — - a declared generated output is not hand work. (2027-01-01, Main) The release commit regenerates docs/AGENT-MAP.md and the only change in it is the counted inventory, an edit in place of one line. T… (pins: `./helpers/git-fixture.mjs`)
@@ -10166,10 +10167,12 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/verdict-merge-notice.test.js` — the notice must be true of the merge it prints on. ownRecordOnly became true for every clean merge, so the record-only sentence was printed on a clean merge of a branch that adds js/probe-clean.js - … (pins: —)
 - `tests/verdict-merge-record-second-parent.test.js` — a merge's second parent is a release only if it moves the version. (2027-01-02, Main) The release-shape path sets inspected = releaseTip on a merge, and (pins: —)
 - `tests/verdict-merge.test.js` — the gate must read a merge commit as a landing, not as a release. (2026-12-31, the reviewer re-ran the exit code on main) Every release before 5.17.409 reached main by fast-forward, so the tip and th… (pins: —)
+- `tests/verdict-nonexistent-head.test.js` — a row whose head is not a commit here does not count. (2027-01-02, Main) A row's whole claim is "this commit was read". If the sha names nothing there is no commit that was read, and the record canno… (pins: —)
 - `tests/verdict-quote.test.js` — a verdict row must quote the message, not describe it. (2026-12-31, the reviewer refused 5.17.409 for this) docs/VERDICTS.md recorded a NO as "YES on that head, carried into 5.17.409", and scripts/ve… (pins: —)
 - `tests/verdict-record-multiple.test.js` — - a record commit records verdicts in the plural. (2027-01-01, Main) recordOnlyCommit read the FIRST Verdict trailer, so a commit carrying both the NO it was writing down and the YES that replaced it… (pins: —)
 - `tests/verdict-record-only-merge.test.js` — a merge may land a verdicted head when its own work is the record, and nothing else. The rule was "a merge may only land a verdicted release, not add to it", which deadlocked the (pins: `./helpers/git-fixture.mjs`)
 - `tests/verdict-record-only.test.js` — a commit that changes only the record is covered by the verdict it records. (2026-12-31, Main) The gate refused every ordinary commit that followed a release: the release commit stops being exempt th… (pins: —)
+- `tests/verdict-record-position.test.js` — a row counts only above ## Voided. (2027-01-02, Main) verdictRecords parsed the whole file, so a verdict row sitting under the ## Voided heading counted exactly like a row above it. The section i… (pins: —)
 - `tests/verdict-release-carries-work.test.js` — a release that carries work needs a verdict, not a refusal. (2027-01-01, Main) isReleaseCommit answers one question - may this commit SKIP review - and the whitelist that narrows it is right. What wa… (pins: —)
 - `tests/verdict-release-exemption.test.js` — the release exemption follows the COMMIT, not the tip. (2027-01-01, Main) A release commit's content does not change when a docs commit lands above it, so its exemption must not change either. It use… (pins: —)
 - `tests/verdicts-record.test.js` — the record parses, or it cannot be cited. A row's head is what verdict-gate resolves a citation against: it must be the full sha the verdict was given on. An eight-character abbreviation looks (pins: —)
