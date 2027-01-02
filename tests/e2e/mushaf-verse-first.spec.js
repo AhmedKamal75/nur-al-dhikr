@@ -105,14 +105,31 @@ test('MVF-02 @geometry the chrome comes back on a gesture, not on a tap', async 
     'a drag past the top brings the chrome back'
   ).toBe(false);
 
-  // And the handle, which is always there and is not a word.
+  // (2026-12-28, 5.17.387) THE HANDLE IS NOT DRAWN AT REST. body.mushaf-fs-idle
+  // gives it opacity:0 AND pointer-events:none (assets/css/quran.css:2220), because
+  // leaving it drawn put a grey pill on the printed page - so a click aimed at it
+  // from idle lands on the paper, which is what this test was hitting. The reader's
+  // way back from idle is a gesture, and a pointer MOVING over the page is one:
+  // 5.17.387 made a move a reveal again while keeping a pointerdown on a glyph a
+  // tap on that verse.
   await page.waitForFunction(() => document.body.classList.contains('mushaf-fs-idle'), null, {
     timeout: 15000,
   });
+  await page.mouse.move(195, 300);
+  await page.mouse.move(210, 340, { steps: 5 });
+  await page.waitForTimeout(400);
+  expect(
+    await page.evaluate(() => document.body.classList.contains('mushaf-fs-idle')),
+    'a pointer moving over the page brings the chrome back'
+  ).toBe(false);
+
+  // And the handle, once the chrome is up: it is a control a reader can aim at
+  // without aiming at a word, and tapping it must keep the chrome rather than let
+  // the three-second fade take it.
   await page.locator('[data-action="mushaf-reveal-chrome"]').first().click();
   await page.waitForTimeout(400);
   expect(
     await page.evaluate(() => document.body.classList.contains('mushaf-fs-idle')),
-    'the handle brings the chrome back'
+    'the handle keeps the chrome up'
   ).toBe(false);
 });

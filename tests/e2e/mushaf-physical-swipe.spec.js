@@ -9,6 +9,28 @@ test.setTimeout(60000);
 // be stable: it fails on rounding, not on a defect. Half a pixel is not
 // something a reader can see. Line counts stay exact, because a lost line is
 // exactly what these tests exist to catch.
+/**
+ * (2026-12-28) A PAINTED BOOK, NOT THE FIRST ONE. The DOM carries two books - the
+ * page the reader sees and an unpainted copy - so the bare locator is a strict-mode
+ * violation. .first() would get past that by betting on DOM order, and toBeVisible()
+ * on the wrong copy fails for a reason that has nothing to do with a swipe. What
+ * every presence check in this file means is "the reader's book is on the page", so
+ * that is what is asked: SOME book has a box. Same rule the deep-link spec's Basmala
+ * gates use.
+ */
+const expectPaintedBook = (page, timeout = 20000) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll('.mushaf-book')].some(
+            (b) => b.getBoundingClientRect().height > 0
+          )
+        ),
+      { timeout }
+    )
+    .toBe(true);
+
 const PX_SLACK = 1;
 const expectSameGeometry = (actual, expected, label) =>
   expect(Math.abs(actual - expected), label).toBeLessThanOrEqual(PX_SLACK);
@@ -101,7 +123,7 @@ for (const lang of ['en', 'ar']) {
       lang
     );
     await page.goto('#/mushaf?page=4');
-    await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+    await expectPaintedBook(page);
     await page.evaluate(async () => {
       const { ensureMushafNavigationPages } = await import('/js/app/lazyData.js');
       await ensureMushafNavigationPages(3);
@@ -169,12 +191,12 @@ for (const lang of ['en', 'ar']) {
     await mushafNext(page).click();
     await expect(page).toHaveURL(/page=4/);
     await page.goto('#/mushaf?page=1');
-    await expect(page.locator('.mushaf-book')).toBeVisible();
+    await expectPaintedBook(page, 5000);
     await drag(page, client, [270, 230, 180, 120]);
     await page.waitForTimeout(350);
     await expect(page).toHaveURL(/page=1/);
     await page.goto('#/mushaf?page=604');
-    await expect(page.locator('.mushaf-book')).toBeVisible();
+    await expectPaintedBook(page, 5000);
     await drag(page, client, [80, 120, 170, 220]);
     await page.waitForTimeout(350);
     await expect(page).toHaveURL(/page=604/);
@@ -187,7 +209,7 @@ for (const reduced of [true, false]) {
   }) => {
     await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
     await page.goto('#/mushaf?page=4');
-    await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+    await expectPaintedBook(page);
     await page.evaluate(async () => {
       const { ensureMushafNavigationPages } = await import('/js/app/lazyData.js');
       await ensureMushafNavigationPages(5);
@@ -215,7 +237,7 @@ for (const reduced of [true, false]) {
 
 test('vertical scroll, pinch and animation-off preserve navigation', async ({ page }) => {
   await page.goto('#/mushaf?page=4');
-  await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+  await expectPaintedBook(page);
   const client = await page.context().newCDPSession(page);
   await client.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
@@ -277,7 +299,7 @@ test('a missing adjacent page never substitutes another page during drag', async
     await route.abort();
   });
   await page.goto('#/mushaf?page=4');
-  await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+  await expectPaintedBook(page);
   const client = await page.context().newCDPSession(page);
   await drag(page, client, [80, 110, 150, 200]);
   await page.waitForTimeout(350);
@@ -289,8 +311,11 @@ test('fullscreen paper follows the finger and rapid second gestures cannot doubl
   page,
 }, testInfo) => {
   await page.goto('#/mushaf?page=4');
-  await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').click();
+  await expectPaintedBook(page);
+  // (2026-12-28) ARRIVING IS FULLSCREEN. This clicked the toggle to ENTER, but the
+  // mushaf opens in fullscreen now, so the click would have left it - and it could not
+  // be made at all: the chrome opens hidden (body.mushaf-fs-idle) and Playwright waits
+  // out its timeout on a control that is not visible. The route is the entry.
   await expect(page.locator('body')).toHaveClass(/is-mushaf-fullscreen/);
   await page.evaluate(async () => {
     const { ensureMushafNavigationPages } = await import('/js/app/lazyData.js');
@@ -327,7 +352,7 @@ for (const language of ['en', 'ar']) {
       language
     );
     await page.goto('#/mushaf?page=4');
-    await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+    await expectPaintedBook(page);
     await ensureMushafFullscreen(page);
     await expect(page.locator('body')).toHaveClass(/is-mushaf-fullscreen/);
     await page.evaluate(async () => {
@@ -445,9 +470,17 @@ for (const mode of ['windowed', 'manual', 'madinah']) {
       mode === 'madinah' ? 'madinah' : 'night'
     );
     await page.goto('#/mushaf?page=4');
-    await expect(page.locator('.mushaf-book')).toBeVisible({ timeout: 20000 });
+    await expectPaintedBook(page);
     if (mode === 'manual') {
-      await page.locator('[data-action="mushaf-toggle-fullscreen"]').click();
+      // (2026-12-28) THE TOGGLE HAS TO BE REVEALED BEFORE IT CAN BE CLICKED. The
+      // mushaf opens in fullscreen with the chrome hidden (body.mushaf-fs-idle:
+      // visibility:hidden on the control bar), so this click waited out its full
+      // timeout and this mode never measured anything at all - a red that had not
+      // run. A pointer moving over the page is the reader's route back.
+      // The mushaf already opens in fullscreen, so the mode needs no entry at all:
+      // the class is the entry. Clicking the toggle here LEFT fullscreen (measured:
+      // body became "is-mushaf-view mushaf-fs-idle reader-fs-idle"), which is why
+      // this branch used to sit out its timeout on a hidden control instead.
       await expect(page.locator('body')).toHaveClass(/is-mushaf-fullscreen/);
       await page.waitForTimeout(450);
     }

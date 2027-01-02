@@ -38,8 +38,30 @@ const EXPECTED_DEFECTS = [
  * about. The windowed contract below is unchanged and still worth asserting, so
  * the spec leaves fullscreen first instead of assuming it starts outside it.
  */
+/**
+ * (2026-12-28) THE CHROME OPENS HIDDEN, SO A CLICK ON IT NEEDS A GESTURE FIRST.
+ * body.mushaf-fs-idle gives the control bar and the exit button visibility:hidden
+ * (assets/css/quran.css), because the mushaf opens with nothing drawn over the
+ * page. Playwright checks visibility BEFORE it moves the mouse, so a click on a
+ * faded control never gets far enough to reveal it: the wait and the reveal
+ * deadlock and the test dies on its timeout instead of the assertion it was
+ * written for. A pointer MOVING over the page is the reader's own route back
+ * (app/fullscreen.js chromeActivity), and a move is not a tap, so it opens no
+ * verse.
+ */
+const revealChrome = async (page) => {
+  await page.mouse.move(180, 260);
+  await page.mouse.move(200, 320, { steps: 6 });
+  await expect
+    .poll(() => page.evaluate(() => !document.body.classList.contains('mushaf-fs-idle')), {
+      timeout: 10000,
+    })
+    .toBe(true);
+};
+
 const leaveFullscreen = async (page) => {
   if (await page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen'))) {
+    await revealChrome(page);
     await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
     await expect
       .poll(
@@ -50,22 +72,34 @@ const leaveFullscreen = async (page) => {
       )
       .toBe(false);
     // The sheet's max-width transitions on the way out of fullscreen, so the
-    // class flipping is not the layout settling: poll until the sheet fills its
-    // wrap again, or the first read lands mid-transition 5.25px short.
+    // class flipping is not the layout settling: wait until the width STOPS
+    // moving, or the first read lands mid-transition 5.25px short.
+    //
+    // (2026-12-28) It used to poll "the sheet fills its wrap", which is true of a
+    // single page and false of a spread: at 1280 the wrap is the two-page book
+    // (964.8) and each facing sheet is 470.4, a 494px gap that was read as "still
+    // settling" forever. Stability is the property that actually holds in both.
+    const sheetBox = () =>
+      page.evaluate(() => {
+        const r = document.querySelector('.mushaf-page')?.getBoundingClientRect();
+        return { w: Math.round(r?.width ?? 0), h: Math.round(r?.height ?? 0) };
+      });
     await expect
       .poll(
-        async () =>
-          page.evaluate(() => {
-            const sheet = document.querySelector('.mushaf-page');
-            const wrap = sheet && sheet.closest('.mushaf-page-wrap');
-            if (!sheet || !wrap) return 999;
-            return Math.abs(
-              sheet.getBoundingClientRect().width - wrap.getBoundingClientRect().width
-            );
-          }),
+        async () => {
+          const first = await sheetBox();
+          await page.waitForTimeout(150);
+          const second = await sheetBox();
+          return (
+            Math.abs(first.w - second.w) <= 1 &&
+            Math.abs(first.h - second.h) <= 1 &&
+            second.w > 0 &&
+            second.h > 0
+          );
+        },
         { timeout: 15000 }
       )
-      .toBeLessThanOrEqual(1);
+      .toBe(true);
   }
 };
 
@@ -158,8 +192,17 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
     };
     const widest = Math.max(...rows.map(inkWidth));
     const sheet = document.querySelector('.mushaf-page');
-    const juz = document.querySelector('.mushaf-page__juz-medallion');
-    const cartouche = document.querySelector('.mushaf-page__surah-cartouche');
+    // (2026-12-28, 5e0297c8) THE PAGE'S TOP FURNITURE MOVED. .mushaf-page__juz-medallion
+    // and .mushaf-page__surah-cartouche are no longer emitted at all - the juz label
+    // now rides the windowed topbar title and the page's own header is the surah
+    // banner row - so asking the DOM for those two returned null and this test failed
+    // on a selector, not on geometry. What the assertion was protecting is unchanged:
+    // the thing drawn at the top of the sheet must not be cut by the sheet. That thing
+    // is the first row the page actually paints.
+    const paintedRows = [...sheet.querySelectorAll('.mushaf-line')].filter(
+      (el) => el.getBoundingClientRect().height > 0
+    );
+    const topFurniture = paintedRows[0] ?? null;
     const box = sheet.getBoundingClientRect();
     const inside = (n) => {
       if (!n) return null;
@@ -177,8 +220,8 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
         y: +box.y.toFixed(1),
       },
       viewport: { w: window.innerWidth, h: window.innerHeight },
-      juzInside: inside(juz),
-      cartoucheInside: inside(cartouche),
+      topInside: inside(topFurniture),
+      topText: (topFurniture?.textContent ?? '').trim().slice(0, 24),
     };
   });
   // The sheet is the screen: no band above it and none beside it.
@@ -188,9 +231,9 @@ test('the widest row never leaves the measure, and the juz label is not clipped 
   expect(m.sheet.y).toBe(0);
   // One pixel of slack for sub-pixel rounding, and not a pixel more.
   expect(m.widest - m.measure, 'the widest row is inside the measure').toBeLessThanOrEqual(1);
-  // The juz medallion and the surah cartouche sit inside the sheet, not cut by it.
-  expect(m.juzInside, 'the juz label is not clipped by the sheet').toBe(true);
-  expect(m.cartoucheInside, 'the surah cartouche is not clipped by the sheet').toBe(true);
+  // The page's top furniture sits inside the sheet, not cut by it.
+  expect(m.topInside, 'the first drawn row is not clipped by the sheet').toBe(true);
+  expect(m.topText.length, 'the first drawn row carries text').toBeGreaterThan(0);
   expect(pageErrors).toEqual([]);
 });
 
@@ -201,6 +244,12 @@ test('desktop spread: both facing sheets share the sheet height @geometry', asyn
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('#/mushaf?page=2');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
+  // (2026-12-28) THE WINDOWED CONTRACT, SO LEAVE FULLSCREEN FIRST. The mushaf opens
+  // fullscreen, where the spread fills the viewport - each facing page measured
+  // 640x800, a ratio of 1.2500, which is the viewport's shape and not the print's.
+  // Every other case in this file calls leaveFullscreen(); this one did not, so it
+  // was measuring the fullscreen spread against the windowed print contract.
+  await leaveFullscreen(page);
 
   const m = await page.evaluate(() => {
     const sheets = [...document.querySelectorAll('.mushaf-book--spread .mushaf-page')];

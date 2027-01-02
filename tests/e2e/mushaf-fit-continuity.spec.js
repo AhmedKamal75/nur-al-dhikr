@@ -41,7 +41,11 @@ async function openFullscreenMushaf(page) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
-  await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+  // (2026-12-28) ARRIVING IS FULLSCREEN. This used to click the toggle to enter
+  // fullscreen, but the mushaf opens in fullscreen now, so that click would have
+  // LEFT it - and it could not be made at all: the chrome opens hidden
+  // (body.mushaf-fs-idle gives .mushaf-fs-exit visibility:hidden), so Playwright
+  // sat out its timeout on a control that is not visible. The route is the entry.
   await expect
     .poll(() => page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')), {
       timeout: 15000,
@@ -58,6 +62,26 @@ async function openFullscreenMushaf(page) {
     )
     .toBe('committed');
 }
+
+/**
+ * (2026-12-28) THE CHROME OPENS HIDDEN, SO A CLICK ON IT NEEDS A GESTURE FIRST.
+ * body.mushaf-fs-idle gives the control bar and the exit button visibility:hidden
+ * (assets/css/quran.css), because the mushaf opens with nothing drawn over the
+ * page. Playwright checks visibility BEFORE it moves the mouse, so a click on a
+ * faded control never gets far enough to reveal it: the wait and the reveal
+ * deadlock and the test dies on its timeout. A pointer MOVING over the page is
+ * the reader's own route back (app/fullscreen.js chromeActivity), and a move is
+ * not a tap, so it opens no verse.
+ */
+const revealChrome = async (page) => {
+  await page.mouse.move(180, 260);
+  await page.mouse.move(200, 320, { steps: 6 });
+  await expect
+    .poll(() => page.evaluate(() => !document.body.classList.contains('mushaf-fs-idle')), {
+      timeout: 10000,
+    })
+    .toBe(true);
+};
 
 test.describe('fullscreen mushaf fit continuity', () => {
   test('a page turn never leaves the sheet without a scale, and never replaces the wrap @state', async ({
@@ -152,6 +176,7 @@ test.describe('fullscreen mushaf fit continuity', () => {
     test.setTimeout(120000);
     await openFullscreenMushaf(page);
 
+    await revealChrome(page);
     await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
     await expect
       .poll(() => page.evaluate(() => document.body.classList.contains('is-mushaf-fullscreen')), {

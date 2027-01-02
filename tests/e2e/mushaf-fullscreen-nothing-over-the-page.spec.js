@@ -34,7 +34,16 @@ test('nothing outside the page covers the juz medallion @geometry', async ({ pag
   await page.waitForTimeout(12_000);
 
   const state = await page.evaluate(() => {
-    const medallion = document.querySelector('.mushaf-page__juz-medallion');
+    // (2026-12-28, 5e0297c8) THE PROBE IS THE PAGE'S OWN HEADER NOW. This asked for
+    // .mushaf-page__juz-medallion, which the renderer stopped emitting - the juz label
+    // moved to the windowed topbar title and the page's header became the surah banner
+    // row - so the test failed on a missing selector while the property it protects was
+    // never asked. What the reader sees at the top of the page is that banner row, and
+    // nothing outside the page may be drawn over it.
+    const medallion =
+      [...document.querySelectorAll('.mushaf-page .mushaf-line--banner')].find(
+        (el) => el.getBoundingClientRect().height > 0
+      ) ?? null;
     if (!medallion) return { found: false };
     const pageEl = medallion.closest('.mushaf-page');
     const m = medallion.getBoundingClientRect();
@@ -87,10 +96,10 @@ test('nothing outside the page covers the juz medallion @geometry', async ({ pag
     };
   });
 
-  expect(state.found, 'the page carries a juz medallion').toBe(true);
+  expect(state.found, 'the page carries its surah banner header').toBe(true);
   expect(state.fullscreen, 'the mushaf opens fullscreen on a phone').toBe(true);
   expect(
     state.covered,
-    `these elements are drawn over the juz medallion: ${JSON.stringify(state.covered)}`
+    `these elements are drawn over the page's banner header: ${JSON.stringify(state.covered)}`
   ).toEqual([]);
 });

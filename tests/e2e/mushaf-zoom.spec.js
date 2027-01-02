@@ -358,7 +358,7 @@ test('mushaf fullscreen: auto-fill, manual slider zoom, back to auto @geometry',
   expect(pageErrors).toEqual([]);
 });
 
-test('a tap on faded chrome brings the bar back and opens no sheet', async ({
+test('a paper tap reveals the chrome and opens nothing, and the next tap on a verse opens it', async ({
   page,
   browserName,
 }) => {
@@ -389,20 +389,45 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
     .toBe(true);
   await expect(page.locator('.mushaf-fs-controls')).toBeHidden();
 
-  // One tap on the paper, by coordinate: an ayah locator is the wrong tool here,
-  // because the thing being measured is a plain tap landing on the paper.
+  // One tap on the PAPER, by coordinate: an ayah locator is the wrong tool here,
+  // because the thing being measured is a plain tap landing on paper.
+  //
+  // (2026-12-28) THE POINT IS IN THE MARGIN, NOT ON A LINE. This used to aim at the
+  // nearest LINE box to 30% down the text block, on the reasoning that a line is a
+  // verse - and that is exactly what it got: the tap landed on a glyph, the app
+  // correctly opened that verse, and the spec called a working app broken. The app's
+  // promise is about paper, so the sample has to be paper. The print's own margin
+  // column is the largest area of it on every viewport: between the page's frame and
+  // the text block, where no glyph is drawn at all.
+  //
+  // THE PAPER ROUTE COVERS THE WHOLE NON-INK AREA because chromeActivity is bound to
+  // the DOCUMENT, not to the page or the bar (js/app/events.js, bindGlobalEvents): a
+  // pointerdown anywhere that is not a verse or a word reveals the chrome, so margins,
+  // leading and the space beside the last row all count.
+  //
+  // AND A PAPER TAP WHILE THE CHROME IS UP ONLY RESETS THE IDLE TIMER. There is no
+  // toggle: the handler's only statement is resetFsControlsIdleTimer(), so a reader
+  // tapping paper cannot dismiss the bar they just asked for.
   //
   // The point is DERIVED from the page's own box, not fixed. A hardcoded
   // (200, 300) assumed a screen tall enough for 300px to be paper; on a 390px
   // landscape viewport the chrome bar owns the lower third, so the "paper" tap
   // landed on the bar, the second tap opened nothing, and the spec failed on a
-  // product that was right. A fraction of the text block's own height is paper
-  // on every viewport the suite runs, and it is the page that defines it.
+  // product that was right.
   const tapPoint = await page.evaluate(() => {
     const text = document.querySelector('[data-mushaf-fs] .mushaf-page__text');
     const box = text.getBoundingClientRect();
-    // A line, not a fraction, so the tap lands on a verse rather than in the
-    // leading between two: the nearest line box to 30% down the text block.
+    const page = text.closest('.mushaf-page').getBoundingClientRect();
+    // Down 30% of the text block for a row a reader is looking at, and across into
+    // the margin column - the middle of the gap between the page's frame and the
+    // text block, which is ink-free on both sides of the sheet.
+    const y = box.top + box.height * 0.3;
+    const x = page.left + (box.left - page.left) / 2;
+    // And the verse point the SECOND tap needs: the nearest line box to the same
+    // height, because a tap that is meant to open a verse has to land on one. The
+    // two taps are two different gestures and now carry two different samples -
+    // paper for "the bar comes back and nothing opens", a verse for "the reader's
+    // tap opens the verse once they can see where it is".
     const target = box.top + box.height * 0.3;
     let best = null;
     for (const line of text.querySelectorAll('.mushaf-line')) {
@@ -410,7 +435,7 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
       const d = Math.abs(b.top + b.height / 2 - target);
       if (!best || d < best.d) best = { d, x: b.left + b.width / 2, y: b.top + b.height / 2 };
     }
-    return best ? { x: best.x, y: best.y } : { x: box.left + box.width / 2, y: target };
+    return { x, y, verse: best ? { x: best.x, y: best.y } : { x: box.left + box.width / 2, y } };
   });
   await page.mouse.click(tapPoint.x, tapPoint.y);
 
@@ -428,9 +453,14 @@ test('a tap on faded chrome brings the bar back and opens no sheet', async ({
   ).not.toBe(true);
 
   // The second tap is the reader's, and by then they can see what they aimed at.
-  // A plain coordinate on the paper, not a locator: the bar has just come back
-  // and covers the lower third, so aiming at "the first ayah" lands on the bar.
-  // The same derived point as the first tap, for the same reason.
-  await page.mouse.click(tapPoint.x, tapPoint.y);
+  // A plain coordinate, not a locator: the bar has just come back and covers the
+  // lower third, so aiming at "the first ayah" lands on the bar.
+  //
+  // (2026-12-28) IT IS A VERSE POINT, NOT THE PAPER POINT AGAIN. Since 5.17.384 a
+  // pointerdown on a glyph IS a tap on that verse, so the two taps measure two
+  // different promises and cannot share one sample: paper reveals the chrome and
+  // opens nothing, a verse opens the verse. Tapping the same margin twice would
+  // ask the margin to open a sheet, which nothing draws there.
+  await page.mouse.click(tapPoint.verse.x, tapPoint.verse.y);
   await expect(page.locator('#modal-root.is-open')).toHaveCount(1, { timeout: 10000 });
 });
