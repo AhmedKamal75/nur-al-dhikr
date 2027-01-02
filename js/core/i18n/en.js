@@ -358,7 +358,7 @@ export const en = {
   // IT. The line used to say "{size} of study text can be downloaded" and then
   // repeat the same size in the count sentence, so a reader read the total twice
   // as if it were two quantities.
-  'offline.manageMeta': 'The {size} MB includes all {total} groups.',
+  'offline.manageMeta': 'The {size} MB includes every group.',
   'offline.manageMetaOnDevice': '{done} of {total} groups are on this device.',
   'offline.groupsTitle': 'Content groups',
   'offline.group.quran': "Qur'an text",
