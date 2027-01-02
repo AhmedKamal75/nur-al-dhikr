@@ -487,14 +487,20 @@ export function renderStatistics(state) {
           </div>
         </div>
 
-        <section class="panel">
+        ${
+          // (v5.17.4xx) no goal, no panel: a reader who has set no target is
+          // not shown a bar measuring him against one.
+          goal.set
+            ? `<section class="panel">
       <div class="panel__header"><h2>${t('stats.goalTitle', lang)}</h2></div>
       <p class="stat-goal__line" dir="ltr">${goal.today} / ${goal.goal}</p>
       <div class="stat-goal__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${goal.pct}" aria-label="${t('stats.goalTitle', lang)}">
         <span class="stat-goal__bar-fill" style="--fill:${goal.pct}%"></span>
       </div>
       <p class="panel__subtext">${goal.met ? t('stats.goalMet', lang) : t('stats.goalLeft', lang, { n: digits(goal.remaining, lang) })}</p>
-    </section>
+    </section>`
+            : ''
+        }
 
     <section class="panel">
       <div class="panel__header"><h2>${t('stats.streakCoachTitle', lang)}</h2></div>

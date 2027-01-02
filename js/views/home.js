@@ -1272,8 +1272,10 @@ export function adhkarBrowserHTML(state, nowWindow = null, { heading = true } = 
 export function renderHome(state) {
   const lang = state.settings.language;
   const today = selectors.todayStats(state);
-  const goal = state.settings.dailyGoal || 100;
-  const pct = Math.min(100, Math.round((today.recitations / Math.max(1, goal)) * 100));
+  // (v5.17.4xx) No goal, no measurement. A number the reader never chose is
+  // not a target, and 0% of an unset goal is the app scolding him for nothing.
+  const goal = Number(state.settings.dailyGoal) > 0 ? Number(state.settings.dailyGoal) : null;
+  const pct = goal ? Math.min(100, Math.round((today.recitations / goal) * 100)) : null;
 
   const dailyPick = pickDailyItem(state.library.itemIndex, state.settings.dailyAyahTheme);
   // (v5.2.25) feed queue: done-today and session-dismissed items never
@@ -1366,7 +1368,7 @@ export function renderHome(state) {
     // streak KPI: counts live in the private ledger (Statistics), Home
     // keeps the day's bar only — pause, never fail.
     progress:
-      today?.recitations > 0
+      today?.recitations > 0 && goal
         ? `
     <section class="panel panel--progress">
       <div class="panel__header">

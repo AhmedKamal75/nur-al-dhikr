@@ -707,7 +707,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   // default during restore. Once the person changes the control, the marker
   // becomes true and their explicit preference is preserved.
   autoAdvanceFocusExplicit: false,
-  dailyGoal: 100,
+  dailyGoal: null,
   // (v5.2.48) accordion memory — the open settings section slug (see
   // settingsSectionIds in views/settings.js), or null for the default
   // section. Deep links (#/settings/<slug>) override it per visit.

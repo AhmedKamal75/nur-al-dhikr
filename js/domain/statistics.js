@@ -154,14 +154,19 @@ export function intensityBucket(count, max) {
  */
 export function goalProgress(statistics, goal, today = new Date()) {
   const g = Math.floor(Number(goal));
-  const target = Number.isFinite(g) && g > 0 ? g : 1;
+  // (v5.17.4xx) no goal means no measurement. The surfaces that draw a bar
+  // check `set` and do not render; the app does not invent a target of 1 and
+  // call a single recitation 100%.
+  const set = Number.isFinite(g) && g > 0;
+  const target = set ? g : 0;
   const key = dateKey(today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date());
   const rec = statistics?.dailyHistory?.[key];
   const done = Math.floor(Number(rec?.recitations)) || 0;
-  const pct = Math.min(100, Math.round((Math.max(0, done) / target) * 100));
+  const pct = set ? Math.min(100, Math.round((Math.max(0, done) / target) * 100)) : null;
   return {
+    set,
     today: Math.max(0, done),
-    goal: target,
+    goal: set ? target : null,
     pct,
     remaining: Math.max(0, target - done),
     met: done >= target,

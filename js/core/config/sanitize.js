@@ -416,7 +416,15 @@ export function sanitizeSettings(raw) {
     profileName: asShortStr(s.profileName, d.profileName, 60),
     autoAdvanceFocus: asBool(s.autoAdvanceFocus, d.autoAdvanceFocus),
     autoAdvanceFocusExplicit: asBool(s.autoAdvanceFocusExplicit, d.autoAdvanceFocusExplicit),
-    dailyGoal: Math.round(asNumber(s.dailyGoal, d.dailyGoal, 1, 10000)),
+    // (v5.17.4xx) A goal nobody set stays unset. A fresh install used to open
+    // at 100, so a reader who had typed nothing was told he was 0% of the way
+    // through a goal he never chose - the app measuring him against a number
+    // it invented. null is "no goal", and the surfaces that measure against one
+    // do not render until he sets it.
+    dailyGoal:
+      s.dailyGoal == null || s.dailyGoal === ''
+        ? null
+        : Math.round(asNumber(s.dailyGoal, d.dailyGoal, 1, 10000)),
     // (v5.2.48) accordion memory — a section slug or null (default section
     // renders on null); unknown slugs drop to null, never a broken pin.
     settingsSection:
