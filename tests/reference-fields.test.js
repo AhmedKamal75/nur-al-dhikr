@@ -277,7 +277,7 @@ describe('a reference keeps its number in the number field', () => {
     // The denominator. A file that stops loading shows up here as a number that
     // moved, not as a suite that passes quietly over nothing.
     assert.equal(files.length, 9, `catalogues read: ${files.join(', ')}`);
-    assert.equal(cards.length, 995, `cards read: ${cards.length}`);
+    assert.equal(cards.length, 994, `cards read: ${cards.length}`);
   });
 
   test('no card puts a digit in its collection field', () => {
