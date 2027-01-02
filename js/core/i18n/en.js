@@ -354,7 +354,11 @@ export const en = {
   'offline.manageTitle': 'Manage offline storage',
   // (CR-105) The number is the catalog's size, which is what can be downloaded.
   // It used to be labelled as content on the device, which it never was.
-  'offline.manageMeta': '{size} of study text can be downloaded.',
+  // (2 Jan 2027, Main) ONE TOTAL, STATED ONCE, AND WHAT IS ON THE DEVICE UNDER
+  // IT. The line used to say "{size} of study text can be downloaded" and then
+  // repeat the same size in the count sentence, so a reader read the total twice
+  // as if it were two quantities.
+  'offline.manageMeta': 'The {size} MB includes all {total} groups.',
   'offline.manageMetaOnDevice': '{done} of {total} groups are on this device.',
   'offline.groupsTitle': 'Content groups',
   'offline.group.quran': "Qur'an text",
@@ -362,7 +366,7 @@ export const en = {
   'offline.group.mushaf': 'Mushaf pages',
   'offline.group.mushafFonts': 'Printed page fonts',
   'offline.group.mushafFontsHint':
-    'To see the printed page with no connection: every page of the mushaf drawn in its own typeface, about 94MB. You start it, and if it stops it carries on from where it left off.',
+    'To see the printed page with no connection: every page of the mushaf drawn in its own typeface, about {size}. You start it, and if it stops it carries on from where it left off.',
   'offline.mushafNeedsFonts':
     'The page data is here. The printed page still needs its fonts; they are the row below.',
   'offline.wasDownloadedMissing': 'Downloaded before, not on this device now',
@@ -396,8 +400,10 @@ export const en = {
   'offline.persistenceUnsupported':
     'This browser does not expose a persistent-storage request. Keep a recent backup for safety.',
   'offline.compressedLabel': 'Store downloads compressed',
-  // (v5.17.17) The essentials batch. "about 3 MB" is the measured gzipped
-  // size of the Qur'an text plus all 604 mushaf pages — not a round guess.
+  // (v5.17.17) The essentials batch. The size in this sentence is not written
+  // here: js/views/offline.js sums the quran and mushaf rows of OFFLINE_GROUPS
+  // and passes it as {size}, so the sentence cannot disagree with the rows above
+  // it. Change a row, re-measure, and this follows.
   'offline.essentialsLabel': 'Keep the Qur’an ready offline',
   'offline.essentialsBody':
     'Nūr al-Dhikr downloads the Qur’an text and the whole mushaf once (about {size}), so they open with no connection at all. Turn it off to download only what you choose.',

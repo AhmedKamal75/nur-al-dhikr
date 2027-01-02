@@ -325,15 +325,15 @@ export const ar = {
   'offline.stop': 'إيقاف',
   'offline.downloading': 'جارٍ التحميل…',
   'offline.manageTitle': 'إدارة التخزين دون اتصال',
-  'offline.manageMeta': 'يمكن تنزيل {size} من نصوص الدراسة.',
-  'offline.manageMetaOnDevice': '{done} من {total} من مجموعات المحتوى على هذا الجهاز.',
+  'offline.manageMeta': 'الـ{size} ميجابايت تشمل كل المجموعات.',
+  'offline.manageMetaOnDevice': 'على الجهاز: {done} من {total}.',
   'offline.groupsTitle': 'مجموعات المحتوى',
   'offline.group.quran': 'نص القرآن',
   'offline.group.translations': 'الترجمات',
   'offline.group.mushaf': 'صفحات المصحف',
   'offline.group.mushafFonts': 'خطوط الصفحات المطبوعة',
   'offline.group.mushafFontsHint':
-    'عشان تشوف الصفحة المطبوعة وانت مش على النت: كل صفحة من المصحف بخطها، حوالي ٩٤ ميجا. انت اللي بتبدأ، ولو وقف بيكمل من حيث ما وقف.',
+    'عشان تشوف الصفحة المطبوعة وانت مش على النت: كل صفحة من المصحف بخطها، نحو {size}. انت اللي بتبدأ، ولو وقف بيكمل من حيث ما وقف.',
   'offline.mushafNeedsFonts':
     'بيانات الصفحات موجودة. الصفحة المطبوعة لسه محتاجة خطوطها، وتلاقيها تحت.',
   'offline.wasDownloadedMissing': 'كانت محمّلة قبل كده ومش موجودة على الجهاز دلوقتي.',

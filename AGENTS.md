@@ -96,6 +96,14 @@ hooks/pre-push` resolves under `/dev/null`, and a push succeeds with
      and the only local gate that actually held was the review marker. Until the
      browser-suite work lands, treat the local full check as not-a-gate: that
      debt is what makes this flag usable, and it is paid by the browser work.
+   - **A Playwright spec measures nothing about the offline path unless it asks
+     for service workers.** `playwright.config.js:155` sets
+     `serviceWorkers: 'block'` for every project, and a spec opts in with
+     `test.use({ serviceWorkers: 'allow' })`. A probe that forgets it runs the app
+     with no worker: `caches.keys()` is empty, nothing downloads, and the numbers
+     look like a product fault instead of a harness default. On 2 Jan 2027 that
+     produced a false finding that the offline switch was broken, from a probe
+     that had simply blocked the worker. Opt in before measuring storage.
    - **Credentials:** if the remote needs auth, use a per-command header
      (`git -c http.extraheader=...`) from `$GITHUB_TOKEN`. Never write a token
      into `.git/config`, into the remote URL, or into any tracked file.
