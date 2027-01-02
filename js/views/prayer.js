@@ -291,11 +291,26 @@ export function renderPrayer(state) {
         weekday: 'long',
         day: 'numeric',
       });
+      // (v5.17.4xx) the label follows the cell's STATE: a day that has not
+      // happened gets no count, a day that passed with no entry says so, and
+      // only a day with an entry carries "n/5".
       const bucket = completenessBucket(c.count);
-      const countLabel = `${digits(c.count, lang)}/${digits(PRAYER_KEYS.length, lang)}`;
-      return `<span class="heatmap__cell plog-month__cell plog-month__cell--${bucket} ${
+      const countLabel =
+        c.state === 'future'
+          ? ''
+          : c.state === 'recorded'
+            ? `${digits(c.count, lang)}/${digits(PRAYER_KEYS.length, lang)}`
+            : t('plog.notRecorded', lang);
+      const spoken = countLabel ? `${dayLabel}: ${countLabel}` : dayLabel;
+      const cellClass =
+        c.state === 'future'
+          ? 'plog-month__cell--future'
+          : c.state === 'unrecorded'
+            ? 'plog-month__cell--unrecorded'
+            : `plog-month__cell--${bucket}`;
+      return `<span class="heatmap__cell plog-month__cell ${cellClass} ${
         c.key === plogTodayKey ? 'heatmap__cell--today' : ''
-      }" role="img" aria-label="${escapeHTML(dayLabel)}: ${countLabel}" title="${escapeHTML(dayLabel)}: ${countLabel}">${digits(c.date.getDate(), lang)}</span>`;
+      }" role="img" aria-label="${escapeHTML(spoken)}" title="${escapeHTML(spoken)}">${digits(c.date.getDate(), lang)}</span>`;
     })
     .join('');
 
