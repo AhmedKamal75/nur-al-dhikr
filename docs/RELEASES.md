@@ -33,6 +33,8 @@ Arabic title: الضغط على كلمة بيرجّع الشريط
   Arabic: لما تدوس على كلمة في وضع الشاشة الكاملة، الشريط بيرجع مع فتح الكلمة. الشريط بقى ظاهر طول ما فيه نافذة مفتوحة.
   Date: 2027-01-02
 
+Reviewed before the merge: agentmsg-01MBBKTH6EDJYHJXCSJQS1R907
+
 ## v5.17.434 - The verse number opens the verse, in landscape too
 
 Arabic title: رقم الآية يفتح الآية، في الوضع الأفقي أيضًا
