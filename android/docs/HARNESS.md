@@ -131,16 +131,19 @@ the app do?** In that order. A picture is an artefact of a harness as much as of
 harness that can photograph a disabled control on a working screen will do it again on
 something that matters more than a colour.
 
-## What this harness cannot do: compile the tests locally
+## The compile wall is a cold start, not a hard limit
 
-The Kotlin instrumented tests can only be compiled by CI in the environment this app is
-built in. A local `./gradlew :app:compileDebugAndroidTestKotlin` needs a cold Gradle start
-that does not finish inside a 120-second command budget, and each attempt that is killed
-leaves `app/build/tmp/kotlin-classes` locked, so the next attempt spends its budget on the
-same directory. The narrow form - compiling the androidTest sources alone against the
-already-built debug classes - is the right attempt and still needs the cold start.
+`./gradlew :app:compileDebugAndroidTestKotlin` DOES work in this environment. What fails
+is starting it cold inside a single 120-second command: the daemon has to boot, and a
+killed attempt leaves `app/build/tmp/kotlin-classes` locked, so the next attempt spends
+its budget on the same directory and the wall looks permanent. Once the daemon is warm the
+same command answers in about 75 seconds and gives real compiler errors.
 
-The consequence is that CI is the first compile AND the first run of any new instrumented
-test, so a compile error costs a full round trip. What would fix it is a persistent Gradle
-daemon and a build directory that survives between commands; until then, treat a new
-instrumented test as unproven until the android workflow has compiled it.
+That distinction is worth money. While this file said the tests could only be compiled by
+CI, a single wrong `dispatchResult` signature cost three pushes, three emulator runs and
+about forty minutes; the same mistake found locally costs 75 seconds.
+
+So: expect the first compile of a session to need more than one command, retry it, and
+treat a `kotlin-classes` lock as the signal to retry rather than to give up. Do not push a
+new instrumented test hoping CI will tell you whether it compiles - the answer is one warm
+compile away.
