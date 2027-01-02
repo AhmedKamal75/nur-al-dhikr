@@ -1206,6 +1206,29 @@ body.tajweed-underlines-off .tajweed {
   }
 }
 
+/* (v5.17.434) THE VERSE'S OWN MARK KEEPS ITS HIT AREA, AT ANY SIZE.
+   In portrait the medallion's box is tall (18x52 at 390x844) and its centre
+   falls between glyphs, so the verse route wins. In landscape the same node is
+   short and wide (38x22 at 844x390) and a word glyph spans its centre - so
+   tapping the verse number opened WORD STUDY, and bookmark, listen, copy and
+   share had no route at all in that orientation. Nothing was missing from the
+   handler; the mark had simply lost the geometry.
+
+   The fix is not a bigger box in the layout - that would push the baseline
+   grid around on every page carrying a medallion. The box keeps its size and
+   the mark is lifted above the glyph layer, with the tap target extended by a
+   pseudo-element that draws nothing and occupies no space. A word beside the
+   medallion is still a word: the extension is 10px, well inside one glyph. */
+.mushaf-page [data-medallion] {
+  position: relative;
+  z-index: var(--z-raised);
+}
+.mushaf-page [data-medallion]::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
 /* --- Margin medallions (page head) --------------------------------------
    The juz number in a gold rosette pill, the running surah name in a
    hairline cartouche — the two-line running head of a printed mushaf.
