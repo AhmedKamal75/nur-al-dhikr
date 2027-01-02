@@ -208,6 +208,42 @@ export function ayahTranslit(words) {
 }
 
 /**
+ * (v5.17.4xx) THE WORD ALONE, NOT THE WORD AFTER "rabbi".
+ *
+ * The bundled romanization is a CONNECTED-SPEECH transcription: the article is
+ * written in full only where the word stands at the start of an ayah, and is
+ * reduced to its consonant everywhere else, because that is how it sounds
+ * joined to the word before it. Measured over the corpus: 8,719 definite words
+ * carry the bare "l-" and not one of them is ayah-initial; 74 of the 133 that
+ * carry "al-" are. So the data is right and "Bismi llāhi" is right.
+ *
+ * The single-word surface is the one place that is wrong for, because it shows
+ * a word standing alone and hands the reader the form it takes in the middle
+ * of a sentence. A learner who taps ٱلۡعَٰلَمِينَ to see the word gets
+ * "l-ʿālamīna", which is the word as it sounds after "rabbi".
+ *
+ * TWO RULES, both deliberate, both the kind a later tidy-up would "improve":
+ *
+ * 1. NO ASSIMILATION. The dataset writes "al-raḥmāni" and never "ar-raḥmān",
+ *    so restoring "al-" keeps this surface consistent with the file's own
+ *    convention and with every other place the app shows a romanization.
+ *    Assimilating here alone would teach a learner two spellings of one word.
+ *
+ * 2. THE FUSED FORMS ARE LEFT ALONE, and they are left alone by the shape of
+ *    the Arabic rather than by a pattern over the romanization: لِلَّهِ and
+ *    الَّذِينَ do not begin with the article written out, so they never enter
+ *    this branch. "lillāhi" and "alladhīna" are correct as they stand.
+ */
+export function isolatedTranslit(word) {
+  const tr = typeof word?.translit === 'string' ? word.translit.trim() : '';
+  if (!tr) return '';
+  const text = typeof word?.text === 'string' ? word.text : '';
+  const articleWritten = /^[\u0671\u0627]\u0644/.test(text);
+  if (articleWritten && tr.startsWith('l-')) return `a${tr}`;
+  return tr;
+}
+
+/**
  * (v5.4.0, P0-1 — ported from the v5.3.0 audit) A one-line i'rab
  * (الإعراب) composed ONLY from the word's own structured grammar
  * fields — position tags, case/mood, verb form, person/gender/number,

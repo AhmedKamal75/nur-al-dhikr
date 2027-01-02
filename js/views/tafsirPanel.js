@@ -18,6 +18,7 @@ import { emptyStateHTML, loadErrorStateHTML } from '../ui/emptyState.js';
 import { missingDataHTML } from '../ui/missingData.js';
 import { isTafsirTextInFlight } from '../domain/tafsirRequests.js';
 import { MUSHAF_FONTS, MUSHAF_PAPERS, VIEWS } from '../core/config.js';
+import { isolatedTranslit } from '../domain/wordStudy.js';
 import {
   classifyConventionAyah,
   ruleInConvention,
@@ -484,9 +485,12 @@ function wordContextHTML(state, lang, surah, ayah, i, word, surface) {
 function wordStudyHero(state, lang, word, ref, surah, ayah) {
   const surface = ref?.surface || word?.text || '';
   const context = wordContextHTML(state, lang, surah, ayah, ref?.i, word, surface);
+  // (v5.17.4xx) the word standing alone, so the article is restored: the
+  // bundled romanization is connected speech and drops it mid-ayah.
+  const alone = isolatedTranslit(word);
   const translit =
-    lang !== 'ar' && word?.translit
-      ? `<p class="word-study__translit" dir="ltr" lang="en">${escapeHTML(word.translit)}</p>`
+    lang !== 'ar' && alone
+      ? `<p class="word-study__translit" dir="ltr" lang="en">${escapeHTML(alone)}</p>`
       : '';
   return `
     <section class="word-study__hero" aria-label="${t('wordStudy.heroLabel', lang)}">
