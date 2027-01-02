@@ -1461,6 +1461,7 @@ export const en = {
   'mushaf.wordStudy': 'Tap a word for grammar & meaning',
   'mushaf.wordUnderline': 'Underline tappable words',
   'mushaf.tajweed': 'Tajweed color-coding',
+  'mushaf.tajweedPlainInk': 'The printed page is shown in one ink, because its type carries no tajweed colours.',
   'mushaf.tajweedUnderlines': 'Show tajweed underlines',
   'mushaf.tajweedLegend': 'Tajweed Legend',
   'mushaf.tajweedUncolored': 'Deliberately uncolored',
@@ -1831,14 +1832,15 @@ export const en = {
   'plan.importDone': 'Plan applied.',
   'plan.fileTooLarge': 'That plan file is too large to import safely (maximum 8 MB).',
   'plan.badFile': 'That file is not a shared plan.',
-  'settings.resetData': 'Reset All Data',
+  'settings.resetData': 'Erase everything',
   'settings.resetConfirmFuture':
     'The notes on this device were saved by a newer version of the app, and this version cannot read them. Resetting erases them permanently, and no copy is kept for you to recover.',
   'settings.resetConfirmFutureFinal':
     'Erase the notes that were saved by the newer version? This cannot be undone.',
   'settings.resetFutureErase': 'Erase them permanently',
   'settings.resetConfirm':
-    'This will permanently erase all favorites, statistics, and settings on this device. This cannot be undone. Continue?',
+    'Everything saved on this device will be erased: settings, favourites, notes, bookmarks, memorisation and reading records, counters, and anything you added. No other copy exists to come back to afterwards.',
+  'settings.resetDone': 'Everything is erased, and the app is back to how it was the first time.',
   'settings.themeMode.light': 'Light',
   'settings.themeMode.dark': 'Dark',
   'settings.themeMode.auto': 'Auto',
@@ -2865,6 +2867,8 @@ export const en = {
   'tajweed.convention': 'Teaching convention',
   'tajweed.conventionDam': "Dar Al-Ma'arifah",
   'tajweed.conventionLpmq': 'LPMQ (Indonesia)',
+  'tajweed.conventionSingle':
+    "The colouring follows one published convention, Dar Al-Maarifah's. Where two rules meet on one letter the app resolves it one way, and that is not a ruling between schools.",
   'tajweed.conventionPending':
     'Convention verification remains incomplete. LPMQ adds two rule-level-cited groups at corpus-located sites, not per-site visual verification. Dar Al-Maarifah remains observational only and adds no new rule colors. Other app colors remain unchanged.',
   'tajweed.conventionSources':

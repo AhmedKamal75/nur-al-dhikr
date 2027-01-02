@@ -136,6 +136,12 @@ export async function wipeAppDataForReset() {
   const localRemoved = [];
   for (const key of [
     STATE_KEY, // core/storage.js STORAGE_KEY
+    // (2027-01-02) THE READER-FACING ASSURANCE RESTS ON THIS LINE. The reset
+    // confirmation says "ولا توجد نسخة أخرى يمكن الرجوع إليها بعد المحو" -
+    // no other copy exists to come back to. This key is the rolling auto-backup,
+    // and it is what makes that sentence true. If the wipe ever stops removing
+    // it, the sentence becomes a false promise to someone who has just lost
+    // everything: change the string in the same commit, or keep the removal.
     'nur-al-dhikr-auto-backup', // services/backup.js AUTO_BACKUP_KEY
     'nurAlDhikr:v2:notifDayFired', // services/notifications.js day-dedup
     'nur.gapTelemetry.v1',

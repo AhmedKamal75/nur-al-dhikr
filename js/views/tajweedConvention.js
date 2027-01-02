@@ -21,6 +21,7 @@ export function tajweedConventionHTML(state) {
         .join('')}
     </div>
     <p class="panel__subtext">${t('tajweed.recitationProfile', lang)}</p>
+    <p class="panel__subtext">${t('tajweed.conventionSingle', lang)}</p>
     <p class="panel__subtext" role="note">${t('tajweed.conventionPending', lang)}</p>
     <details>
       <summary>${t('tajweed.convention', lang)} · ${t('card.details', lang)}</summary>
