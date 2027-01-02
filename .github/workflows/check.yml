@@ -65,18 +65,28 @@ concurrency:
   # PER HEAD, so a follow-up push must not cancel the run that proves the head
   # under review: the group takes the sha as well as the ref off main.
   #
-  # (2027-01-02, Main's ruling) MAIN DOES NOT CANCEL ITSELF. The line above used
-  # to read `cancel-in-progress: true`, which on main killed the run for the
-  # previous push every time a new one landed: measured today, 54 check runs on
-  # main, 42 cancelled, 11 failed and not one completed green. A check that runs
-  # and decides nothing is worse than no check, because it is counted as
-  # coverage - and this was the third of those tonight, after the verdict gate
-  # being cancellable and the format step stopping the job before the tests ran.
-  # A main push now queues behind the last one instead of killing it. Main takes
-  # a handful of pushes a day, so the queue is a few runs at worst, and a run
-  # that finishes is worth more than a run that starts sooner. Pull requests and
-  # review branches still supersede their own previous run.
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}${{ github.ref != 'refs/heads/main' && format('-{0}', github.sha) || '' }}
+  # (2027-01-02, Main's ruling) MAIN DOES NOT CANCEL ITSELF - AND THE FIRST
+  # ATTEMPT AT THIS WAS HALF A FIX, WHICH THE NIGHT PROVED IN TWENTY-TWO SECONDS.
+  # It started as `cancel-in-progress: true`, which on main killed the run for
+  # the previous push every time a new one landed: 54 check runs on main today,
+  # 42 cancelled, 11 failed, not one completed green. A check that runs and
+  # decides nothing is worse than no check, because it is counted as coverage.
+  # Setting it to `github.ref != 'refs/heads/main'` then protected the RUNNING
+  # main run and still cancelled the PENDING one: run 53346041313, the push run
+  # for 48dfd724, was cancelled 22 seconds after it was created with no jobs run,
+  # by dispatch 53346081944 arriving two seconds earlier. GitHub cancels a
+  # pending run in a group when a new run arrives in it; that is the documented
+  # behaviour, not a quirk. So the sha now goes into the group for every ref,
+  # main included: a main run is its own group, nothing can cancel it, and the
+  # flag below only ever fires inside a group that holds one run.
+  #
+  # The trade, taken deliberately: several main pushes in a day run their suites
+  # side by side instead of queueing, and GitHub's account queue serialises them
+  # without cancelling anything. A check that can be cancelled by the next push
+  # is a check that can be silently skipped, and that is what this line is for.
+  # Pull requests and review branches behave exactly as before: they carry the
+  # sha, so a follow-up push supersedes its own previous run and nothing else.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Every job carries a timeout-minutes. Two of them already did;
