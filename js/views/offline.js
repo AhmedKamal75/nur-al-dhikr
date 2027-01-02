@@ -180,7 +180,6 @@ export function renderOffline(state) {
       ? `<p class="panel__subtext">${escapeHTML(
           t('offline.storageMeter', lang, {
             used: formatBytes(quota.usage, lang),
-            quota: formatBytes(quota.quota, lang),
           })
         )}</p>`
       : // (v5.17.53, merged-plan item 6) unknown quota keeps its exact words

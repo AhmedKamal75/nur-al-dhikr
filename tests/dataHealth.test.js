@@ -14,7 +14,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { daysSinceBackup, formatBytes, dryRunVerdict } from '../js/services/dataHealth.js';
+import {
+  appStoredBytes,
+  daysSinceBackup,
+  formatBytes,
+  dryRunVerdict,
+} from '../js/services/dataHealth.js';
 import { dryRunRestore, store, actions } from '../js/core/state.js';
 import { renderSettings } from '../js/views/settings.js';
 import { t } from '../js/core/i18n.js';
@@ -176,6 +181,30 @@ const KEY_DATA = [
   'settings.dataVerifyFailed',
   'settings.dataAppVersion',
 ];
+
+// (2 Jan 2027, Main) "App storage" is the app's own bytes. The numbers are the
+// ones measured on a fresh profile at 390x844: estimate().usage 6,557,213 with a
+// breakdown of caches 6,426,558, indexedDB 73,728 and serviceWorkerRegistrations
+// 56,927. The figure the panel shows must be the first two, not all three.
+test("app storage counts the app, not the browser's own worker bookkeeping", () => {
+  assert.equal(
+    appStoredBytes({
+      usage: 6557213,
+      usageDetails: { caches: 6426558, indexedDB: 73728, serviceWorkerRegistrations: 56927 },
+    }),
+    6500286
+  );
+  // An absent key in usageDetails means zero usage, not "no breakdown": the
+  // browser omits a storage system that holds nothing. 400 here, never the
+  // origin's 1000.
+  assert.equal(appStoredBytes({ usage: 1000, usageDetails: { caches: 400 } }), 400);
+  assert.equal(appStoredBytes({ usage: 1000, usageDetails: { indexedDB: 300 } }), 300);
+  assert.equal(appStoredBytes({ usage: 1000, usageDetails: {} }), 0);
+  // Where the browser does not report usageDetails at all, the origin figure is
+  // the only number there is, and it is never smaller than the app's own.
+  assert.equal(appStoredBytes({ usage: 1000 }), 1000);
+  assert.equal(appStoredBytes(null), 0);
+});
 
 test('CONTRACT: every data-health key exists in BOTH languages', () => {
   for (const k of KEY_DATA) {

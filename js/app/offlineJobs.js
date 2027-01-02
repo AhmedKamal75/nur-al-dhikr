@@ -14,6 +14,7 @@
 import { fetchWithTimeout } from '../core/fetch.js';
 import { fetchJSON } from './net.js';
 import { actions, store } from '../core/state.js';
+import { appStoredBytes } from '../services/dataHealth.js';
 import { VIEWS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { showToast } from '../ui/toast.js';
@@ -490,7 +491,8 @@ export async function ensureOfflineQuota() {
     const estimate = (await navigator.storage?.estimate?.()) || null;
     if (!estimate) return;
     const quota = {
-      usage: Number(estimate.usage) || 0,
+      // The app's own bytes, not the origin's: see appStoredBytes.
+      usage: appStoredBytes(estimate),
       quota: Number(estimate.quota) || 0,
     };
     // (v5.2.75, PERF-02) the audio-cache budget rides the same meter so

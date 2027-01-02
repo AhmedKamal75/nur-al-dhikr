@@ -7,6 +7,7 @@ import { rt } from './rt.js';
 
 import { VIEWS } from '../core/config.js';
 import { actions, store } from '../core/state.js';
+import { appStoredBytes } from '../services/dataHealth.js';
 import { dateKey } from '../core/utils.js';
 import { t } from '../core/i18n.js';
 import { calculateTimes, nextPrayer } from '../domain/prayer.js';
@@ -312,11 +313,12 @@ export function maybeProbeStorage(state) {
   }
   navigator.storage
     .estimate()
-    .then(({ usage, quota }) => {
+    .then((estimate) => {
       store.dispatch(
         actions.setDataHealthStorage({
-          usage: Number.isFinite(usage) ? usage : 0,
-          quota: Number.isFinite(quota) ? quota : 0,
+          // The app's own bytes, not the origin's: see appStoredBytes.
+          usage: appStoredBytes(estimate),
+          quota: Number.isFinite(estimate.quota) ? estimate.quota : 0,
         })
       );
     })

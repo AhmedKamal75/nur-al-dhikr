@@ -56,9 +56,13 @@ export const OFFLINE_GROUPS = Object.freeze([
   { id: 'mushaf', sizeMB: 6, gzMB: 2 }, // device delta 5.01 MiB, 2 Jan 2027
   // (2026-12-30) The 604 printed-page faces. MEASURED, not estimated: HEAD on all
   // 604 URLs from the CDN sums to 97,748,500 bytes (smallest 40,956, largest
-  // 226,556), which is 93.2MiB - so the row says 94 (rounded up, see the rule
-  // above) and not the 80 this started as. woff2 is already compressed, so the
-  // compressed figure is the same.
+  // 226,556), which is 93.2MiB - so the row said 94 before the 2 Jan re-measure,
+  // and says 95 now (rounded up, see the rule above); it started at 80. woff2 is
+  // already compressed, so the compressed figure is the same. TO RE-MEASURE: open
+  // the Offline library on a fresh profile with service workers allowed, tap this
+  // row, wait until the caches go quiet, and take
+  // navigator.storage.estimate().usage after minus before - not a sum of the
+  // files, which under-counts against what the device actually stores.
   // Their own row because they are their own decision: a reader taps for them,
   // and the mushaf row does not claim the pages are offline until they are here.
   { id: 'mushafFonts', sizeMB: 95, gzMB: 94 }, // device delta 94.06 MiB, 2 Jan 2027
