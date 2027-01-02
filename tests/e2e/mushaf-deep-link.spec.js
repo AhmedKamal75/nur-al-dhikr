@@ -114,7 +114,24 @@ test.describe('mushaf deep link to a verse', () => {
     // on deliberately. The URL is the signal, and the URL is rewritten.
     await page.goto('./#/mushaf?s=2&ay=255');
     await expect(page.locator('.mushaf-ayah--target').first()).toBeVisible({ timeout: 20000 });
-    await page.locator('[data-action="mushaf-next"]').first().click();
+    // (2026-12-28) THE TURN IS MADE THE WAY THIS SURFACE OFFERS IT. The mushaf opens
+    // fullscreen, where there is no .mushaf-nav at all: the turn control is the edge
+    // tap zone (.mushaf-fs-tap--next), and the chrome it belongs to opens hidden
+    // (body.mushaf-fs-idle), so a locator click on [data-action="mushaf-next"] waits
+    // out its timeout on a control that is not in the layout. A real click at the
+    // zone's own box is the gesture, and the route change is what proves it happened.
+    const turn = await page.evaluate(() => {
+      const el =
+        document.querySelector('.mushaf-fs-tap--next') ||
+        document.querySelector('.mushaf-nav [data-action="mushaf-next"]');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height };
+    });
+    expect(turn && turn.w > 0 && turn.h > 0, 'the reader has a control to turn the page').toBe(
+      true
+    );
+    await page.mouse.click(turn.x, turn.y);
     await page.waitForTimeout(900);
     const hash = await page.evaluate(() => location.hash);
     expect(hash).not.toContain('ay=');
@@ -158,9 +175,21 @@ test.describe('mushaf Basmala', () => {
 
   test('Al-Fatiha prints the Basmala as ayah 1 only, never as a header', async ({ page }) => {
     await page.goto('./#/mushaf?page=1');
-    await expect(page.locator('.mushaf-ayah[data-surah="1"][data-ayah="1"]')).toBeVisible({
-      timeout: 25000,
-    });
+    // (2026-12-28) A PAGE IS TWO LAYERS, AND THE LOCATOR MATCHES BOTH. The page draws
+    // the print's glyph layer and keeps a text layer under it (for the marked-ayah
+    // route and for copy), so [data-surah="1"][data-ayah="1"] resolves to two nodes and
+    // strict mode refuses the locator - and at this moment both are 0x0, because the
+    // one a reader sees is the glyph layer's. This line is a readiness gate; the claim
+    // this test makes is the header list asserted below.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            () => document.querySelectorAll('.mushaf-ayah[data-surah="1"][data-ayah="1"]').length
+          ),
+        { timeout: 25000 }
+      )
+      .toBeGreaterThan(0);
     await page.waitForTimeout(500);
 
     // The defect: Al-Fatiha's Basmala IS ayah 1, so the gilt header printed
@@ -242,7 +271,21 @@ test.describe('mushaf Basmala', () => {
     // surah's name, because the band and the grid were each drawing one and page
     // 604 showed the basmala twice. The assertion follows the basmala to the row
     // that renders it; it still fails if page 2 opens without one.
-    await expect(page.locator('.mushaf-line--basmala')).toBeVisible({ timeout: 25000 });
+    // (2026-12-28) Two nodes carry .mushaf-line--basmala - the drawn glyph layer and the
+    // text layer under it, which is 0x0 - so toBeVisible is a strict-mode violation and
+    // .first() could pick the invisible one. What the line means is that a reader SEES a
+    // basmala row opening page 2, so that is what it asks.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() =>
+            [...document.querySelectorAll('.mushaf-line--basmala')].some(
+              (b) => b.getBoundingClientRect().height > 0
+            )
+          ),
+        { timeout: 25000 }
+      )
+      .toBe(true);
     expect(await headerSurahs(page)).toContain(2);
   });
 });

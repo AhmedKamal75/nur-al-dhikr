@@ -39,8 +39,16 @@ test('every row is drawn at the pitch the engine solved @geometry', async ({ pag
 
   const state = await page.evaluate(() => {
     const wrap = document.querySelector('.mushaf-page-wrap');
-    const pitch = parseFloat(wrap.style.getPropertyValue('--mushaf-row-pitch'));
-    const rows = [...document.querySelectorAll('.mushaf-line')];
+    // (2026-12-28, 2c9c5b77) THE PITCH LIVES ON THE PAGE, NOT THE WRAP. Each page
+    // now solves its own pitch, so the engine writes --mushaf-row-pitch on
+    // .mushaf-page (js/app/autoFit.js:1033/1096/1108). Reading the wrap yields an
+    // empty string and a NaN pitch, which is how this spec went red.
+    const pageEl = wrap.querySelector('.mushaf-page');
+    const pitch = parseFloat(pageEl.style.getPropertyValue('--mushaf-row-pitch'));
+    // Scoped to the page on purpose: a second, unpainted copy of the page tree
+    // sits in the DOM (the fit engine's measuring clone) and every node in it is
+    // 0x0. Counting those rows would measure nodes no reader ever sees.
+    const rows = [...pageEl.querySelectorAll('.mushaf-line')];
     return {
       pitch,
       rows: rows.map((r, i) => {
@@ -50,6 +58,11 @@ test('every row is drawn at the pitch the engine solved @geometry', async ({ pag
           band: r.classList.contains('mushaf-line--banner'),
           lineHeight: +parseFloat(cs.lineHeight).toFixed(2),
           height: +r.getBoundingClientRect().height.toFixed(2),
+          // A page carries TWO row sets: the print's glyph layer, which is drawn,
+          // and the text layer underneath it, which is not (0x0) and exists for the
+          // marked-ayah route and for copy. Only the drawn set can be squashed by a
+          // rule, so the squash assertion below is about those rows alone.
+          painted: r.getBoundingClientRect().height > 0,
         };
       }),
     };
@@ -76,7 +89,13 @@ test('every row is drawn at the pitch the engine solved @geometry', async ({ pag
   //    row may be TALLER than its line box, and on this page every one is by about
   //    2px, because the glyphs and their marks need the room; that is the font,
   //    not a rule beating the fit.
-  const squashed = state.rows.filter((r) => !r.band && r.height < r.lineHeight - 0.5);
+  expect(
+    state.rows.filter((r) => r.painted).length,
+    'rows were actually drawn on the page'
+  ).toBeGreaterThan(0);
+  const squashed = state.rows.filter(
+    (r) => r.painted && !r.band && r.height < r.lineHeight - 0.5
+  );
   expect(
     squashed,
     `rows squashed below their line box: ${JSON.stringify(squashed.slice(0, 5))}`

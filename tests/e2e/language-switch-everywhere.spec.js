@@ -45,6 +45,15 @@ const MODES = [
   },
   {
     name: 'mushaf fullscreen',
+    // (2026-12-28, 5.17.376) THIS MODE IS THE ONE EXCEPTION TO THE RULE ABOVE, AND
+    // IT WAS DECIDED, NOT BROKEN. The floating language button sat on the page's juz
+    // medallion (44 of its 74 pixels at 360x800), so the owner's rule for the fullscreen
+    // mushaf became "the page is the only thing on the screen": assets/css/layout.css
+    // switches off every floating host in this mode - the immersive chrome, the topbar,
+    // the nav, the player bar - and a reader who wants another language leaves the
+    // reader and switches there. So this mode asserts the policy it now has: nothing
+    // floating over the page, and the shell's own switch back one step away.
+    switchDrawn: false,
     enter: async (page) => {
       await page.goto('./#/mushaf?page=1');
       await expect(page.locator('.mushaf-page').first()).toBeVisible({ timeout: 25000 });
@@ -102,6 +111,35 @@ for (const mode of MODES) {
       };
     });
     expect(hiding.topbarHidden, `${mode.name} should hide the topbar`).toBe(true);
+
+    // (2026-12-28) THE FULLSCREEN CHROME OPENS HIDDEN. body.mushaf-fs-idle gives the
+    // floating controls visibility:hidden, so the switch is in the DOM and not on
+    // screen until the reader asks for the chrome; a pointer MOVING over the page is
+    // that ask (app/fullscreen.js chromeActivity). Without this the assertion below
+    // reports "hidden" for a control one gesture away, and the test would call a
+    // working mode unreachable. Harmless in the modes that do not fade.
+    await page.mouse.move(180, 260);
+    await page.mouse.move(200, 320, { steps: 6 });
+    await page.waitForTimeout(400);
+
+    if (mode.switchDrawn === false) {
+      await expect(
+        page.locator('#immersive-chrome'),
+        `${mode.name} draws nothing floating over the page`
+      ).toBeHidden();
+      // One step away, and not a hidden one: leaving the reader brings the shell
+      // back, and the shell is where the switch lives.
+      await page.mouse.move(180, 260);
+      await page.mouse.move(200, 320, { steps: 6 });
+      await page.waitForTimeout(400);
+      await page.locator('[data-action="mushaf-toggle-fullscreen"]').first().click();
+      await expect(page.locator('body')).not.toHaveClass(/is-mushaf-fullscreen/);
+      await expect(
+        page.locator('#topbar'),
+        `the shell, and the switch in it, is back once the reader leaves`
+      ).toBeVisible({ timeout: 8000 });
+      return;
+    }
 
     const sw = page.locator('#immersive-chrome .topbar__lang');
     await expect(sw).toBeVisible({ timeout: 8000 });
