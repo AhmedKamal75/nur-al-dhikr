@@ -436,6 +436,13 @@ export function renderPrayer(state) {
           </div>
         </div>
         ${plogFocusCount ? `<p class="panel__subtext" dir="auto">${escapeHTML(plogMonthLabel)} · ${escapeHTML(t('plog.monthCount', lang, { n: prayerCount(plogFocusCount, lang) }))}</p>` : ''}
+        ${
+          // (v5.17.4xx) THE KEY. A dash under a number with nothing to explain
+          // it is a symbol the reader has to guess at - zero, missed, or no
+          // data. Future cells carry no count at all, so there is nothing to
+          // explain about them and the key says only the one thing.
+          `<p class="panel__subtext plog-month__key" dir="auto">${escapeHTML(t('plog.keyNotRecorded', lang))}</p>`
+        }
       </div>
       <p class="panel__subtext">${t('plog.hint', lang)}</p>
     </section>
