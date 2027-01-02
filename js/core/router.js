@@ -57,7 +57,7 @@ export function parseHash() {
   return { view, params };
 }
 
-function applyFromHash({ initial = false } = {}) {
+function applyFromHash({ initial = false, door = false } = {}) {
   const { view, params } = parseHash();
   // (v4.2) '#main' is the skip-to-content in-page anchor, not a route.
   // It used to flow through as view 'main' → unknown-view normalize → Home
@@ -70,7 +70,7 @@ function applyFromHash({ initial = false } = {}) {
   // reachable that early because the chrome is painted and wired before the
   // download, so on a slow connection a reader could open it and watch boot's
   // own navigation close it.
-  store.dispatch(actions.navigate(view, params, { initial }));
+  store.dispatch(actions.navigate(view, params, { initial, door }));
 }
 
 /* Back/forward traversal flag: popstate always fires BEFORE the accompanying
@@ -91,6 +91,19 @@ function applyFromHash({ initial = false } = {}) {
  * arrives with the flag down and is honored. */
 let popNavigation = false;
 let pushExpected = false;
+let doorExpected = false;
+
+/**
+ * (2027-01-02, Main) A DOOR ARMS, A URL DOES NOT.
+ *
+ * A deliberate in-app navigation to the Kids screen is a reader choosing it, so
+ * it clears the session's exit memory and arms the mode. A history traversal, a
+ * typed or pasted hash, a deep link or a restored tab is not a choice: none of
+ * them clear the exit, so a Back press cannot undo an exit and put a device back
+ * behind the hold-and-gate. go() and replaceGo() are the doors - they arm this
+ * flag immediately before the assignment they make - and the hashchange that
+ * follows reads it. The flag is module-local and one-shot.
+ */
 
 export function consumePopNavigation() {
   const was = popNavigation;
@@ -101,7 +114,9 @@ export function consumePopNavigation() {
 export function initRouter() {
   window.addEventListener('hashchange', () => {
     pushExpected = false;
-    applyFromHash();
+    const byDoor = doorExpected;
+    doorExpected = false;
+    applyFromHash({ door: byDoor });
   });
   window.addEventListener('popstate', () => {
     if (pushExpected) {
@@ -146,6 +161,7 @@ export function go(view, params = {}) {
     return;
   }
   pushExpected = true; // see the popstate note above
+  doorExpected = true; // a tap on a door, not a URL: see A DOOR ARMS below
   window.location.hash = next;
 }
 
@@ -159,5 +175,5 @@ export function go(view, params = {}) {
 export function replaceGo(view, params = {}) {
   const hash = buildHash(view, params);
   window.history.replaceState(window.history.state, '', hash);
-  store.dispatch(actions.navigate(view, params));
+  store.dispatch(actions.navigate(view, params, { door: true }));
 }

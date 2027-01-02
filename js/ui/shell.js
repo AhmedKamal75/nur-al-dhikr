@@ -368,7 +368,7 @@ export function renderNav(state) {
   const lang = state.settings.language;
   const active = state.activeView;
   const collapsed = !!state.settings.navCollapsed;
-  const kidsScoped = state.settings.kidsMode === true;
+  const kidsScoped = state.settings.kidsMode === true || state.kidsSession === true;
   const groups = kidsScoped ? KIDS_NAV_GROUPS : NAV_GROUPS;
 
   // Mobile bottom bar: all seven sections are direct doors. In the kids

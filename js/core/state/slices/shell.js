@@ -85,11 +85,16 @@ export function reduceShell(state, action) {
        * the Kids screen should open the Kids screen, and the hold-to-exit is
        * what makes arriving safe - there is now a mode to leave.
        */
-      const armingKids = action.view === VIEWS.KIDS && state.settings?.kidsMode !== true;
-      const settings = armingKids
-        ? { ...state.settings, kidsMode: true }
-        : state.settings;
-      const view = resolveKidsView(action.view, settings?.kidsMode === true);
+      const enteringKids = action.view === VIEWS.KIDS;
+      // A door arms, a URL does not: a deliberate in-app navigation clears the
+      // session's exit memory, so a parent who exits and then taps the Kids door
+      // goes back in, while Back, a typed hash or a deep link does not undo it.
+      const byDoor = action.door === true;
+      const kidsArmed =
+        state.settings?.kidsMode === true ||
+        state.kidsSession === true ||
+        (enteringKids && (byDoor || state.kidsExited !== true));
+      const view = resolveKidsView(action.view, kidsArmed);
       const params =
         action.params && typeof action.params === 'object' && !Array.isArray(action.params)
           ? action.params
@@ -144,7 +149,10 @@ export function reduceShell(state, action) {
           : state.collections;
       const base = {
         ...state,
-        ...(armingKids ? { settings } : null),
+        // The arm lives in this session only: entering sets it, leaving clears
+        // it, and nothing here touches settings, which are persisted.
+        kidsSession: enteringKids && (byDoor || state.kidsExited !== true),
+        ...(byDoor ? { kidsExited: false } : null),
         collections,
         moodSelection: null,
         activeView: view,
@@ -638,6 +646,17 @@ export function reduceShell(state, action) {
         restored.library = { ...state.library, ...lensed };
       }
       return restored;
+    }
+
+    case 'KIDS_EXIT': {
+      // The hold and the parent gate both land here: the session arm goes and
+      // the deliberate setting goes with it, so the next route is a normal one.
+      return {
+        ...state,
+        kidsSession: false,
+        kidsExited: true,
+        settings: { ...state.settings, kidsMode: false },
+      };
     }
 
     case 'RESET_ALL': {

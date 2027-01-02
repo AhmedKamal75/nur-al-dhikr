@@ -19,7 +19,7 @@ import {
   resolveKidsView,
 } from '../js/core/config/views.js';
 import { reduce } from '../js/core/state/reducer.js';
-import { initialState } from '../js/core/state/initial.js';
+import { initialState, PERSISTED_KEYS } from '../js/core/state/initial.js';
 import { actions } from '../js/core/state/actions.js';
 import { renderNav } from '../js/ui/shell.js';
 import { en as EN_STRINGS } from '../js/core/i18n/en.js';
@@ -75,7 +75,11 @@ describe('kids scope: NAVIGATE backstop', () => {
     let s = reduce(initialState(), actions.updateSettings({ kidsMode: true }));
     s = reduce(s, actions.navigate(VIEWS.KIDS, {}));
     assert.equal(s.activeView, VIEWS.KIDS);
-    s = reduce(s, actions.updateSettings({ kidsMode: false }));
+    // (2027-01-02) the exit is one action now: the hold and the parent gate both
+    // dispatch kidsExit, which clears the deliberate setting AND the visit arm.
+    // Turning the setting off alone no longer leaves the screen, because the
+    // visit that armed it is still armed.
+    s = reduce(s, actions.kidsExit());
     s = reduce(s, actions.navigate(VIEWS.HOME, {}));
     assert.equal(s.activeView, VIEWS.HOME);
   });
@@ -136,41 +140,94 @@ describe('kids scope: strings', () => {
 });
 
 /**
- * (2027-01-02, Main) THE MODE IS ARMED BY THE ROUTE, ON ENTRY.
+ * (2027-01-02, Main) THE MODE IS ARMED BY THE ROUTE, ON ENTRY, AND ONLY FOR THE
+ * VISIT.
  *
- * Reaching #/kids with the mode off rendered the whole Kids screen with
- * kidsMode false: every guard is gated on the mode, so none armed, the full bar
- * stayed up, and the screen still offered a hold-to-exit for a mode that was
- * never on. The route arms it now, at the one place every door passes through.
+ * Reaching #/kids with the mode off rendered the whole Kids screen with the mode
+ * false: every guard is gated on it, so none armed, the full bar stayed up, and
+ * the screen still offered a hold-to-exit for a mode that was never on.
+ *
+ * Arming it in settings was the first attempt and the reviewer caught what it
+ * means: settings are persisted, so one visit to a shared link would leave a
+ * device in Kids mode after the URL was gone, with Back eaten and the only exit a
+ * two-second hold behind a parent gate. A URL is not a decision. The arm lives in
+ * the session now and never reaches settings.
  */
-describe('kids scope: the route arms the mode', () => {
-  test('arriving at the Kids route with the mode off turns the mode on', () => {
+describe('kids scope: the route arms the mode for the visit only', () => {
+  test('arriving at the Kids route arms the visit and writes nothing to settings', () => {
     const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
     const after = reduce(off, actions.navigate(VIEWS.KIDS, {}));
-    assert.equal(after.settings.kidsMode, true, 'the mode is on after arriving');
-    assert.equal(after.activeView, VIEWS.KIDS, 'and the reader is on the Kids screen');
+    assert.equal(after.activeView, VIEWS.KIDS, 'the reader is on the Kids screen');
+    assert.equal(after.kidsSession, true, 'the visit is armed');
+    assert.equal(after.settings.kidsMode, false, 'and the persisted setting is untouched');
   });
 
-  test('arriving at the Kids route with the mode already on changes nothing about it', () => {
-    const on = { ...initialState(), settings: { ...initialState().settings, kidsMode: true } };
-    const after = reduce(on, actions.navigate(VIEWS.KIDS, {}));
-    assert.equal(after.settings.kidsMode, true);
-    assert.equal(after.activeView, VIEWS.KIDS);
+  test('the arm is not in the persisted keys', () => {
+    assert.ok(!PERSISTED_KEYS.includes('kidsSession'), 'kidsSession must never be persisted');
   });
 
-  test('the exit clears the mode and an ordinary route lands normally', () => {
+  test('a scoped route during the visit still lands on Kids', () => {
     const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
     const armed = reduce(off, actions.navigate(VIEWS.KIDS, {}));
-    // hold-to-exit dispatches exactly this, then navigates home
-    const left = reduce(armed, actions.updateSettings({ kidsMode: false }));
-    assert.equal(left.settings.kidsMode, false, 'the mode is off after the exit');
-    const home = reduce(left, actions.navigate(VIEWS.HOME, {}));
-    assert.equal(home.activeView, VIEWS.HOME, 'and Home is reachable again');
+    const after = reduce(armed, actions.navigate(VIEWS.SETTINGS, {}));
+    assert.equal(after.activeView, VIEWS.KIDS, 'the visit still scopes');
+    assert.equal(after.settings.kidsMode, false);
   });
 
-  test('the mode being on still scopes an ordinary route to Kids', () => {
+  test('the exit releases the visit and Home is reachable again', () => {
+    const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    const armed = reduce(off, actions.navigate(VIEWS.KIDS, {}));
+    // the hold and the parent gate both dispatch exactly this
+    const left = reduce(armed, actions.kidsExit());
+    assert.equal(left.kidsSession, false, 'the visit arm is gone');
+    assert.equal(left.settings.kidsMode, false);
+    const home = reduce(left, actions.navigate(VIEWS.HOME, {}));
+    assert.equal(home.activeView, VIEWS.HOME, 'and Home is reachable again');
+    assert.equal(home.kidsSession, false, 'a plain route does not re-arm');
+  });
+
+  test('a deliberate mode still scopes an ordinary route', () => {
     const on = { ...initialState(), settings: { ...initialState().settings, kidsMode: true } };
     const after = reduce(on, actions.navigate(VIEWS.SETTINGS, {}));
     assert.equal(after.activeView, VIEWS.KIDS, 'a scoped route still lands on Kids');
+  });
+
+  test('a cold load of Home is not scoped by a previous visit', () => {
+    // The persisted state is what a cold load restores: settings only. A visit
+    // that was armed in a previous session cannot be in it.
+    const cold = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    assert.equal(cold.kidsSession, false, 'a fresh state is not armed');
+    const home = reduce(cold, actions.navigate(VIEWS.HOME, {}));
+    assert.equal(home.activeView, VIEWS.HOME, 'Home lands on Home');
+  });
+});
+
+/**
+ * (2027-01-02, Main) A DOOR ARMS, A URL DOES NOT.
+ *
+ * After an exit, a Back press or a typed hash must not put the reader back behind
+ * the hold-and-gate, but tapping the Kids door is a choice and does arm.
+ */
+describe('kids scope: a door arms, a URL does not', () => {
+  test('after an exit, a deliberate navigation to Kids arms', () => {
+    const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    const armed = reduce(off, actions.navigate(VIEWS.KIDS, {}));
+    const left = reduce(armed, actions.kidsExit());
+    const byDoor = reduce(left, actions.navigate(VIEWS.KIDS, {}, { door: true }));
+    assert.equal(byDoor.activeView, VIEWS.KIDS, 'the door opens the Kids screen');
+    assert.equal(byDoor.kidsSession, true, 'and arms the visit');
+    assert.equal(byDoor.kidsExited, false, 'the exit memory is cleared by a choice');
+    assert.equal(byDoor.settings.kidsMode, false, 'still nothing written to settings');
+  });
+
+  test('after an exit, a history traversal to Kids does not arm', () => {
+    const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    const armed = reduce(off, actions.navigate(VIEWS.KIDS, {}));
+    const left = reduce(armed, actions.kidsExit());
+    const traversal = reduce(left, actions.navigate(VIEWS.KIDS, {}, { door: false }));
+    assert.equal(traversal.activeView, VIEWS.KIDS, 'the URL still shows the screen');
+    assert.equal(traversal.kidsSession, false, 'but it does not arm');
+    const home = reduce(traversal, actions.navigate(VIEWS.HOME, {}));
+    assert.equal(home.activeView, VIEWS.HOME, 'so leaving needs no gate');
   });
 });
