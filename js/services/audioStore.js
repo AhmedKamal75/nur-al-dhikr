@@ -26,13 +26,48 @@ let dbPromise = null;
  * the localStorage app state, with no warning. Oldest-ts records evict
  * first once the cap is crossed (user recordings never evict).
  */
-export const AUDIO_CACHE_DEFAULT_MAX_BYTES = 200 * 1024 * 1024; // 200 MiB (v5.13.0, V10: 2 GiB was 10x a 200MB-free phone)
-let audioCacheMaxBytes = AUDIO_CACHE_DEFAULT_MAX_BYTES;
+export const AUDIO_CACHE_DEFAULT_MAX_BYTES = 200 * 1024 * 1024; // kept for tests that name the old constant
+/**
+ * (v5.17.4xx) NO CAP UNTIL THE READER SETS ONE.
+ *
+ * This was 200 MiB, applied at boot whenever no budget was stored - so every
+ * reader who never touched the slider had audio deleted, oldest first, at a
+ * number he never chose, silently. The screen showed the same 200 as though he
+ * had picked it. A number nobody chose is not a policy.
+ *
+ * null means "no fixed cap". Eviction then happens only under real pressure
+ * from the device, measured against the quota the browser reports, never
+ * against a constant of ours.
+ */
+let audioCacheMaxBytes = null;
+
+/**
+ * How much of the origin's quota is kept free before anything is evicted.
+ *
+ * A FRACTION, not a size, because the only number in the decision should be one
+ * the device reported: 2 GiB free on a 4 GiB quota is not the same situation as
+ * 2 GiB on a 200 GiB one, and a fixed floor would treat them alike. 5% is the
+ * point where a browser starts treating an origin as a hoarder and evicts
+ * best-effort data - including the app's own state - without asking.
+ */
+const FREE_QUOTA_FRACTION = 0.05;
+
+/** The origin's quota and usage, or null when the browser will not say. */
+async function storageEstimate() {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.storage?.estimate) return null;
+    const { usage, quota } = await navigator.storage.estimate();
+    if (!Number.isFinite(quota) || quota <= 0) return null;
+    return { usage: Number.isFinite(usage) ? usage : 0, quota };
+  } catch {
+    return null;
+  }
+}
 
 /** Test seam: override the cap (pass the default constant to restore). */
 export function setAudioCacheCapForTests(bytes) {
   const n = Math.floor(Number(bytes));
-  audioCacheMaxBytes = Number.isFinite(n) && n >= 0 ? n : AUDIO_CACHE_DEFAULT_MAX_BYTES;
+  audioCacheMaxBytes = Number.isFinite(n) && n >= 0 ? n : null;
 }
 
 /**
@@ -43,12 +78,10 @@ export function setAudioCacheCapForTests(bytes) {
 export function applyAudioCacheCapFromSettings(settings) {
   try {
     const mb = Math.round(Number(settings?.audio?.audioCacheMB));
-    audioCacheMaxBytes =
-      Number.isFinite(mb) && mb >= 50 && mb <= 500
-        ? mb * 1024 * 1024
-        : AUDIO_CACHE_DEFAULT_MAX_BYTES;
+    // Absent, empty or out of range is "no cap", not "200 MiB by default".
+    audioCacheMaxBytes = Number.isFinite(mb) && mb >= 50 && mb <= 500 ? mb * 1024 * 1024 : null;
   } catch {
-    audioCacheMaxBytes = AUDIO_CACHE_DEFAULT_MAX_BYTES;
+    audioCacheMaxBytes = null;
   }
   return audioCacheMaxBytes;
 }
@@ -340,9 +373,24 @@ export async function enforceAudioCacheCap({
   list = listAudioRecords,
   remove = deleteAudioByKey,
   cap = audioCacheMaxBytes,
+  estimate = storageEstimate,
 } = {}) {
   try {
-    const drop = planCacheEviction(await list(), cap);
+    const rows = await list();
+    const total = rows.reduce((a, r) => a + (Number.isFinite(r.bytes) ? r.bytes : 0), 0);
+    let target = Number.isFinite(cap) && cap > 0 ? cap : null;
+    if (target == null) {
+      // No budget set: evict only if the DEVICE is short. The floor is a
+      // fraction of the quota the browser reports, and if it will not report
+      // one, nothing is evicted - an unknown device is not a licence to delete.
+      const space = await estimate();
+      if (!space) return [];
+      const free = space.quota - space.usage;
+      const floor = Math.floor(space.quota * FREE_QUOTA_FRACTION);
+      if (free >= floor) return [];
+      target = Math.max(0, total - (floor - free));
+    }
+    const drop = planCacheEviction(rows, target);
     for (const key of drop) {
       try {
         await remove(key);
