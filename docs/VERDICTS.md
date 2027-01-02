@@ -211,6 +211,10 @@ commit on the release's history.
   superseded by `c3b2e2ce8e81b6f64802860ce4374f773eb11159` before it was placed in the table above. The row
   above it is the same release at the head that shipped, with the note amended twice. Recorded here rather than
   dropped, because a verdict that was received and then overtaken is still part of what happened.
+- `agentmsg-01MBANBAX070XW0A0HWV06QJWS` - verdict on `f7e8d7e4b145c866312a48f28c9e18816e01ff49` for 5.17.426,
+  superseded by `c3b2e2ce8e81b6f64802860ce4374f773eb11159` before it was placed in the table above. Placed from
+  the reviewer's resent row (1730 bytes, sha256 547a5a0f...c440), not from a note: `agentmsg-01MBANBG5XBRJ19C4KNED9V30A`
+  is the envelope the file travelled in, one message later, and is not the verdict message.
 - `agentmsg-01MB4ET4D8VZ3WQ7XK6H2N9C5R` - typed by hand before the send that would have returned
   an id existed; it names nothing. Never used in a marker or a release note. Kept here because a
   record that quietly drops what happened is not a record.
