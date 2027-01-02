@@ -69,7 +69,27 @@ export function reduceShell(state, action) {
       // route — taps, deep links, palette picks, history traversals —
       // lands on the Kids home. Tap paths toast via handlers/navigation.js;
       // the reducer stays pure and silent.
-      const view = resolveKidsView(action.view, state.settings?.kidsMode === true);
+      /**
+       * (2027-01-02, Main) THE MODE IS ARMED BY THE ROUTE, ON ENTRY.
+       *
+       * Reaching #/kids by a typed or pasted address, a history traversal or a
+       * deep link used to render the whole Kids screen with kidsMode false:
+       * every guard is gated on the mode being true, so none armed, the full
+       * bar and the drawer stayed up, and the screen still offered its
+       * hold-to-exit button - an adult arriving by an ordinary door was asked
+       * to prove they were a grown-up to leave a mode that was never on.
+       *
+       * Arming here fixes both halves at the one place every door passes
+       * through, so a door added later is safe by construction. Refusing the
+       * route would be safer in the abstract and worse in practice: a link to
+       * the Kids screen should open the Kids screen, and the hold-to-exit is
+       * what makes arriving safe - there is now a mode to leave.
+       */
+      const armingKids = action.view === VIEWS.KIDS && state.settings?.kidsMode !== true;
+      const settings = armingKids
+        ? { ...state.settings, kidsMode: true }
+        : state.settings;
+      const view = resolveKidsView(action.view, settings?.kidsMode === true);
       const params =
         action.params && typeof action.params === 'object' && !Array.isArray(action.params)
           ? action.params
@@ -124,6 +144,7 @@ export function reduceShell(state, action) {
           : state.collections;
       const base = {
         ...state,
+        ...(armingKids ? { settings } : null),
         collections,
         moodSelection: null,
         activeView: view,

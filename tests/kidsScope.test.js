@@ -134,3 +134,43 @@ describe('kids scope: strings', () => {
     assert.ok(src.indexOf('kidsScopeGuard', navAt) > -1, 'navigate is scope-guarded');
   });
 });
+
+/**
+ * (2027-01-02, Main) THE MODE IS ARMED BY THE ROUTE, ON ENTRY.
+ *
+ * Reaching #/kids with the mode off rendered the whole Kids screen with
+ * kidsMode false: every guard is gated on the mode, so none armed, the full bar
+ * stayed up, and the screen still offered a hold-to-exit for a mode that was
+ * never on. The route arms it now, at the one place every door passes through.
+ */
+describe('kids scope: the route arms the mode', () => {
+  test('arriving at the Kids route with the mode off turns the mode on', () => {
+    const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    const after = reduce(off, actions.navigate(VIEWS.KIDS, {}));
+    assert.equal(after.settings.kidsMode, true, 'the mode is on after arriving');
+    assert.equal(after.activeView, VIEWS.KIDS, 'and the reader is on the Kids screen');
+  });
+
+  test('arriving at the Kids route with the mode already on changes nothing about it', () => {
+    const on = { ...initialState(), settings: { ...initialState().settings, kidsMode: true } };
+    const after = reduce(on, actions.navigate(VIEWS.KIDS, {}));
+    assert.equal(after.settings.kidsMode, true);
+    assert.equal(after.activeView, VIEWS.KIDS);
+  });
+
+  test('the exit clears the mode and an ordinary route lands normally', () => {
+    const off = { ...initialState(), settings: { ...initialState().settings, kidsMode: false } };
+    const armed = reduce(off, actions.navigate(VIEWS.KIDS, {}));
+    // hold-to-exit dispatches exactly this, then navigates home
+    const left = reduce(armed, actions.updateSettings({ kidsMode: false }));
+    assert.equal(left.settings.kidsMode, false, 'the mode is off after the exit');
+    const home = reduce(left, actions.navigate(VIEWS.HOME, {}));
+    assert.equal(home.activeView, VIEWS.HOME, 'and Home is reachable again');
+  });
+
+  test('the mode being on still scopes an ordinary route to Kids', () => {
+    const on = { ...initialState(), settings: { ...initialState().settings, kidsMode: true } };
+    const after = reduce(on, actions.navigate(VIEWS.SETTINGS, {}));
+    assert.equal(after.activeView, VIEWS.KIDS, 'a scoped route still lands on Kids');
+  });
+});
