@@ -2706,9 +2706,13 @@ body.is-ambient #main {
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-primary) 45%, transparent));
 }
 .tasbih-dial__count {
-  /* 72px at the default dial, and never larger than a third of it — so the
-     200% type scale cannot push the numeral out of its own ring. */
-  font-size: min(4.5rem, calc(var(--tasbih-dial-size) * 0.3));
+  /* 37% of the dial: the numeral is the thing being counted, and at the
+     smallest dial the app ships (210px, on a 390-wide phone) a third of it
+     rendered as a 63px dot sitting above the ring rather than as a number.
+     The cap is above that ratio at the smallest dial so it never clips the
+     intent; it exists only so the 200% type scale cannot push the numeral out
+     of its own ring. */
+  font-size: min(5rem, calc(var(--tasbih-dial-size) * 0.37));
   font-weight: 800;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;

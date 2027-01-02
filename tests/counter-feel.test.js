@@ -24,6 +24,7 @@ import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..');
 const css = readFileSync(join(ROOT, 'assets/css/cards.css'), 'utf8');
+const deslopify = readFileSync(join(ROOT, 'assets/css/deslopify.css'), 'utf8');
 const view = readFileSync(join(ROOT, 'js/views/tasbih.js'), 'utf8');
 
 const block = (selector) => {
@@ -35,14 +36,38 @@ const block = (selector) => {
 };
 
 describe('the numeral is the hero, not the ring', () => {
-  test('the numeral is a third of the dial — the measured 72px at default', () => {
-    const dial = block('.tasbih-dial {');
-    assert.match(dial, /--tasbih-dial-size:\s*240px/, 'dial is 240px');
-    const num = block('.tasbih-dial__count {');
-    assert.match(
-      num,
-      /min\(4\.5rem,\s*calc\(var\(--tasbih-dial-size\)\s*\*\s*0\.3\)\)/,
-      '72px, and never more than a third of the dial'
+  test('the numeral reads as the number at the smallest dial the app ships', () => {
+    // The dial's real size is the clamp in deslopify.css — 210px on the
+    // narrowest phone, 250px at the widest — and cards.css carries the
+    // fallback. The numeral has to be the thing being counted at the SMALLEST
+    // of those, because that is where it was a 63px dot above a ring on a
+    // 390-wide screen while every screenshot review was done at a wider one.
+    const count = block('.tasbih-dial__count {');
+    const ratio = Number((count.match(/var\(--tasbih-dial-size\)\s*\*\s*([0-9.]+)/) || [])[1]);
+    const capRem = Number((count.match(/min\(([0-9.]+)rem/) || [])[1]);
+    const clamp = (deslopify.match(/--tasbih-dial-size:\s*clamp\((\d+)px/) || [])[1];
+
+    assert.ok(Number.isFinite(ratio), 'the numeral is sized against the dial, not in a fixed px');
+    assert.ok(
+      Number.isFinite(capRem),
+      'the numeral has a cap, so the type scale cannot overflow the ring'
+    );
+    assert.ok(clamp, 'the dial size is a clamp in deslopify.css');
+
+    const smallestDial = Number(clamp);
+    const cap = capRem * 16;
+    const atSmallest = Math.min(cap, ratio * smallestDial);
+
+    assert.ok(
+      ratio >= 0.35 && ratio <= 0.4,
+      `the numeral is ${ratio} of the dial. Below 0.35 the largest number on the screen ` +
+        'reads as a dot above a ring, which is what it was at 0.3 on a 390-wide phone; ' +
+        'above 0.4 it crowds the ring it is meant to sit inside.'
+    );
+    assert.ok(
+      atSmallest >= 0.35 * smallestDial,
+      `at the ${smallestDial}px dial the numeral renders at ${atSmallest}px, under 35% of the dial. ` +
+        'Raise the ratio or the cap — the cap is not there to hold the numeral down at the small end.'
     );
   });
 
