@@ -25,6 +25,14 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.436 - The downloads page is lighter to open
+
+Arabic title: صفحة التنزيلات بقت أخف عند الفتح
+
+- The app re-applied the whole theme on every state change, and a state change is how anything in this app says anything happened. The theme is now applied only when the theme itself changes: on the offline library page, 172 writes to the root element on entry down to 28.
+  Arabic: كان التطبيق بيعيد تلوين الصفحة كلها مع كل تغيير صغير. دلوقتي بيعيدها بس لما الثيم نفسه يتغيّر، فصفحة التنزيلات بقت تفتح أخف.
+  Date: 2027-01-02
+
 ## v5.17.435 - A tap on a word brings the bar back
 
 Arabic title: الضغط على كلمة بيرجّع الشريط
