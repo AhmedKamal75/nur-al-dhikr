@@ -31,6 +31,18 @@ const ROOT = new URL('..', import.meta.url).pathname;
  * keeps package-lock.json honest: it holds ninety-odd dependency versions, and a
  * shape-based pattern happily "bumps" all of them.
  */
+// A version ships with the sentence that describes it or it does not ship. The
+// heading is matched whole, not as a prefix, so v5.17.42 cannot satisfy v5.17.428,
+// and it is the version about to be written that is looked for, not the current
+// one, so the first release after this check cannot pass on its predecessor's entry.
+export function hasChangelogEntry(changelog, version) {
+  return String(changelog)
+    .split('\n')
+    .some((line) =>
+      new RegExp(`^#\\s*v${version.replace(/\./g, '\\.')}(?:\\s|$)`).test(line.trim())
+    );
+}
+
 export const MARKERS = [
   { file: 'package.json', expect: 1 },
   { file: 'package-lock.json', expect: 2 },
@@ -74,6 +86,18 @@ function main() {
   if (!/^\d+\.\d+\.\d+$/.test(next ?? '')) {
     console.error('usage: node scripts/bump-version.mjs <major.minor.patch>');
     process.exit(2);
+  }
+
+  // Only a person can say what a release did, so the changelog cannot be
+  // generated - it can only be required. This stops before a single file is
+  // touched, because a half-bumped tree looks done and an unbumped one does not.
+  const changelog = readFileSync(ROOT + 'CHANGELOG.md', 'utf8');
+  if (!hasChangelogEntry(changelog, next)) {
+    console.error(
+      `bump: CHANGELOG.md has no "# v${next} " entry. Write what this release changes, then bump: ` +
+        'the version and the sentence describing it ship together.'
+    );
+    process.exit(1);
   }
 
   const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });

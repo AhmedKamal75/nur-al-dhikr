@@ -2,6 +2,10 @@
 
 - The reading clock counts the seconds you spend on a page from the moment it appears, not from after it opens.
 
+# v5.17.428 - Citations checked against the page
+
+- Thirteen du'a cards are different: twelve edited and one removed as a duplicate of a card the library already had. Counted by what changed, citations moved on nine of them, wording on three, grades on five, and notes on six - a card can appear under more than one of those, so they do not add up to thirteen. Every moved citation now points at the number that carries the card's words.
+
 # v5.17.426 - Palette tiles and real sizes
 
 - Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.
