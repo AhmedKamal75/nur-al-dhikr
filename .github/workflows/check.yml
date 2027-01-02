@@ -63,10 +63,21 @@ on:
 concurrency:
   # (v5.17.375, Main's ruling) A REVIEW BRANCH EXISTS TO PRODUCE A DURABLE PROOF
   # PER HEAD, so a follow-up push must not cancel the run that proves the head
-  # under review: the group takes the sha as well as the ref off main. A
-  # superseded MAIN run is still cancelled, because the newer one covers it.
+  # under review: the group takes the sha as well as the ref off main.
+  #
+  # (2027-01-02, Main's ruling) MAIN DOES NOT CANCEL ITSELF. The line above used
+  # to read `cancel-in-progress: true`, which on main killed the run for the
+  # previous push every time a new one landed: measured today, 54 check runs on
+  # main, 42 cancelled, 11 failed and not one completed green. A check that runs
+  # and decides nothing is worse than no check, because it is counted as
+  # coverage - and this was the third of those tonight, after the verdict gate
+  # being cancellable and the format step stopping the job before the tests ran.
+  # A main push now queues behind the last one instead of killing it. Main takes
+  # a handful of pushes a day, so the queue is a few runs at worst, and a run
+  # that finishes is worth more than a run that starts sooner. Pull requests and
+  # review branches still supersede their own previous run.
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}${{ github.ref != 'refs/heads/main' && format('-{0}', github.sha) || '' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # Every job carries a timeout-minutes. Two of them already did;
 # the other six inherited GitHub's six-hour default, so a hang there was
