@@ -1,3 +1,7 @@
+# v5.17.426 - Palette tiles and real sizes
+
+- Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.
+
 # v5.17.425 - Clearer offline download card
 
 - The Offline library now tells you what the download costs before you turn it on, and no longer shows a storage figure against a quota no device has.

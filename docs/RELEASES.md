@@ -24,6 +24,14 @@ shape how an entry has to be written:
 
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 
+## v5.17.426 - Palette tiles and real sizes
+
+Arabic title: مربّعات الألوان والأحجام الحقيقية
+
+- Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.
+  Arabic: مربّعات لوحة الألوان في الإعدادات تعرض الآن ألوان لوحتها هي في الوضع الذي تقرأ به، وصار التطبيق يقول لك ما يُتوقَّع أن يكلّفه كل تنزيل — نحو ٣١٠ ميجابايت للكل — ويعرض من التخزين بياناته هو لا بيانات الموقع كله.
+  Date: 2027-01-02
+
 ## v5.17.425 - Clearer offline download card
 
 Arabic title: بطاقة أوضح للتحميل دون اتصال

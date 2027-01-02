@@ -2,6 +2,14 @@
   "source": "docs/RELEASES.md",
   "releases": [
     {
+      "version": "5.17.426",
+      "title": "Palette tiles and real sizes",
+      "titleAr": "مربّعات الألوان والأحجام الحقيقية",
+      "date": "2027-01-02",
+      "en": "Each palette tile in Settings now shows that palette's own colours in the mode you are reading in, the Offline library says what each download is expected to cost - about 310 MB for everything - and the storage figures are the app's own data rather than the whole site's.",
+      "ar": "مربّعات لوحة الألوان في الإعدادات تعرض الآن ألوان لوحتها هي في الوضع الذي تقرأ به، وصار التطبيق يقول لك ما يُتوقَّع أن يكلّفه كل تنزيل — نحو ٣١٠ ميجابايت للكل — ويعرض من التخزين بياناته هو لا بيانات الموقع كله."
+    },
+    {
       "version": "5.17.425",
       "title": "Clearer offline download card",
       "titleAr": "بطاقة أوضح للتحميل دون اتصال",
@@ -32,14 +40,6 @@
       "date": "2027-01-01",
       "en": "In the top bar, Nūr al-Dhikr now appears whole at any screen width. On very narrow screens the mark stands alone, and the name is still read aloud by a screen reader.",
       "ar": "في الشريط العلوي، يظهر اسم «نور الذكر» كاملاً على أي عرض شاشة. على الشاشات الضيقة جداً يظهر الرمز وحده، ويبقى الاسم مقروءاً لقارئ الشاشة."
-    },
-    {
-      "version": "5.17.421",
-      "title": "The name is no longer cut",
-      "titleAr": "الاسم ما بقاش يتقطع",
-      "date": "2027-01-01",
-      "en": "On screens 360px wide or narrower, the app's name was cut off in the top bar and read \"Nūr al-...\". It now shows the mark alone at that width; the full name is still there on wider screens and for a screen reader.",
-      "ar": "على الشاشات اللي عرضها ٣٦٠ بكسل أو أقل، كان اسم التطبيق بيتقطع في الشريط اللي فوق ويظهر «Nūr al-...». دلوقتي في العرض ده بيظهر الرمز لوحده، والاسم الكامل لسه موجود على الشاشات الأوسع وللقارئ اللي بيستخدم قارئ شاشة."
     }
   ]
 }
