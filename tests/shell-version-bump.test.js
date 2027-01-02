@@ -125,3 +125,71 @@ describe('contract: a shell byte that changes takes the version with it', () => 
     }
   });
 });
+
+/**
+ * THE RANGE RULE, WHICH IS THE GUARD. The tip rule above judges one commit; the fold that
+ * produced this file changed views.js in an ancestor merge and bumped nothing at the tip,
+ * so the tip rule would have passed it. This compares the MERGE BASE WITH MAIN to the tip
+ * as a whole: net shell bytes changed AND net version changed.
+ *
+ * Whole-range rather than per-commit on purpose. Per-commit refuses a branch that changes
+ * shell files early and bumps at the end, which is a legitimate shape; the net comparison
+ * passes it, because the reader's cache name moved relative to what he holds. It also
+ * passes "change, bump, change again", which is correct for the same reason.
+ *
+ * IT FAILS WHEN IT CANNOT COMPUTE THE MERGE BASE rather than skipping. A guard that skips
+ * on a shallow checkout is the decoration this file exists to replace - the tip rule had
+ * exactly that hole one layer up, where a one-commit checkout made HEAD^ vanish.
+ */
+describe('contract: a branch that changes shell bytes against main takes the version with it', () => {
+  test('merge base to tip: net shell change implies net version change', () => {
+    const base = mergeBaseWithMain();
+    assert.ok(
+      base,
+      'could not compute the merge base with main, so this guard cannot decide anything. ' +
+        'That is a failure, not a skip: fetch the full history (fetch-depth: 0) for this leg.'
+    );
+
+    const paths = new Set([...shellPathsAt(base), ...shellPathsAt('HEAD')]);
+    const changed = [];
+    for (const path of paths) {
+      const a = bytesAt(base, path);
+      const b = bytesAt('HEAD', path);
+      const same = a && b ? a.equals(b) : a === b;
+      if (!same) changed.push(path);
+    }
+
+    const versionBase = versionAt(base);
+    const versionHead = versionAt('HEAD');
+
+    if (changed.length === 0) {
+      assert.ok(true, 'this branch changes no shell bytes against main');
+      return;
+    }
+    assert.notEqual(
+      versionHead,
+      versionBase,
+      `this branch changes cache-first bytes (${changed.join(', ')}) against its merge ` +
+        `base with main and the version does not move (both v${versionHead}). A reader who ` +
+        `holds v${versionHead} keeps the old bytes: the cache is named after the version. ` +
+        'The branch has to be a release - five markers moved and the shell re-stamped.'
+    );
+  });
+});
+
+/** The commit main and this branch last agreed on, or null when it cannot be computed. */
+function mergeBaseWithMain() {
+  for (const ref of ['origin/main', 'main']) {
+    try {
+      return execFileSync('git', ['merge-base', ref, 'HEAD'], {
+        cwd: ROOT,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+        .toString()
+        .trim();
+    } catch {
+      // try the next name
+    }
+  }
+  return null;
+}
