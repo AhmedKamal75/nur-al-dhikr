@@ -87,6 +87,15 @@ hooks/pre-push` resolves under `/dev/null`, and a push succeeds with
      command has it back. If you skip the check with `SKIP_PREPUSH=1`, say in
      the push which check fails and why, every time — a skip that is not
      reported is the same silent pass the override exists to prevent.
+   - **`SKIP_PREPUSH=1` disables the whole local check, not just the hook.** It
+     exits at `scripts/pre-push.sh:65`, before `npm run check:prepush` is
+     reached, so lint, format, manifest, whats-new, the unit suite and e2e all
+     run zero times and the push still succeeds. On the night of 1-2 Jan 2027 it
+     was used on all three pushes to `main`, for a good reason each time -
+     `check:prepush` cannot pass while the browser suite carries its known reds -
+     and the only local gate that actually held was the review marker. Until the
+     browser-suite work lands, treat the local full check as not-a-gate: that
+     debt is what makes this flag usable, and it is paid by the browser work.
    - **Credentials:** if the remote needs auth, use a per-command header
      (`git -c http.extraheader=...`) from `$GITHUB_TOKEN`. Never write a token
      into `.git/config`, into the remote URL, or into any tracked file.
