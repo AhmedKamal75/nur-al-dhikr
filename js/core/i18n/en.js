@@ -2376,6 +2376,7 @@ export const en = {
     'Tap the circle beside a prayer to log it — once for prayed, twice for in congregation. A private record, today only.',
   'plog.streak': '{n} streak',
   'plog.monthCount': '{n} this month',
+  'plog.notRecorded': 'not recorded',
   // (v5.10.1) 30-day log insights (positive framing, same anti-guilt rule).
   'plog.rate30': '{n}% of prayers logged in the last 30 days',
   'plog.jamaahRate': '{n}% of logged prayers in congregation',

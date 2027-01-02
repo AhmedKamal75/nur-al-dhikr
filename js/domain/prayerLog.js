@@ -193,19 +193,41 @@ export function prayerInsights(dailyChecklist, days = 30, today = new Date()) {
  * reads the dailyChecklist map, never statistics. Pure lookup: the grid
  * EDIT nothing, and there are deliberately no streak fields here.
  */
-export function prayerMonthCells(dailyChecklist, refDate = new Date()) {
+export function prayerMonthCells(dailyChecklist, refDate = new Date(), today = new Date()) {
   const map = dailyChecklist && typeof dailyChecklist === 'object' ? dailyChecklist : {};
   const year = refDate.getFullYear();
   const month = refDate.getMonth();
   const startOffset = new Date(year, month, 1).getDay(); // 0 = Sunday
   const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayKey = dateKey(
+    today instanceof Date && !Number.isNaN(today.getTime()) ? today : new Date()
+  );
   const cells = [];
   for (let i = 0; i < startOffset; i += 1) cells.push(null);
   for (let day = 1; day <= daysInMonth; day += 1) {
     const d = new Date(year, month, day);
-    const entry = map[dateKey(d)];
+    const key = dateKey(d);
+    const entry = map[key];
     const count = loggedCount(entry);
-    cells.push({ key: dateKey(d), date: d, count, complete: dayComplete(entry) });
+    /**
+     * (v5.17.4xx) THREE STATES, NOT ONE FALLBACK.
+     *
+     * This grid used to have two: prayed and in congregation. A day with no
+     * entry fell back to zero, so every cell in every month announced "0/5" -
+     * including days that had not happened yet, and months from before the app
+     * was installed. A screen-reader user was told he had prayed none of five
+     * prayers on a date sixteen days in the future, which for a Muslim is not a
+     * display bug.
+     *
+     * 'future'      - the day has not arrived; nothing has been asked of it,
+     *                 so it gets no count at all.
+     * 'recorded'    - there is an entry; the count is his.
+     * 'unrecorded'  - the day has passed with no entry; the app does not know
+     *                 whether he prayed, and saying zero is a claim about his
+     *                 worship that it cannot support.
+     */
+    const state = entry ? 'recorded' : key > todayKey ? 'future' : 'unrecorded';
+    cells.push({ key, date: d, count, complete: dayComplete(entry), state });
   }
   return cells;
 }

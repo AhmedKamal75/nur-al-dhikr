@@ -1826,6 +1826,23 @@ span.offline-row__status.missing-data {
 .plog-month__cell--b0 {
   background: var(--color-surface-alt);
 }
+/* (v5.17.4xx) THE EYE AND THE EAR SAY THE SAME THING. A day that has not
+   happened is drawn as an outline with nothing in it - nothing has been asked
+   of it - and a day that passed with no entry keeps the neutral fill but shows
+   a dash, because "we do not know" is not "you prayed none". Before this both
+   were the same beige cell and only the accessible name said zero. */
+.plog-month__cell--future {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  color: var(--color-text-secondary);
+}
+.plog-month__cell--unrecorded::after {
+  content: '\2013';
+  display: block;
+  font-size: 0.7em;
+  line-height: 0.6;
+  color: var(--color-text-secondary);
+}
 .plog-month__cell--b1 {
   background: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-surface));
 }
