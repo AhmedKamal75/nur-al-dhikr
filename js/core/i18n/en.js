@@ -387,8 +387,16 @@ export const en = {
   'offline.cacheLimitToggle': 'Limit download size',
   'offline.cacheLimitNone': 'No limit',
 
-  'offline.cacheLimitHint':
-    'Oldest downloads are removed first when full. Your own adhan recordings are never removed.',
+  // (2027-01-02, Main) THE PANEL STOPPED TELLING THE TRUTH. The line used to say
+  // the oldest downloads are removed when full, and the 200 MB cap that did that
+  // is gone: on the default setting the app removes nothing. Two states now, and
+  // the adhan clause is identical in both on purpose - it is true in both, and
+  // keeping it in one place means the day the behaviour changes again only the
+  // first clause has to move.
+  'offline.cacheLimitHintNone':
+    'No limit: the app makes room only when the device genuinely needs it. Your own adhan recordings are never removed.',
+  'offline.cacheLimitHintSet':
+    'When the limit is reached, the oldest downloads are removed first. Your own adhan recordings are never removed.',
   'offline.storageModeTitle': 'Storage mode',
   'offline.storageModeBody':
     'Standard keeps full-size files (fast to open, about {normal}). Compressed stores zipped files (about {compressed}) and unzips on open — slower, kinder to storage and data. Applies to new downloads; switching clears downloaded text.',

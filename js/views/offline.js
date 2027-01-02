@@ -228,7 +228,9 @@ export function renderOffline(state) {
       </label>`
           : `<p class="panel__subtext">${escapeHTML(t('offline.cacheLimitNone', lang))}</p>`
       }
-      <p class="panel__subtext">${escapeHTML(t('offline.cacheLimitHint', lang))}</p>`;
+      <p class="panel__subtext">${escapeHTML(
+        t(cacheLimitOn ? 'offline.cacheLimitHintSet' : 'offline.cacheLimitHintNone', lang)
+      )}</p>`;
 
   const probe = state.offlineProbe || null;
   const rows = OFFLINE_GROUPS.map((g) => {
