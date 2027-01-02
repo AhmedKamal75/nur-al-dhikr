@@ -86,6 +86,41 @@ class MushafViewportTest {
     @Config(sdk = [34], qualifiers = "ar-rEG-w800dp-h1280dp-xxhdpi")
     fun `a tablet keeps the page inside the screen`() = check(800, 1280, heightFits = true)
 
+    /**
+     * LANDSCAPE HAS NO BAND, AND THAT IS WHY THE BAR IS SUMMONED-ONLY THERE.
+     *
+     * The page is sized from its width, so a 844dp-wide landscape phone asks for a page
+     * about 1190dp tall in a 390dp surface: the page is taller than the surface by a
+     * factor of three, the band above it is zero, and the chrome cannot sit in a band that
+     * does not exist. That is recorded here as a measurement rather than argued about, so
+     * that a change to the fit or the aspect shows up as a failing number instead of as a
+     * bar over the first line of the Qur'an discovered on a device.
+     */
+    @Test
+    @Config(sdk = [34], qualifiers = "ar-rEG-w844dp-h390dp-xxhdpi")
+    fun `a phone in landscape has no band above the page`() {
+        val (viewportPx, pagePx, fit) = measure(844, 390)
+        val margin = with(rule.density) { 36.dp.toPx() }
+        println(
+            "landscape: viewport ${viewportPx.toInt()}px, page ${pagePx.toInt()}px, " +
+                "page ${fit.pageHeightPx}px tall in a ${fit.boxHeightPx}px surface",
+        )
+        assertTrue("viewport measured as ${viewportPx.toInt()}px", viewportPx > 0f)
+        assertTrue("page measured as ${pagePx.toInt()}px", pagePx > 0f)
+        assertEquals(
+            "the page plus the ${margin.toInt()}px inset is not the screen width",
+            viewportPx.toInt(),
+            (pagePx + margin).toInt(),
+        )
+        assertTrue(
+            "the page is ${fit.pageHeightPx}px in a ${fit.boxHeightPx}px surface: " +
+                "landscape is supposed to be the height-bound case, so this is not landscape",
+            fit.pageHeightPx > fit.boxHeightPx,
+        )
+        val bandPx = ((fit.boxHeightPx - fit.contentHeightPx) / 2f).coerceAtLeast(0f)
+        assertEquals("the band above the page in landscape is ${bandPx}px, not zero", 0f, bandPx, 0.01f)
+    }
+
     private fun check(widthDp: Int, heightDp: Int, heightFits: Boolean) {
         val (viewportPx, pagePx, fit) = measure(widthDp, heightDp)
         val margin = with(rule.density) { 36.dp.toPx() }

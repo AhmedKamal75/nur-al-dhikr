@@ -144,8 +144,22 @@ fun MushafReaderScreen(
         // a setting loses the line they were reading. The centring left empty
         // surface above the page, so the bar goes there: it covers no verse, and
         // because the band is outside the page nothing on the page shifts when it
-        // appears. Only a window too short to have a band falls back to overlaying
-        // with the fade.
+        // appears.
+        //
+        // IN LANDSCAPE THERE IS NO BAND, AND THE RULE IS ABOUT REST, NOT ABOUT THE BAR.
+        // The page is width-bound, so 844 wide gives a page about 1190 tall against a
+        // 390 box: the band is zero and the fallback below is every landscape tap, not
+        // an edge case. What that must never become is something on screen at rest - so
+        // the bar is summoned by a tap and leaves on its own clock, and the notice that
+        // used to outlive it now leaves with it. Nothing is drawn over the page once the
+        // reader stops touching the screen, in either orientation.
+        //
+        // It cannot go further than that without moving the page: the alternative is to
+        // give the bar its own space by padding the page down, and MushafGridPage rules
+        // that out by name - "the band is a consequence, not an input ... if a bar ever
+        // needs more room than the band gives, the bar changes, not the page". A bar that
+        // covers nothing while it is up would need a different shape (a sheet the reader
+        // dismisses), which is a design decision rather than a fix.
         val density = androidx.compose.ui.platform.LocalDensity.current
         val bandPx = (((fit?.boxHeightPx ?: 0) - (fit?.contentHeightPx ?: 0)) / 2f).coerceAtLeast(0f)
         // The bar's own height is measured rather than assumed: if it does not fit
@@ -253,17 +267,25 @@ fun MushafReaderScreen(
                 }
             }
 
+            // THE NOTICE BELONGS TO THE BAR, NOT TO THE PAGE.
+            //
+            // It used to sit outside the AnimatedVisibility, so it outlived the bar and
+            // stayed on screen indefinitely - which in portrait put it in the empty band
+            // and in landscape put it straight over the first line of the page, at rest,
+            // with no gesture left to dismiss it. A message about a control is part of the
+            // chrome: it appears with the bar and leaves with it, so nothing is drawn over
+            // scripture once the reader stops touching the screen.
+            notice?.let {
+                Text(
+                    text = it,
+                    fontSize = 11.sp,
+                    color = ink.copy(alpha = 0.75f),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp)
+                        .testTag("mushaf-zoom-notice"),
+                )
             }
-        }
-        notice?.let {
-            Text(
-                text = it,
-                fontSize = 11.sp,
-                color = ink.copy(alpha = 0.75f),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp)
-                    .testTag("mushaf-zoom-notice"),
-            )
+            }
         }
 
     }

@@ -232,11 +232,6 @@ fun MushafGridPage(
         zoom = 1f
         pan = Offset.Zero
     }
-    val transform = rememberTransformableState { zoomChange, panChange, _ ->
-        zoom = (zoom * zoomChange).coerceIn(1f, 5f)
-        pan = if (zoom > 1f) pan + panChange else Offset.Zero
-    }
-
     val marginPx = with(density) { 18.dp.toPx() }
     val rows = grid.lines.size.coerceAtLeast(1)
 
@@ -262,6 +257,25 @@ fun MushafGridPage(
     // page taller than the screen is for.
     val pageHeight = pageWidth * PAGE_ASPECT
     val lineHeight = pageHeight / rows
+
+    // THE DRAG IS BOUNDED, AND IT IS DECLARED HERE BECAUSE THE BOUND NEEDS THE PAGE.
+    //
+    // The zoom and the drag are one gesture and one state, but the bound on the drag
+    // is the page's own excess over the surface, which is only known after the page is
+    // sized - so the state is created after the size rather than above it. It used to
+    // be `pan + panChange`, unbounded: a reader could drag the page off the surface and
+    // the fit-page button was the only way back. The bound is in MushafPan, where it can
+    // be tested without a screen.
+    val transform = rememberTransformableState { zoomChange, panChange, _ ->
+        zoom = (zoom * zoomChange).coerceIn(1f, 5f)
+        pan = if (panChange == Offset.Zero) {
+            // A zoom with no drag: the bounds moved, so the old offset has to be re-checked
+            // against the new ones or the page keeps an offset that is illegal at this size.
+            MushafPan.afterZoom(pan, zoom, pageWidth, pageHeight, box.width.toFloat(), box.height.toFloat())
+        } else {
+            MushafPan.drag(pan, panChange, zoom, pageWidth, pageHeight, box.width.toFloat(), box.height.toFloat())
+        }
+    }
 
     // The type is sized from the width: the widest line of the page, set at the
     // page's width. One step, then one correction by exactly how much it
