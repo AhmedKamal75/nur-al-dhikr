@@ -243,7 +243,9 @@ describe('kids scope: a door arms, a URL does not', () => {
 describe('kids scope: nobody reads settings.kidsMode alone', () => {
   const files = [];
   const walk = (dir) => {
-    for (const entry of readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true })) {
+    for (const entry of readdirSync(new URL(`../${dir}/`, import.meta.url), {
+      withFileTypes: true,
+    })) {
       const rel = `${dir}/${entry.name}`;
       if (entry.isDirectory()) walk(rel);
       else if (entry.name.endsWith('.js')) files.push(rel);
@@ -269,7 +271,11 @@ describe('kids scope: nobody reads settings.kidsMode alone', () => {
       const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
       if (/settings\??\.kidsMode/.test(src)) offenders.push(file);
     }
-    assert.deepEqual(offenders, [], `these ask settings.kidsMode directly: ${offenders.join(', ')}`);
+    assert.deepEqual(
+      offenders,
+      [],
+      `these ask settings.kidsMode directly: ${offenders.join(', ')}`
+    );
   });
 
   test('every reader of the mode calls the predicate', () => {

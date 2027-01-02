@@ -27,7 +27,9 @@ test('a touch tap on a word brings the bar back and opens the word @geometry', a
   await page.goto('#/mushaf?page=1');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
 
-  const toggle = page.locator('[data-action="toggle-mushaf-fullscreen"], [data-action="mushaf-fullscreen-toggle"]').first();
+  const toggle = page
+    .locator('[data-action="toggle-mushaf-fullscreen"], [data-action="mushaf-fullscreen-toggle"]')
+    .first();
   if (await toggle.count()) await toggle.tap().catch(() => {});
   await page.waitForTimeout(600);
   expect(

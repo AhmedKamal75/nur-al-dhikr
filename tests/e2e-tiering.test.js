@@ -203,7 +203,7 @@ test('the tag counts are the ones the commit message reports', () => {
   // line boxes against the box that holds them at 390x844 (it shipped pinned and
   // untagged), and e2e/palette-tiles-paint-the-palette.spec.js reads the
   // computed background of the eleven palette tiles in both modes.
-    // (2027-01-02, 5.17.434) 72 -> 77: mushaf-medallion-hit pins 844x390 and
+  // (2027-01-02, 5.17.434) 72 -> 77: mushaf-medallion-hit pins 844x390 and
   // 390x844 and measures where a tap lands - a verse number's own centre, a
   // word's centre, paper with no ink on it, and every number above the fold on
   // two pages in both orientations. Five tests, all geometry.

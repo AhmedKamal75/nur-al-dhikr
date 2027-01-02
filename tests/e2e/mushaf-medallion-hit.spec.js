@@ -76,7 +76,9 @@ async function opened(page) {
     // out of what is on screen rather than assuming which surface answers.
     let modalVerse = null;
     for (const d of dialogs) {
-      const m = /(\d{1,3})\s*:\s*(\d{1,3})/.exec((d.textContent || '') + ' ' + (document.body.textContent || '').slice(0, 4000));
+      const m = /(\d{1,3})\s*:\s*(\d{1,3})/.exec(
+        (d.textContent || '') + ' ' + (document.body.textContent || '').slice(0, 4000)
+      );
       if (m) {
         modalVerse = `${Number(m[1])}:${Number(m[2])}`;
         break;
@@ -125,7 +127,8 @@ async function reset(page) {
  */
 async function paperPoint(page) {
   return page.evaluate(() => {
-    const text = document.querySelector('.mushaf-page__text') || document.querySelector('.mushaf-page');
+    const text =
+      document.querySelector('.mushaf-page__text') || document.querySelector('.mushaf-page');
     const page_ = document.querySelector('.mushaf-page') || text;
     const box = text.getBoundingClientRect();
     const outer = page_.getBoundingClientRect();
@@ -133,9 +136,18 @@ async function paperPoint(page) {
     // to the right of the text block, inside the page, if there is room
     const rightRoom = outer.right - box.right;
     const leftRoom = box.left - outer.left;
-    const x = rightRoom > 12 ? Math.round(box.right + Math.min(rightRoom / 2, 20)) : Math.round(box.left - Math.min(leftRoom / 2, 20));
+    const x =
+      rightRoom > 12
+        ? Math.round(box.right + Math.min(rightRoom / 2, 20))
+        : Math.round(box.left - Math.min(leftRoom / 2, 20));
     const at = document.elementFromPoint(x, y);
-    return { x, y, inkHere: Boolean(at && (at.closest('[data-medallion]') || at.closest('[data-action="word-tap"]'))) };
+    return {
+      x,
+      y,
+      inkHere: Boolean(
+        at && (at.closest('[data-medallion]') || at.closest('[data-action="word-tap"]'))
+      ),
+    };
   });
 }
 
@@ -154,7 +166,11 @@ test('a click at the number opens the verse, and a click between rows opens noth
       if (m.dataset.action !== 'mushaf-ayah-tap') continue;
       const r = m.getBoundingClientRect();
       if (r.width < 4 || r.y < 0 || r.bottom > innerHeight) continue;
-      return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), med: m.dataset.medallion };
+      return {
+        x: Math.round(r.x + r.width / 2),
+        y: Math.round(r.y + r.height / 2),
+        med: m.dataset.medallion,
+      };
     }
     return null;
   });
@@ -169,7 +185,10 @@ test('a click at the number opens the verse, and a click between rows opens noth
   for (let n = 0; n < 3; n++) {
     const at = await page.evaluate((pt) => {
       const el = document.elementFromPoint(pt.x, pt.y);
-      return { tag: el ? `${el.tagName}.${el.className}`.slice(0, 40) : null, med: el?.dataset?.medallion || null };
+      return {
+        tag: el ? `${el.tagName}.${el.className}`.slice(0, 40) : null,
+        med: el?.dataset?.medallion || null,
+      };
     }, mark);
     await page.mouse.click(mark.x, mark.y);
     await page.waitForTimeout(700);
@@ -177,7 +196,10 @@ test('a click at the number opens the verse, and a click between rows opens noth
     attempts.push({ attempt: n + 1, at, opened: first });
     if (first.verse || first.modalOpen) break;
   }
-  expect(first.verse || first.modalOpen, `the number opened its verse: ${JSON.stringify(attempts)}`).toBeTruthy();
+  expect(
+    first.verse || first.modalOpen,
+    `the number opened its verse: ${JSON.stringify(attempts)}`
+  ).toBeTruthy();
   await reset(page);
 
   const gap = await paperPoint(page);
@@ -196,7 +218,9 @@ test('a word keeps its own centre, with and without a number over it @geometry',
   await boot(page, LANDSCAPE);
 
   const words = await page.evaluate(() => {
-    const marks = [...document.querySelectorAll('[data-medallion]')].map((m) => m.getBoundingClientRect());
+    const marks = [...document.querySelectorAll('[data-medallion]')].map((m) =>
+      m.getBoundingClientRect()
+    );
     const free = [];
     const under = [];
     for (const g of document.querySelectorAll('.mushaf-glyph[data-action="word-tap"]')) {
@@ -204,11 +228,17 @@ test('a word keeps its own centre, with and without a number over it @geometry',
       if (r.width < 10 || r.y < 0 || r.bottom > innerHeight) continue;
       const cx = r.x + r.width / 2;
       const cy = r.y + r.height / 2;
-      const over = marks.some((m) => cx >= m.left && cx <= m.right && cy >= m.top && cy <= m.bottom);
+      const over = marks.some(
+        (m) => cx >= m.left && cx <= m.right && cy >= m.top && cy <= m.bottom
+      );
       if (over && !under.length) {
         // a word a number sits on: click a point in it that the number's ink
         // does not cover - its left quarter.
-        under.push({ x: Math.round(r.x + r.width * 0.2), y: Math.round(cy), w: Math.round(r.width) });
+        under.push({
+          x: Math.round(r.x + r.width * 0.2),
+          y: Math.round(cy),
+          w: Math.round(r.width),
+        });
       } else if (!over && !free.length) {
         free.push({ x: Math.round(cx), y: Math.round(cy), w: Math.round(r.width) });
       }
@@ -224,7 +254,10 @@ test('a word keeps its own centre, with and without a number over it @geometry',
 
   if (words.under) {
     await page.touchscreen.tap(words.under.x, words.under.y);
-    expect((await opened(page)).word, 'the word under a number still opened the word study').toBeTruthy();
+    expect(
+      (await opened(page)).word,
+      'the word under a number still opened the word study'
+    ).toBeTruthy();
     await reset(page);
   }
 });
@@ -233,9 +266,7 @@ for (const [label, view] of [
   ['landscape', LANDSCAPE],
   ['portrait', PORTRAIT],
 ]) {
-  test(`every number above the fold opens its own verse (${label}) @geometry`, async ({
-    page,
-  }) => {
+  test(`every number above the fold opens its own verse (${label}) @geometry`, async ({ page }) => {
     test.setTimeout(180000);
     await boot(page, view);
     // Two rendered pages per orientation: the page count in the DOM is the
@@ -248,7 +279,9 @@ for (const [label, view] of [
     let checked = 0;
     for (let i = 0; i < limit; i++) {
       await page.evaluate((idx) => {
-        document.querySelectorAll('.mushaf-page')[idx]?.scrollIntoView({ block: 'center', behavior: 'instant' });
+        document
+          .querySelectorAll('.mushaf-page')
+          [idx]?.scrollIntoView({ block: 'center', behavior: 'instant' });
       }, i);
       await page.waitForTimeout(500);
       const marks = await page.evaluate(() =>
@@ -256,7 +289,13 @@ for (const [label, view] of [
           .filter((m) => /^\d{1,3}:\d{1,3}$/.test(m.dataset.medallion || ''))
           .map((m) => {
             const r = m.getBoundingClientRect();
-            return { med: m.dataset.medallion, x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) };
+            return {
+              med: m.dataset.medallion,
+              x: Math.round(r.x + r.width / 2),
+              y: Math.round(r.y + r.height / 2),
+              w: Math.round(r.width),
+              h: Math.round(r.height),
+            };
           })
           .filter((m) => m.w > 4 && m.x > 0 && m.y >= 20 && m.y < innerHeight - 20)
       );
@@ -288,10 +327,16 @@ for (const [label, view] of [
       }
     }
     expect(checked, 'numbers checked').toBeGreaterThan(3);
-    expect(failures, `numbers that did not open their own verse: ${JSON.stringify(failures.slice(0, 8))}`).toEqual([]);
+    expect(
+      failures,
+      `numbers that did not open their own verse: ${JSON.stringify(failures.slice(0, 8))}`
+    ).toEqual([]);
     // Recorded, not asserted: a mark that needed the repeat tap is the assembly
     // window, and the count is how that window is watched over time.
-    console.log(`[medallion-hit] ${label}: ${checked} numbers, ${repeated.length} needed a repeat tap`, JSON.stringify(repeated));
+    console.log(
+      `[medallion-hit] ${label}: ${checked} numbers, ${repeated.length} needed a repeat tap`,
+      JSON.stringify(repeated)
+    );
     // A number nobody reads is decoration: the count is asserted against a
     // generous threshold so a regression shows up as a failure rather than as a
     // log line, while a slow machine cannot turn it red on a handful.
@@ -347,7 +392,11 @@ test('a tap during a rebuild opens the right verse or nothing @geometry', async 
       if (!/^\d{1,3}:\d{1,3}$/.test(m.dataset.medallion || '')) continue;
       const r = m.getBoundingClientRect();
       if (r.width < 4 || r.y < 0 || r.bottom > innerHeight) continue;
-      return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), med: m.dataset.medallion };
+      return {
+        x: Math.round(r.x + r.width / 2),
+        y: Math.round(r.y + r.height / 2),
+        med: m.dataset.medallion,
+      };
     }
     return null;
   });
@@ -358,7 +407,10 @@ test('a tap during a rebuild opens the right verse or nothing @geometry', async 
       () => {
         const glyphs = document.querySelectorAll('.mushaf-glyph');
         const host = document.querySelector('.mushaf-glyph-host');
-        return window.__rebuilds > 0 && (glyphs.length === 0 || (host && getComputedStyle(host).display === 'none'));
+        return (
+          window.__rebuilds > 0 &&
+          (glyphs.length === 0 || (host && getComputedStyle(host).display === 'none'))
+        );
       },
       null,
       { timeout: 8000 }
@@ -388,7 +440,10 @@ test('a tap during a rebuild opens the right verse or nothing @geometry', async 
 
   // If the layer draws faster than the test can act, this window has no
   // instrument: skip with that sentence rather than counting as a pass.
-  test.skip(!rebuilt || atTap.drawing, 'the window (glyph layer not drawing) was not open at the tap');
+  test.skip(
+    !rebuilt || atTap.drawing,
+    'the window (glyph layer not drawing) was not open at the tap'
+  );
   expect(
     got.verse === null || got.verse === mark.med,
     `a tap on ${mark.med} during a rebuild answered with ${JSON.stringify(got)}`

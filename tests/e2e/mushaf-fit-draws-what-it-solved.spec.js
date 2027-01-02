@@ -93,9 +93,7 @@ test('every row is drawn at the pitch the engine solved @geometry', async ({ pag
     state.rows.filter((r) => r.painted).length,
     'rows were actually drawn on the page'
   ).toBeGreaterThan(0);
-  const squashed = state.rows.filter(
-    (r) => r.painted && !r.band && r.height < r.lineHeight - 0.5
-  );
+  const squashed = state.rows.filter((r) => r.painted && !r.band && r.height < r.lineHeight - 0.5);
   expect(
     squashed,
     `rows squashed below their line box: ${JSON.stringify(squashed.slice(0, 5))}`

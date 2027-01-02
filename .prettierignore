@@ -49,3 +49,10 @@ android/app/src/main/assets/mushaf-index/surah-pages.json
 # scripts/build-mushaf-composite.mjs reads these files and must see their
 # bytes unchanged.
 assets/mushaf-pages/
+
+# (2027-01-02, Main's ruling) A verdict row is a record of what was received, and this repository
+# refuses to rewrite one. Prettier escapes a literal `*.html` inside a row's detail cell to
+# `\*.html` - a formatter editing an immutable record to satisfy a style rule. The refusal belongs
+# where the tool can see it, so the record is out of the format check rather than the row being bent
+# to fit it. Permanent: rows keep being appended, and the next one may carry the same shape.
+docs/VERDICTS.md
