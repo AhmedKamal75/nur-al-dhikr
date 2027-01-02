@@ -198,6 +198,11 @@ test('the tag counts are the ones the commit message reports', () => {
   // (2027-01-01) 69 -> 71: hadith-count-grouping and count-grouping-sweep each declare their
   // @geometry tests once and walk both locales through them, so the count moves by two and every
   // width stays in one declaration.
-  assert.equal(geometry, 71, `@geometry count moved to ${geometry}`);
+  // (2 Jan 2027) 71 -> 73, two new geometry tests, each measuring a box or a
+  // painted pixel: e2e/mushaf-font-preview-box.spec.js measures the four faces'
+  // line boxes against the box that holds them at 390x844 (it shipped pinned and
+  // untagged), and e2e/palette-tiles-paint-the-palette.spec.js reads the
+  // computed background of the eleven palette tiles in both modes.
+  assert.equal(geometry, 73, `@geometry count moved to ${geometry}`);
   assert.ok(untagged > 250, `untagged count moved to ${untagged}`);
 });

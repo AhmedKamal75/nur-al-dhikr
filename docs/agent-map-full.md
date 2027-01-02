@@ -3366,7 +3366,7 @@ job: Global search: the Adhkar/Duas/Names library index (search.js) plus, since 
 
 job: Settings reorganized into calm, purposeful sections — one panel per intent, each header carrying an icon and a one-line "what this does". New v5 sections: Counting feedback (vibration / tick sound / …
 
-- exports: `settingsSectionIds` (function), `settingsSlugForSection` (function), `settingsSectionForSlug` (function), `openSettingsSectionFor` (function), `deferredSetupHTML` (function), `settingRow` (function), `SETTINGS_SECTIONS` (const), `SETTINGS_GROUPS` (const), `matchSettingsSection` (function), `renderSettings` (function)
+- exports: `settingsSectionIds` (function), `settingsSlugForSection` (function), `settingsSectionForSlug` (function), `openSettingsSectionFor` (function), `swatchStyle` (function), `deferredSetupHTML` (function), `settingRow` (function), `SETTINGS_SECTIONS` (const), `SETTINGS_GROUPS` (const), `matchSettingsSection` (function), `renderSettings` (function)
 - emits: `add-preset`, `add-reminder`, `backup-link-file`, `content-restore-all`, `debug-open`, `delete-reminder`, `export-backup`, `export-plan`, `export-writing`, `home-panel-move`, `home-panel-toggle`, `import-backup`, `import-plan`, `mushaf-set-tafsir`, `navigate`, `onboarding-reshow`, `profile-create`, `profile-delete`, `profile-switch`, `quick-tile-move`, `quick-tile-toggle`, `reset-all-data`, `restore-auto-backup`, `schedule-open-manager`, `set-setting`, `speech-voice-open`, `toggle-elder-mode`, `toggle-kids-mode`, `toggle-reminder`, `toggle-setting`, `verify-backup` (+ dynamic `data-action="${...}"`)
 - handles: —
 - i18n: `audio.noSecondVoice`, `common.am`, `common.delete`, `common.pm`, `editor.emptyState`, `hadith.speechUnsupported`, `library.sheet.restoreAll`, `nav.offline`, `onboarding.deferHint`, `onboarding.deferTitle`, `onboarding.reshow`, `preset.dailyVerse`, `preset.jumuah`, `quran.quickActions`, `schedule.manager`, `settings.accessibility`, `settings.addReminder`, `settings.adhkarEveningReminder`, `settings.adhkarMorningReminder`, `settings.adhkarReminderHint` (+94 more)
@@ -5861,6 +5861,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surfaceRows`: `js/views/debugPanel.js`
 - `surfaceStateRows`: `js/views/debugPanel.js`
 - `swInstallMessageAction`: `js/domain/install.js`
+- `swatchStyle`: `js/views/settings.js`
 - `syncAppBadge`: `js/services/appBadge.js`
 - `syncFocusSizeSheet`: `js/views/focus.js`
 - `syncFocusWake`: `js/app/focusWakeLock.js`
@@ -9275,6 +9276,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `surfacing`: `js/domain/adhkarTiming.js`
 - `swapped`: `js/domain/mutashabihat.js`
 - `swatch`: `js/views/tajweedSettings.js`
+- `swatchstyle`: `js/views/settings.js`
 - `swinstallmessageaction`: `js/domain/install.js`
 - `swipe`: `js/domain/gestures.js`
 - `switch`: `js/core/pageTrace.js`, `js/core/state/reducer.js`
@@ -10077,7 +10079,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/seedBundle.test.js` — / Seed-bundle contract: the slim archive is intentionally tiny but runnable. (pins: `./helpers/seedMode.mjs`)
 - `tests/separation-renderers.test.js` — (no header comment) (pins: `../js/domain/localeContent.js`, `../js/ui/card.js`, `../js/views/editor.js`, `../js/views/hadith.js`, `../js/views/quiz.js`)
 - `tests/session-start-warm.test.js` — (v5.11.0 A) tap-parallel warm: start() fires the lookahead horizon's probes+preloads synchronously at tap time (concurrent with the first ayah's own storage probe), instead (pins: `../js/services/mushaf.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
-- `tests/settings-deslopification-127.test.js` — (no header comment) (pins: —)
+- `tests/settings-deslopification-127.test.js` — (no header comment) (pins: `../js/core/config/views.js`, `../js/views/settings.js`)
 - `tests/settings-groups.test.js` — (v5.17.63) professional Settings sections. Arrangement only: the same 12 accordions, the same controls, the same contracts — now shelved into seven labelled groups (Setup & about · (pins: `../js/core/i18n.js`, `../js/core/utils.js`, `../js/views/settings.js`)
 - `tests/settings-reciter-overflow.test.js` — (no header comment) (pins: —)
 - `tests/settingsSection.test.js` — item 5 (settings accordion persistence + deep links) gates: 1. the sanitize allowlist mirrors the view's section slugs exactly (no (pins: `../js/core/config.js`, `../js/views/palette.js`, `../js/views/settings.js`)

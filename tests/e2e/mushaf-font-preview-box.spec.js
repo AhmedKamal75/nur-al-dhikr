@@ -17,7 +17,7 @@ import { MUSHAF_FONTS } from '../../js/core/config/views.js';
 
 const FONTS = MUSHAF_FONTS.map((f) => f.id);
 
-test('every mushaf preview draws inside its own box', async ({ page }) => {
+test('every mushaf preview draws inside its own box @geometry', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('#/mushaf?page=416');
   await expect(page.locator('.mushaf-page__text').first()).toBeVisible({ timeout: 30000 });
