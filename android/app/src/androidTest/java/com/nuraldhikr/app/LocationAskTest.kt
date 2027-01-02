@@ -2,17 +2,17 @@ package com.nuraldhikr.app
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsEnabled
@@ -20,43 +20,42 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.core.content.ContextCompat
 import androidx.core.app.ActivityOptionsCompat
+import androidx.core.content.ContextCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuraldhikr.app.ui.SettingsScreen
+import com.nuraldhikr.app.ui.rememberLocationAsk
 import com.nuraldhikr.app.ui.theme.NurShell
 import com.nuraldhikr.app.ui.theme.ThemeMode
-import com.nuraldhikr.app.ui.rememberLocationAsk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import android.os.Bundle
 
 /**
  * THE LOCATION REQUEST HAS TO LEAVE THE APP, AND A GRANT HAS TO COME BACK.
  *
  * The fault this is written against is his own video: the app's own sheet sat over the
- * prompt and the request could never complete, so a reader was told to close a bubble
- * the app had put there (todo-01MAVHW1S91X03P46G2538P7XK). On Android the system dialog
- * sits above our activity, so the same fault arrives differently - a request raised while
- * our own surface is dismissing, or chained after another result in the same callback,
- * can be dropped. `rememberLocationAsk` answers that by closing the caller's surface and
- * waiting two frames, and until now the evidence was a guard test that counts launchers
- * and a still of a button. Neither can tell "the ask works" from "the ask exists".
+ * prompt and the request could never complete, so a reader was told to close a bubble the
+ * app had put there (todo-01MAVHW1S91X03P46G2538P7XK). On Android the system dialog sits
+ * above our activity, so the same fault arrives differently - a request raised while our
+ * own surface is dismissing, or chained after another result in the same callback, can be
+ * dropped. `rememberLocationAsk` answers that by closing the caller's surface and waiting
+ * two frames, and until now the evidence was a guard test that counts launchers and a still
+ * of a button. Neither can tell "the ask works" from "the ask exists".
  *
- * So there are two halves here, and they fail differently:
- *  - THE REQUEST LEAVES. Pressing the real button on the real settings screen has to put
- *    the permission controller's own window on top. That is the only visible evidence
- *    that the launcher was reached rather than swallowed, and it is the half that would
- *    have caught his fault.
- *  - THE ANSWER COMES BACK. A granted result has to reach the caller's callback. The
- *    system dialog cannot be answered from a test without clicking its buttons in a
- *    locale-dependent way, so this half runs the ask against a registry that grants on
- *    launch: it proves the wiring from launch to callback, which is the part the app owns.
+ * Two halves, and they fail differently:
+ *  - THE REQUEST LEAVES. Pressing the real button on the real settings screen has to put the
+ *    permission controller's own window on top. That is the only visible evidence that the
+ *    launcher was reached rather than swallowed, and it is the half that would have caught
+ *    his fault.
+ *  - THE ANSWER COMES BACK. A granted result has to reach the caller's callback. The system
+ *    dialog cannot be answered from a test without clicking its buttons in a locale-dependent
+ *    way, so this half runs the ask against a registry that grants on launch: it proves the
+ *    wiring from launch to callback, which is the part the app owns.
  */
 @RunWith(AndroidJUnit4::class)
 class LocationAskTest {
@@ -115,6 +114,12 @@ class LocationAskTest {
     @Test
     fun aGrantedAnswerReachesTheCaller() {
         var grantedSeen: Boolean? = null
+
+        // THE ANSWER IS DISPATCHED THE WAY THE REGISTRY EXPECTS IT. dispatchResult takes
+        // an Intent?, not the parsed result: the registry runs contract.parseResult on it,
+        // and RequestPermission.parseResult answers true when the result code is RESULT_OK.
+        // That is why this passes an empty Intent and a granted result code rather than
+        // `true` - the first two attempts handed it the parsed value and did not compile.
         val owner = object : ActivityResultRegistryOwner {
             override val activityResultRegistry = object : ActivityResultRegistry() {
                 override fun <I, O> onLaunch(
@@ -123,13 +128,10 @@ class LocationAskTest {
                     input: I,
                     options: ActivityOptionsCompat?,
                 ) {
-                    // GRANT ON THE SPOT. The contract is RequestPermission, so RESULT_OK
-                    // is "granted"; dispatching from a post keeps the ordering the real
-                    // registry has, where the answer arrives after launch returns.
-                    @Suppress("UNCHECKED_CAST")
-                    val granted = true as O
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        dispatchResult(requestCode, Activity.RESULT_OK, granted)
+                    // Posted, so the answer arrives after launch returns, the way the real
+                    // registry delivers it.
+                    Handler(Looper.getMainLooper()).post {
+                        dispatchResult(requestCode, Activity.RESULT_OK, Intent())
                     }
                 }
             }
