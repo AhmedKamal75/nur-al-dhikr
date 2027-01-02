@@ -384,6 +384,9 @@ export const en = {
   'offline.storageUnknown': 'Storage info unavailable on this device.',
   // v5.2.75 audio-cache budget line (PERF-02).
   'offline.cacheLimit': 'Audio storage limit',
+  'offline.cacheLimitToggle': 'Limit download size',
+  'offline.cacheLimitNone': 'No limit',
+
   'offline.cacheLimitHint':
     'Oldest downloads are removed first when full. Your own adhan recordings are never removed.',
   'offline.storageModeTitle': 'Storage mode',

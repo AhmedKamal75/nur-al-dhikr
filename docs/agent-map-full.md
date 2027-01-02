@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 531
+- js modules: 322 — data files: 34 — tests: 533
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -622,10 +622,10 @@ job: app/handlers — feature-scoped controller modules. Each exports a partial 
 
 job: offline-library controls (v5.3.0). Thin click handlers over app/offlineJobs.js; progress + completion live in the store so the view renders reactively.
 
-- exports: `removeFontsConfirmMessage` (function), `removeBookConfirmMessage` (function), `canRemoveBook` (function), `compressedModeDecision` (function), `clearStudyDecision` (function), `downloadedTextPresent` (function), `applyCompressedMode` (function), `clickHandlers` (object), `changeHandlers` (const)
-- emits: `offline-toggle-compressed`, `offline-toggle-essentials-auto`
-- handles: `offline-clear-study`, `offline-clear-study-confirmed`, `offline-compressed-confirmed`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-remove-fonts`, `offline-remove-fonts-confirm`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
-- i18n: `offline.clearStudy`, `offline.clearStudyBody`, `offline.compressedConfirm`, `offline.compressedConfirmAction`, `offline.essentialsAlready`, `offline.essentialsAlreadyNoFaces`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`, `offline.removeFonts`
+- exports: `removeFontsConfirmMessage` (function), `removeBookConfirmMessage` (function), `canRemoveBook` (function), `compressedModeDecision` (function), `clearStudyDecision` (function), `downloadedTextPresent` (function), `applyCompressedMode` (function), `clickHandlers` (object), `changeHandlers` (const), `applyDownloadLimit` (function)
+- emits: `audio-cache-limit-toggle`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
+- handles: `offline-clear-study`, `offline-clear-study-confirmed`, `offline-compressed-confirmed`, `offline-download-all`, `offline-download-book`, `offline-download-group`, `offline-remove-book`, `offline-remove-book-confirm`, `offline-remove-fonts`, `offline-remove-fonts-confirm`, `offline-request-persistence`, `offline-stop`, `audio-cache-limit-toggle` (change/input), `offline-toggle-compressed` (change/input), `offline-toggle-essentials-auto` (change/input)
+- i18n: `audio.evictedWarning`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.compressedConfirm`, `offline.compressedConfirmAction`, `offline.essentialsAlready`, `offline.essentialsAlreadyNoFaces`, `offline.essentialsOff`, `offline.persistenceAlready`, `offline.persistenceDeclined`, `offline.persistenceUnsupported`, `offline.removeBook`, `offline.removeFonts`
 - routes: —
 
 ### `js/app/handlers/quiz.js`
@@ -3257,9 +3257,9 @@ job: (v5.17.192, C23) the "My notes" list: every private per-ayah note the reade
 job: the Offline library (v5.3.0): one-tap bulk download of every on-demand text corpus, per-group status, a storage meter, and a pointer to reciter-audio downloads (which stay per-reciter in Audio).
 
 - exports: `rowAction` (function), `renderOffline` (function)
-- emits: `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-remove-fonts`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
+- emits: `audio-cache-limit-toggle`, `navigate`, `offline-clear-study`, `offline-download-all`, `offline-download-group`, `offline-remove-fonts`, `offline-request-persistence`, `offline-stop`, `offline-toggle-compressed`, `offline-toggle-essentials-auto`
 - handles: —
-- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff`, `offline.essentialsOn`, `offline.group.mushafFontsHint` (+20 more)
+- i18n: `nav.offline`, `nav.settings`, `offline.audioBody`, `offline.audioCacheMeter`, `offline.audioOpen`, `offline.audioTitle`, `offline.cacheLimit`, `offline.cacheLimitHint`, `offline.cacheLimitNone`, `offline.cacheLimitToggle`, `offline.checkUnknown`, `offline.clearStudy`, `offline.clearStudyBody`, `offline.complete`, `offline.compressedLabel`, `offline.downloadAll`, `offline.downloading`, `offline.essentialsBody`, `offline.essentialsLabel`, `offline.essentialsOff` (+22 more)
 - routes: `VIEWS.AUDIO`, `VIEWS.SETTINGS`
 
 ### `js/views/onboardingPanel.js`
@@ -3490,6 +3490,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `audio-audition-toggle`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-batch-dismiss`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-batch-stop`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
+- `audio-cache-limit-toggle`: emitted by `js/app/handlers/offline.js`, `js/views/offline.js`; handled in `js/app/handlers/offline.js`
 - `audio-catalog-all`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-catalog-more`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
 - `audio-delete-moshaf`: emitted by `js/views/audioManager.js`; handled in `js/app/handlers/audio.js`
@@ -4289,6 +4290,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `applyAudioCacheCapFromSettings`: `js/services/audioStore.js`
 - `applyCategoryFields`: `js/services/contentPrefs.js`
 - `applyCompressedMode`: `js/app/handlers/offline.js`
+- `applyDownloadLimit`: `js/app/handlers/offline.js`
 - `applyItemFields`: `js/services/contentPrefs.js`
 - `applyItemOverrides`: `js/domain/contentLens.js`
 - `applyLibraryFields`: `js/services/contentPrefs.js`
@@ -6147,6 +6149,7 @@ job: The Zakat calculator: metal-priced nisab (gold 85 g / silver 595 g), seven 
 - `applyaudiocachecapfromsettings`: `js/services/audioStore.js`
 - `applycategoryfields`: `js/services/contentPrefs.js`
 - `applycompressedmode`: `js/app/handlers/offline.js`
+- `applydownloadlimit`: `js/app/handlers/offline.js`
 - `applyitemfields`: `js/services/contentPrefs.js`
 - `applyitemoverrides`: `js/domain/contentLens.js`
 - `applylibraryfields`: `js/services/contentPrefs.js`
@@ -9695,6 +9698,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/arabic-typeface.test.js` — the Arabic reading-text typeface choice (v5.17.16). The Mushaf has always had a typeface choice. The adhkar, the duas and the (pins: `../js/core/config.js`, `../js/core/config/sanitize.js`, `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state/initial.js`, `../js/views/settings.js`)
 - `tests/async-resource.test.js` — (no header comment) (pins: `../js/app/asyncResource.js`)
 - `tests/audio-batch-resume.test.js` — (no header comment) (pins: `../js/core/i18n/ar.js`, `../js/core/i18n/en.js`, `../js/core/state.js`, `../js/domain/audioBatch.js`, `../js/views/audioManager.js`)
+- `tests/audio-cache-no-cap.test.js` — (no header comment) (pins: `../js/services/audioStore.js`)
 - `tests/audio-deslopify.test.js` — (no header comment) (pins: —)
 - `tests/audio-download-count.test.js` — (C68) the bulk download names what it will queue, and the two ways of having nothing to queue say different things. The count is a snapshot of download records and known reciter 404s, shared (pins: `../js/domain/audioBatch.js`)
 - `tests/audio-mirrors-590.test.js` — (v5.9.0) ayah-audio mirror chain. One dead CDN file must not kill a recitation session: each ayah resolves to an ordered candidate list (128kbps primary → 64kbps (pins: `../js/core/config.js`, `../js/services/recitation.js`, `../js/services/surahPlayback.js`)
@@ -9948,6 +9952,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/offline-gzip.test.js` — compressed downloads (v5.3.0): transparent .json.gz fetching with plain fallback, the storage-mode toggle, and the packaging script. (pins: `../js/app/handlers/offline.js`, `../js/app/net.js`, `../js/app/offlineJobs.js`, `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/views/offline.js`)
 - `tests/offline-hadith-epoch.test.js` — v5.17.285. C75 gave the group probe an epoch guard so a check that started before a cache clear could not land afterwards and restore the pre-clear answer. The (pins: `../js/app/offlineProbe.js`, `../js/app/rt.js`, `../js/core/state.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-library.test.js` — one-tap offline downloads: inventory shape, progress-slice discipline, sanitizer boundary, and view rendering. (pins: `../js/core/config.js`, `../js/core/state.js`, `../js/core/state/initial.js`, `../js/domain/offline.js`, `../js/views/offline.js`, `./helpers/seedMode.mjs`)
+- `tests/offline-limit-warning.test.js` — (no header comment) (pins: `../js/app/handlers/offline.js`)
 - `tests/offline-persistence-131.test.js` — (no header comment) (pins: —)
 - `tests/offline-probe.test.js` — (CR-99) the cache counter behind the Offline rows. The counter is the only thing standing between the reader and a row that says "Downloaded" about files that are gone, so it is tested directly: (pins: `../js/app/offlineProbe.js`, `../js/domain/offline.js`, `./helpers/dataCacheName.mjs`)
 - `tests/offline-progress-dispatch.test.js` — (5.17.385, permanent) The rule: a background download does not dispatch into the store. The essentials batch used to flush progress every ten files OR every 500ms, (pins: `../js/app/offlineJobs.js`, `../js/app/rt.js`, `../js/core/config.js`, `../js/core/state.js`)

@@ -197,16 +197,37 @@ export function renderOffline(state) {
         )}</p>`
       : '';
   // (v5.14.0, V10b) user-set budget slider (50–500 MiB) under the meter.
+  // (v5.17.4xx) NO LIMIT IS A STATE, NOT A NUMBER. This fell back to 200 MiB
+  // and showed it as though the reader had chosen it, while the store enforced
+  // the same 200 in the background. Unset now reads as unset and the slider
+  // sits at its minimum; nothing is enforced until he moves it.
   const cacheMB = (() => {
     const n = Math.round(Number(state.settings.audio?.audioCacheMB));
-    return Number.isFinite(n) && n >= 50 && n <= 500 ? n : 200;
+    return Number.isFinite(n) && n >= 50 && n <= 500 ? n : null;
   })();
+  // (v5.17.4xx) THE SWITCH IS THE STATE AND THE SLIDER IS ONLY A VALUE.
+  // A range input whose bottom position means "no limit" asks the reader to
+  // understand one control doing two jobs. Off means no limit and no slider;
+  // on means a limit, starting at 200 MiB once he has asked for one.
+  const cacheLimitOn = cacheMB != null;
   const cacheSlider = `
-      <label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span>${escapeHTML(
-        formatBytes(cacheMB * 1024 * 1024, lang)
-      )}</span>
-        <input type="range" class="slider" min="50" max="500" step="50" value="${cacheMB}" dir="ltr" data-bind="audio-cache-limit" aria-label="${escapeHTML(t('offline.cacheLimit', lang))}" />
+      <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
+        <span class="mushaf-sheet__label">${escapeHTML(t('offline.cacheLimitToggle', lang))}</span>
+        <span class="switch">
+          <input type="checkbox" data-action="audio-cache-limit-toggle" ${cacheLimitOn ? 'checked' : ''} />
+          <span class="switch__track"></span>
+        </span>
+
       </label>
+      ${
+        cacheLimitOn
+          ? `<label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span>${escapeHTML(
+              formatBytes(cacheMB * 1024 * 1024, lang)
+            )}</span>
+        <input type="range" class="slider" min="50" max="500" step="50" value="${cacheMB}" dir="ltr" data-bind="audio-cache-limit" aria-label="${escapeHTML(t('offline.cacheLimit', lang))}" />
+      </label>`
+          : `<p class="panel__subtext">${escapeHTML(t('offline.cacheLimitNone', lang))}</p>`
+      }
       <p class="panel__subtext">${escapeHTML(t('offline.cacheLimitHint', lang))}</p>`;
 
   const probe = state.offlineProbe || null;

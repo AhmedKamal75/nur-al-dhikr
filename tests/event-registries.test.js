@@ -36,7 +36,10 @@ test('D: every arm survived the move (43 change + 23 input)', () => {
   // dispatch-only: its query is transient and never a URL param).
   // 43 = 42 + the Favorites sort radio group (CR-104), whose native selection
   // fires change rather than a delegated click.
-  assert.equal(changeRegistry.length, 43);
+  // 44 = 43 + the Offline download-limit switch (v5.17.433), a checkbox whose
+  // native toggle fires change; it is the state, and the slider beside it is
+  // only the value, so they are two arms rather than one.
+  assert.equal(changeRegistry.length, 44);
   assert.equal(inputRegistry.length, 23);
 });
 

@@ -352,6 +352,8 @@ export const ar = {
   'offline.storageUnknown': 'تعذّرت معرفة التخزين على هذا الجهاز.',
   // v5.2.75 audio-cache budget line (PERF-02).
   'offline.cacheLimit': 'حد تخزين الصوت',
+  'offline.cacheLimitToggle': 'حدّ لحجم التنزيل',
+  'offline.cacheLimitNone': 'بلا حدّ',
   'offline.cacheLimitHint':
     'عند الامتلاء تُحذف أقدم التحميلات أولًا. تسجيلات الأذان الخاصة بك لا تُحذف أبدًا.',
   'offline.storageModeTitle': 'وضع التخزين',

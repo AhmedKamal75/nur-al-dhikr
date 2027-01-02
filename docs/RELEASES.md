@@ -25,6 +25,16 @@ shape how an entry has to be written:
 No 5.17.902 was ever published - it is a reviewer's probe number, used to show that a release commit cannot relabel a shipped note.
 No 5.17.427 was ever published - it is a reviewer's probe number, used to show that the contract test names 'sw.js cache VERSION' when the shell version moves without the package version.
 
+## v5.17.433 - Your downloads are not deleted without telling you
+
+Arabic title: تنزيلاتك لا تُحذف من غير أن تعلم
+
+- The app had a 200 MB limit of its own, and past it deleted your oldest downloads in silence. That limit is gone: downloads stay, the app makes room only when the device is genuinely short, and it tells you when it does.
+  Arabic: كان للتطبيق حدّ ٢٠٠ ميجابايت من عنده، وإذا تجاوزته كان يحذف أقدم التنزيلات في صمت. أُزيل الحدّ: التنزيلات تبقى، والتطبيق يفرّغ مكانًا فقط حين يحتاج الجهاز فعلًا، ويخبرك حين يفعل.
+  Date: 2027-01-02
+
+Reviewed before the merge: agentmsg-01MBBA9PXYXZHFN1XGGAQ1TFM8
+
 ## v5.17.432 - One colour, correctly named
 
 Arabic title: لون واحد باسمه الصحيح
