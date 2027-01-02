@@ -205,12 +205,29 @@ export function renderOffline(state) {
     const n = Math.round(Number(state.settings.audio?.audioCacheMB));
     return Number.isFinite(n) && n >= 50 && n <= 500 ? n : null;
   })();
+  // (v5.17.4xx) THE SWITCH IS THE STATE AND THE SLIDER IS ONLY A VALUE.
+  // A range input whose bottom position means "no limit" asks the reader to
+  // understand one control doing two jobs. Off means no limit and no slider;
+  // on means a limit, starting at 200 MiB once he has asked for one.
+  const cacheLimitOn = cacheMB != null;
   const cacheSlider = `
-      <label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span>${escapeHTML(
-        cacheMB == null ? '\u2014' : formatBytes(cacheMB * 1024 * 1024, lang)
-      )}</span>
-        <input type="range" class="slider" min="50" max="500" step="50" value="${cacheMB ?? 50}" dir="ltr" data-bind="audio-cache-limit" aria-label="${escapeHTML(t('offline.cacheLimit', lang))}" />
+      <label class="mushaf-sheet__row mushaf-sheet__row--toggle">
+        <span class="mushaf-sheet__label">${escapeHTML(t('offline.cacheLimitToggle', lang))}</span>
+        <span class="switch">
+          <input type="checkbox" data-action="audio-cache-limit-toggle" ${cacheLimitOn ? 'checked' : ''} />
+          <span class="switch__track"></span>
+        </span>
+
       </label>
+      ${
+        cacheLimitOn
+          ? `<label class="field">${escapeHTML(t('offline.cacheLimit', lang))} · <span>${escapeHTML(
+              formatBytes(cacheMB * 1024 * 1024, lang)
+            )}</span>
+        <input type="range" class="slider" min="50" max="500" step="50" value="${cacheMB}" dir="ltr" data-bind="audio-cache-limit" aria-label="${escapeHTML(t('offline.cacheLimit', lang))}" />
+      </label>`
+          : `<p class="panel__subtext">${escapeHTML(t('offline.cacheLimitNone', lang))}</p>`
+      }
       <p class="panel__subtext">${escapeHTML(t('offline.cacheLimitHint', lang))}</p>`;
 
   const probe = state.offlineProbe || null;

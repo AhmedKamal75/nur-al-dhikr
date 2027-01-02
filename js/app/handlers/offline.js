@@ -500,6 +500,22 @@ export const changeHandlers = [
     },
   },
   {
+    // (v5.17.4xx) the limit switch: off is "no limit", on starts at 200 MiB -
+    // the old silent default is a fine starting point once the reader has
+    // asked for a limit, and an invention until then.
+    sel: '[data-action="audio-cache-limit-toggle"]',
+    run: (ds, el) => {
+      const on = el.checked === true;
+      store.dispatch(actions.setAudioPrefs({ audioCacheMB: on ? 200 : null }));
+      try {
+        applyAudioCacheCapFromSettings(store.getState().settings);
+        if (on) enforceAudioCacheCap();
+      } catch {
+        /* the pref landed; the cap applies on the next save */
+      }
+    },
+  },
+  {
     // (v5.14.0, V10b) audio-budget slider (50–500 MiB): persist, apply to
     // the live IDB cap, and evict down to it — never silently over budget.
     sel: '[data-bind="audio-cache-limit"]',
