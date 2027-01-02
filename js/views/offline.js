@@ -226,7 +226,11 @@ export function renderOffline(state) {
         )}</span>
         ${
           g.id === 'mushafFonts'
-            ? `<span class="offline-row__sub">${escapeHTML(t('offline.group.mushafFontsHint', lang))}</span>`
+            ? `<span class="offline-row__sub">${escapeHTML(
+                t('offline.group.mushafFontsHint', lang, {
+                  size: formatBytes(g.sizeMB * 1024 * 1024, lang),
+                })
+              )}</span>`
             : ''
         }
       </span>
@@ -293,7 +297,12 @@ export function renderOffline(state) {
     <details class="offline-management-disclosure">
       <summary class="offline-management-disclosure__summary">
         <span class="offline-management-disclosure__title">${t('offline.manageTitle', lang)}</span>
-        <span class="offline-management-disclosure__meta">${escapeHTML(t('offline.manageMeta', lang, { size: formatBytes(downloadAllMB * 1024 * 1024, lang) }))}${
+        <span class="offline-management-disclosure__meta">${escapeHTML(
+          t('offline.manageMeta', lang, {
+            size: digits(downloadAllMB, lang),
+            total: digits(OFFLINE_GROUPS.length, lang),
+          })
+        )}${
           groupsOnDevice === null
             ? ''
             : ' ' +

@@ -19,14 +19,21 @@ import { OFFLINE_GROUPS, mushafFontUrls } from '../js/domain/offline.js';
  * 604 of 604 and summed to 97,748,500 bytes). Update a figure here only by
  * measuring again; a group with no entry fails this test on purpose.
  */
+// (2 Jan 2027) RE-MEASURED as a device delta: each group downloaded on its own
+// fresh profile in Chromium at 390x844 with service workers allowed, waiting
+// until the caches went quiet, taking navigator.storage.estimate().usage after
+// minus before. That is what the reader's device loses, which is the quantity a
+// row is about; the earlier figures here were cache bytes, which under-state it
+// by about half for four of the seven groups. The gz figures are unchanged: they
+// are transfer sizes and this measurement did not capture the network.
 const MEASURED = {
-  quran: { raw: 2.4, gz: 0.7 },
-  translations: { raw: 4.9, gz: 1.5 },
-  mushaf: { raw: 4.5, gz: 1.1 },
-  mushafFonts: { raw: 93.22, gz: 93.22 },
-  hadith: { raw: 35.3, gz: 5.3 },
-  tafsir: { raw: 50.5, gz: 7.2 },
-  words: { raw: 46.4, gz: 4.4 },
+  quran: { raw: 5.11, gz: 0.7 },
+  translations: { raw: 10.42, gz: 1.5 },
+  mushaf: { raw: 5.01, gz: 1.1 },
+  mushafFonts: { raw: 94.06, gz: 93.22 },
+  hadith: { raw: 70.6, gz: 5.3 },
+  tafsir: { raw: 51.35, gz: 7.2 },
+  words: { raw: 68.66, gz: 4.4 },
 };
 
 test('every group has a recorded measurement', () => {

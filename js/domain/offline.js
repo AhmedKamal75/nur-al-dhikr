@@ -49,11 +49,11 @@ export const OFFLINE_GROUPS = Object.freeze([
   // every figure below is the measured size rounded UP. Over-promising by half a
   // megabyte costs a reader nothing; under-promising costs him a surprise on his
   // data plan. Do not "fix" these back to nearest-integer.
-  { id: 'quran', sizeMB: 3, gzMB: 1 }, // measured 2.4 / 0.7
-  { id: 'translations', sizeMB: 5, gzMB: 2 }, // measured 4.9 / 1.5
+  { id: 'quran', sizeMB: 6, gzMB: 1 }, // device delta 5.11 MiB, 2 Jan 2027
+  { id: 'translations', sizeMB: 11, gzMB: 2 }, // device delta 10.42 MiB, 2 Jan 2027
   // The page data only - meta, 604 pages, the lines file. The printed faces are
   // the row below, and each row states what tapping that row downloads.
-  { id: 'mushaf', sizeMB: 5, gzMB: 2 }, // measured 4.5 / 1.1
+  { id: 'mushaf', sizeMB: 6, gzMB: 2 }, // device delta 5.01 MiB, 2 Jan 2027
   // (2026-12-30) The 604 printed-page faces. MEASURED, not estimated: HEAD on all
   // 604 URLs from the CDN sums to 97,748,500 bytes (smallest 40,956, largest
   // 226,556), which is 93.2MiB - so the row says 94 (rounded up, see the rule
@@ -61,10 +61,10 @@ export const OFFLINE_GROUPS = Object.freeze([
   // compressed figure is the same.
   // Their own row because they are their own decision: a reader taps for them,
   // and the mushaf row does not claim the pages are offline until they are here.
-  { id: 'mushafFonts', sizeMB: 94, gzMB: 94 },
-  { id: 'hadith', sizeMB: 36, gzMB: 6 }, // measured 35.3 / 5.3
-  { id: 'tafsir', sizeMB: 51, gzMB: 8 }, // measured 50.5 / 7.2
-  { id: 'words', sizeMB: 47, gzMB: 5 }, // measured 46.4 / 4.4, 6.5 of it the singles file
+  { id: 'mushafFonts', sizeMB: 95, gzMB: 94 }, // device delta 94.06 MiB, 2 Jan 2027
+  { id: 'hadith', sizeMB: 71, gzMB: 6 }, // device delta 70.60 MiB, 2 Jan 2027
+  { id: 'tafsir', sizeMB: 52, gzMB: 8 }, // device delta 51.35 MiB, 2 Jan 2027
+  { id: 'words', sizeMB: 69, gzMB: 5 }, // device delta 68.66 MiB (peak 81.08), 2 Jan 2027
 ]);
 
 export const OFFLINE_GROUP_IDS = Object.freeze(OFFLINE_GROUPS.map((g) => g.id));

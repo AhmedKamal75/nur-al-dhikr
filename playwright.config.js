@@ -149,9 +149,12 @@ export default defineConfig({
     // reached for this. What this changes is WHERE BYTES COME FROM - always
     // the working tree, never a precache - and nothing about WHAT IS CHECKED.
     //
-    // The three specs that genuinely exercise the worker opt back in with
-    // test.use({ serviceWorkers: 'allow' }): offline-essentials,
-    // offline-transitions and install-path.
+    // The specs that genuinely exercise the worker opt back in with
+    // test.use({ serviceWorkers: 'allow' }). There are seven, and the list is
+    // the source of truth for that number - grep for the opt-in rather than
+    // trusting this comment if they disagree: install-path, mushaf-fonts-offline,
+    // mushaf-fonts-resume, mushaf-fonts-row-states, offline-essentials,
+    // offline-transitions, returning-reader-update.
     serviceWorkers: 'block',
   },
   projects: CROSS_ENGINE
