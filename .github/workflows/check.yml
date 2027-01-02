@@ -219,6 +219,12 @@ jobs:
         node: [20, 24]
     steps:
       - uses: actions/checkout@v4
+        with:
+          # THE SHELL-BUMP CONTRACT READS HEAD AND HEAD^. A default checkout is one
+          # commit deep, and tests/shell-version-bump.test.js then has no parent to
+          # compare against - it would report "no parent commit" and pass, which is a
+          # check that cannot fail. Two commits is all it needs.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
