@@ -45,16 +45,22 @@ function repo(then) {
   const after = then({ dir, git });
   const tip = git(['rev-parse', 'HEAD']).trim();
   const run = (args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
+  // (2027-01-02, the reviewer's red) THE SHAPE THE GATE ACTUALLY BUILDS. releaseCommitFor() returns
+  // `releaseTip: tip` whenever the tip has one parent (scripts/verdict-gate.mjs:350), so a fixture
+  // that hands in `releaseTip: release` is describing a call the gate never makes - which is how
+  // cases 2 and 3 below stayed green while the tip was exempt. The real fields are the tip itself,
+  // `tipIsRelease` as the release-shape path computes it, and the commit where the version MOVED.
   const ctx = (extra = {}) => ({
     verdicted: new Set(),
     recordCovered: new Map(),
     seen: new Set(),
     runGit: run,
     isReleaseCommit,
-    releaseTip: release,
+    releaseTip: tip,
+    releaseCommit: release,
     isMerge: false,
     tip,
-    tipIsRelease: false,
+    tipIsRelease: true,
     ...extra,
   });
   return { dir, run, release, tip, after, ctx };
@@ -82,6 +88,8 @@ test('case 2: a release followed by an unverdicted code commit still fails, on t
     git(['commit', '-qm', 'fix: a code change with no verdict']);
   });
   assert.equal(isCoveredCommit(release, ctx()), true, 'the release itself stays exempt');
+  // The reviewer's red: a single-parent tip. releaseTip IS the tip, tipIsRelease is true because a
+  // clean release sits one commit below, and this commit was never verdicted. It must be refused.
   assert.equal(isCoveredCommit(tip, ctx()), false, 'the code commit above it is not exempt');
 });
 
@@ -94,4 +102,7 @@ test('case 3: a release not at the tip fails on its successor, never on the rele
   const c = ctx({ tip: tip, tipIsRelease: false });
   assert.equal(isCoveredCommit(release, c), true);
   assert.equal(isCoveredCommit(tip, c), false);
+  // And with the release-shape path clean, the tip is still refused: the exemption belongs to the
+  // commit where the version moved, not to whatever landed last.
+  assert.equal(isCoveredCommit(tip, ctx()), false);
 });
