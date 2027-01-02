@@ -4,7 +4,7 @@ GENERATED — do not hand-edit. Regenerate with `node scripts/agent-map.mjs` (pl
 
 This is the exhaustive dump. For the one-page version — chrome spine, where-to-change table, counted inventory — read `docs/AGENT-MAP.md` instead. This file is ~530 KB by design; it is meant to be searched for one named thing, not read end to end.
 
-- js modules: 322 — data files: 34 — tests: 529
+- js modules: 322 — data files: 34 — tests: 530
 
 Conventions: `js/views/*.js` pure state→HTML templates; `js/domain/*.js` pure logic;
 `js/app/**/*.js` wiring + handlers; `js/core/**` state/router/config/i18n/storage;
@@ -9720,6 +9720,7 @@ Each unit test file, its header job, and the `js/` modules it imports (its pins)
 - `tests/bare-sync-check.test.js` — the check that says which two trees disagree. It exists because a test cloned a bare repository nine commits behind main and reported a rule as broken when the rule was fine. A silent mismatch is wor… (pins: `./helpers/git-fixture.mjs`)
 - `tests/bulk-resource-ownership.test.js` — (no header comment) (pins: `../js/app/bulkResources.js`, `../js/app/lazyData.js`, `../js/app/quranSearch.js`, `../js/app/rt.js`, `../js/app/tafsirSearch.js`, `../js/core/state.js`, `../js/domain/quranSearch.js`, `../js/domain/tafsirSearch.js`)
 - `tests/bump-declares-what-it-writes.test.js` — - the declaration is checked against the generators. (2027-01-01, Main) scripts/bump-version.mjs now declares what each generator writes, and the verdict gate builds its stamp set from that declarati… (pins: —)
+- `tests/bump-requires-changelog.test.js` — (no header comment) (pins: —)
 - `tests/byHeart.test.js` — adhkar-by-heart mode: session walk + SRS records over item ids + restore boundary. (pins: `../js/core/state/actions.js`, `../js/core/state/initial.js`, `../js/core/state/reducer.js`, `../js/core/state/restore.js`, `../js/domain/hifz.js`)
 - `tests/c107-copy-parity.test.js` — - what Copy gives back is what the card shows (C107). The card and the clipboard had two different ideas of whether a translation is on screen. The card asks showTranslation && lang !== 'ar' and re… (pins: —)
 - `tests/c119-one-watch.test.js` — C119: one watch, and a give-up that speaks. The defect this pins: the mushaf reveal and the reader deep link each had their own "keep this on screen" loop. The mushaf's had learned that a page (pins: —)
