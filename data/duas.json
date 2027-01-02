@@ -1220,7 +1220,7 @@
             "collection": "Sahih Muslim",
             "book": "Book of Purification",
             "chapter": "",
-            "hadith": "234",
+            "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
@@ -1584,16 +1584,16 @@
             "ar": "اللهم بارك لنا فيها"
           },
           "reference": {
-            "collection": "Sunan Ibn Majah",
-            "book": "Book of Etiquette",
+            "collection": "",
+            "book": "",
             "chapter": "",
-            "hadith": "3256",
+            "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "The card used to cite Sunan Ibn Majah 3256, which is the chapter on the believer eating with one gut, not this du'a."
           },
-          "grade": "Hasan",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "Classed Hasan by Al-Albani",
             "ar": "حسنه الألباني"
@@ -1937,7 +1937,7 @@
             "en": "Dua for a Safe Journey",
             "ar": "دعاء السلامة في السفر"
           },
-          "arabic": "اَللَّهُمَّ ٱجْعَلْ لَنَا فِى سَفَرِنَا هَٰذَا بَرَكَةً، اَللَّهُمَّ إِنَّا نَسْأَلُكَ فِى سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ.",
+          "arabic": "اَللَّهُمَّ إِنَّا نَسْأَلُكَ فِى سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ.",
           "transliteration": "Allahum-maj-al lana fee safarina hadha barakah. Allahumma inna nas-aluka fee safarina hadhal-birra wat-taqwa, wa minal-amali ma tardha.",
           "translation": {
             "en": "O Allah, place blessings in this journey of ours. O Allah, we ask You in this journey of ours for righteousness, piety, and deeds that are pleasing to You.",
@@ -1990,14 +1990,14 @@
             "ar": "الله أكبر."
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "Sahih al-Bukhari",
             "book": "",
             "chapter": "",
-            "hadith": "385",
+            "hadith": "2993",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The words are in Sahih Muslim 385."
+            "notes": ""
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -2177,13 +2177,13 @@
             "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "2597",
+            "hadith": "2600",
             "narrator": "Abdullah ibn Umar",
-            "grading": "Sahih",
+            "grading": "Unknown",
             "url": "",
             "notes": "Also Tirmidhi 3444"
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -3719,17 +3719,17 @@
             "en": "Rabbi-ghfir Li Between the Two Sajdas",
             "ar": "رب اغفر لي بين السجدتين"
           },
-          "arabic": "رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي",
+          "arabic": "رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي",
           "transliteration": "Rabbi-ghfir li, Rabbi-ghfir li.",
           "translation": {
             "en": "My Lord, forgive me. My Lord, forgive me.",
             "ar": ""
           },
           "reference": {
-            "collection": "Sunan at-Tirmidhi",
+            "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "284",
+            "hadith": "874",
             "narrator": "",
             "grading": "Sahih",
             "url": "",
@@ -5982,16 +5982,16 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Sahih Muslim",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "1631",
+            "hadith": "",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The card joins two things: «اللهم اغفر لي ولوالدي» and the tail «وارحمهما كما ربياني صغيرا» (Qur'an 17:24). Only the tail is the verse; Muslim 2758, Bukhari 6398 and Tirmidhi 314 carry the «رب اغفر لي» form without «ولوالدي». This card needs a decision, not a citation."
+            "notes": "A du'a joining a supplication for one's parents with the words of Qur'an 17:24; the collections carry the «رب اغفر لي» form without «ولوالدي»."
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -7314,7 +7314,7 @@
             "collection": "Sunan Abi Dawud",
             "book": "",
             "chapter": "",
-            "hadith": "1552",
+            "hadith": "1555",
             "narrator": "",
             "grading": "Hasan",
             "url": "",
@@ -8688,11 +8688,11 @@
             "collection": "Sahih Muslim",
             "book": "",
             "chapter": "",
-            "hadith": "385",
+            "hadith": "1218",
             "narrator": "",
             "grading": "",
             "url": "",
-            "notes": "The words are in Sahih Muslim 385."
+            "notes": "The words are in Sahih Muslim 1218."
           },
           "grade": "Sahih",
           "custom_grade": {
@@ -10876,7 +10876,7 @@
             "en": "Supplication 5",
             "ar": "الدعاء 5"
           },
-          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ، وَأَعُوذُ بِكَ مِنَ التَّرَدِّي، وَأَعُوذُ بِكَ مِنَ الْغَمِّ، وَالْغَرَقِ، وَالْحَرَقِ، وَالْهَرَمِ",
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ، وَأَعُوذُ بِكَ مِنَ التَّرَدِّي، وَالْغَرَقِ، وَالْحَرَقِ، وَالْهَرَمِ",
           "transliteration": "Allahumma inni a'udhu bika minal-hadmi, wa a'udhu bika minat-taraddi, wa a'udhu bika minal-ghammi, wal-gharaqi, wal-haraqi, wal-harami.",
           "translation": {
             "en": "",
@@ -12812,16 +12812,16 @@
             "ar": ""
           },
           "reference": {
-            "collection": "Qur'an",
+            "collection": "",
             "book": "",
             "chapter": "",
-            "hadith": "6366",
+            "hadith": "",
             "narrator": "",
-            "grading": "Sahih",
+            "grading": "",
             "url": "",
-            "notes": ""
+            "notes": "A du'a paraphrasing Qur'an 49:7."
           },
-          "grade": "Sahih",
+          "grade": "Unknown",
           "custom_grade": {
             "en": "",
             "ar": ""
@@ -13112,50 +13112,6 @@
           "related": [],
           "notes": "",
           "order": 7
-        },
-        {
-          "id": "glm-yd-015",
-          "category_id": "faith",
-          "title": {
-            "en": "For Steadfastness",
-            "ar": "دعاء الثبات"
-          },
-          "arabic": "اللَّهُمَّ يُقَلِّبُ الْقُلُوبَ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
-          "transliteration": "Allahumma muqallibal-qulubi thabbit qalbi ala deenik.",
-          "translation": {
-            "en": "O Allah, Turner of hearts, keep my heart steadfast upon Your religion.",
-            "ar": "اللهم يقلب القلوب ثبت قلبي على دينك"
-          },
-          "reference": {
-            "collection": "Sahih Muslim",
-            "book": "",
-            "chapter": "",
-            "hadith": "2654",
-            "narrator": "",
-            "grading": "Sahih",
-            "url": "",
-            "notes": ""
-          },
-          "grade": "Sahih",
-          "custom_grade": {
-            "en": "",
-            "ar": ""
-          },
-          "repetitions": 3,
-          "virtues": {
-            "en": "The Prophet (SAW) said: Hearts turn more than any container turns. This dua of Umm Salamah shows the urgency of asking for steadfastness.",
-            "ar": "قال النبي ﷺ: إن القلوب أشد تقلبا من القدر إذا استجمعت غليانا، وهذا الدعاء الذي روته أم سلمة يبين شدة الحاجة إلى سؤال الثبات."
-          },
-          "audio": null,
-          "image": null,
-          "tags": [
-            "steadfastness",
-            "heart",
-            "religion"
-          ],
-          "related": [],
-          "notes": "",
-          "order": 8
         },
         {
           "id": "glm-yd-016",
@@ -14256,9 +14212,9 @@
             "narrator": "Anas ibn Malik",
             "grading": "",
             "url": "",
-            "notes": "Also: al-Bukhari 6389, Muslim 2690."
+            "notes": ""
           },
-          "grade": "Quran",
+          "grade": "Sahih",
           "custom_grade": {
             "en": "",
             "ar": ""
